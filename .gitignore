@@ -16,3 +16,8 @@ desktop.ini
 .claude-flow/data/
 .claude-flow/logs/
 .claude-flow/sessions/
+
+# Local brief, reference material, dependencies and builds
+prompt/
+node_modules/
+dist/
