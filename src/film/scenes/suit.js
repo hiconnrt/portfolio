@@ -17,10 +17,25 @@ export async function build(kit, sky) {
       return texture(original)
     }),
   )
+  // The second photo only exists for the film. Without it the eyes simply stay open.
+  let closed = head
+  if (!config.standIn) {
+    try {
+      const image = new Image()
+      image.src = '/astronaut/face-closed.webp'
+      await image.decode()
+      closed = texture(image)
+    } catch {
+      closed = head
+    }
+  }
   const screen = quad(visor, {
     suit: body,
     glass: shine,
     face: head,
+    asleep: closed,
+    awake: 1,
+    lit: 0,
     mask,
     trail: visorState.texture,
     sky,
@@ -112,7 +127,7 @@ export async function build(kit, sky) {
       field.removeAttribute('style')
       curves.forEach(([curve, radius]) => curve.setAttribute('ry', radius))
       visorState.dispose()
-      for (const k of ['suit', 'face', 'glass', 'mask']) u[k].value.dispose()
+      for (const k of ['suit', 'face', 'asleep', 'glass', 'mask']) u[k].value.dispose()
       screen.dispose()
     },
   }

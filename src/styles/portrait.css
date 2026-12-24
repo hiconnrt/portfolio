@@ -44,6 +44,15 @@
 #face {
   position: absolute;
 }
+/* The same light as in the film: from the left, with shade under the rim. */
+.interior::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 38%, rgb(0 0 0 / 0.58) 82%),
+    linear-gradient(rgb(0 0 0 / 0.45), transparent 38%, transparent 68%, rgb(0 0 0 / 0.4));
+}
 #glass {
   transition: opacity 0.2s;
 }

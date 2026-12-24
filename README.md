@@ -23,7 +23,7 @@ Open [the built site](http://127.0.0.1:4174/). The tests read `dist/`, so rebuil
 
 ## Try the film
 
-Move across the astronaut to bring the suit closer. Move over the glass to wipe it clear. Until the photo is ready, JAVA made of dots waits behind it. **View my work** jumps straight to the first project. Use Tab to reach the links, the dots to jump to a scene and Escape to close a picture or menu. Use **Plain view** to read everything as a regular page. The browser remembers that choice. Without JavaScript, the text, images and ordinary links are already in the HTML.
+Move across the astronaut to bring the suit closer. Move over the glass to wipe it clear. The face behind it wakes up. **View my work** jumps straight to the first project. Use Tab to reach the links, the dots to jump to a scene and Escape to close a picture or menu. Use **Plain view** to read everything as a regular page. The browser remembers that choice. Without JavaScript, the text, images and ordinary links are already in the HTML.
 
 ### How scrolling works
 
@@ -47,15 +47,18 @@ The project rail jumps between stops. Each screenshot opens its case study. The 
 
 Edit [src/profile.js](src/profile.js) and rebuild. An icon with an empty address still shows and says "Soon". The HTML plugin emits the social icons and includes both résumé buttons only when the approved file exists. Only the reviewed PDF in `public/assets/resume/` belongs in the build. Keep personal originals outside `public/` and review the text, annotations and metadata before any replacement.
 
-### Put your face in the helmet in five steps
+### The face in the helmet
 
-1. Take a straight-on head-and-shoulders picture at least 1,500 pixels tall. Keep your eyes level. Use a plain background and soft light from the front and slightly above. Avoid a hat and glare on glasses.
-2. Cut out the head and shoulders on transparency, remove personal metadata and export as WebP. Replace [public/astronaut/face.webp](public/astronaut/face.webp) and set `standIn` to `false` in [public/astronaut/astronaut.json](public/astronaut/astronaut.json). While it is `true`, the visor stays closed at the end of the film and the control stays out of keyboard navigation. Keep the original photograph private.
-3. Run `npm run dev` and open [the local fitting screen](http://localhost:5173/?tune=1) on the port Vite prints. The controls require WebGL 2 and a loopback hostname. The visor opens for fitting.
-4. Adjust **x**, **y**, **scale** and **rotation**. Aim for eyes just above center, a head about 70% of the glass width and the chin behind the lower rim. Adjust **brightness**, **contrast** and **warmth** to match the suit and the reflected light.
-5. Choose **Copy JSON**, paste into [public/astronaut/astronaut.json](public/astronaut/astronaut.json) and save. Reload without the query. Check the opening, hover, landing and Plain view on desktop and phone. Rebuild and check the image budgets again.
+Two photos of the same person in the same pose sit behind the glass: [face.webp](public/astronaut/face.webp) with open eyes and [face-closed.webp](public/astronaut/face-closed.webp) with closed eyes. The mouse clears only the spot it is over. A tap, Enter or Space on **Show my face** opens the whole glass. The eyes open after a moment, blink now and then, and close again. At the end of the film the visor opens by itself. Plain view shows the open eyes only.
 
-With a photo in place, move over the glass or toggle **Show my face** with a tap, Enter or Space. The photo appears automatically at the end of the film.
+To change the photos:
+
+1. Take both pictures from the same spot, straight on, in soft light and in front of a plain wall. Keep the original files private.
+2. Cut out the head and shoulders, line the closed photo up with the open one, remove personal metadata and export both as 900 by 1056 WebP files.
+3. Run `npm run dev`, open [the local fitting screen](http://localhost:5173/?tune=1) and adjust the numbers. Choose **Copy JSON** and paste them into [public/astronaut/astronaut.json](public/astronaut/astronaut.json). Keep `standIn` set to `false`.
+4. Check the opening, a tap, the landing and Plain view. Rebuild and run the tests.
+
+If the closed photo is missing, the eyes simply stay open.
 
 The fitting screen changes the preview in memory. It never uploads the picture or writes settings to disk. Any picture put in `public/` becomes publicly downloadable if the site is published.
 

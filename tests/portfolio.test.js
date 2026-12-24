@@ -103,6 +103,16 @@ test('the four case studies and public media exist', () => {
     assert.ok(bytes <= (suffix ? 230000 : 480000))
   }
 })
+test('both face photos match in size and carry no hidden data', () => {
+  const read = (name) => readFileSync('public/astronaut/' + name + '.webp')
+  const [open, closed] = [read('face'), read('face-closed')]
+  // Bytes 24 to 29 of an extended WebP file hold its width and height.
+  assert.deepEqual(open.subarray(24, 30), closed.subarray(24, 30))
+  for (const file of [open, closed]) {
+    assert.ok(file.length < 100000)
+    assert.equal(file.includes('EXIF') || file.includes('XMP '), false)
+  }
+})
 test('built pages have local links, media, scripts, styles and hash targets', () => {
   const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'))
   assert.equal(pages.length, 6)
