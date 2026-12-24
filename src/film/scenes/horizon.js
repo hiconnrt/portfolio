@@ -9,11 +9,12 @@ export function build(kit) {
   const { renderer, camera } = kit
   const title = $('#chess h2'),
     split = SplitText.create(title, { type: 'words,chars' })
-  const universe = new WebGLRenderTarget(1, 1)
+  const universe = new WebGLRenderTarget(1, 1, { samples: 4 })
   const hole = new WebGLRenderTarget(1, 1, { depthBuffer: false })
   const rays = quad(lens, {
     universe: universe.texture,
     epoch: 0,
+    visibility: 1,
     radius: 0.01,
     aspect: 1,
     angle: 0.14,
@@ -60,7 +61,12 @@ export function build(kit) {
       const approach = f.approach
       const medium = kit.quality !== 'High'
       const target = renderer.getRenderTarget()
-      const scale = f.t < 11.6 ? (kit.low ? 0.68 : 1) : kit.low ? 0.32 : medium ? 0.48 : 0.55
+      if (universe.samples !== kit.samples) {
+        universe.dispose()
+        universe.samples = kit.samples
+      }
+      const scale = f.t < 11.6 ? renderer.getPixelRatio() : kit.low ? 0.32 : medium ? 0.48 : 0.55
+      u.visibility.value = 1 - ease(2.55, 3, f.t) + ease(10.25, 10.65, f.t)
       const w = target?.width || Math.round(width * scale),
         h = target?.height || Math.round(height * scale)
       if (hole.width !== w || hole.height !== h) cached = false
@@ -102,7 +108,9 @@ export function build(kit) {
         // Slow hardware keeps one ray-traced frame and pushes through its shadow.
         o.zoom.value = 1 + f.fall * f.fall * 12 * Math.max(1, aspect)
       }
-      if (!f.black && !f.landing && (!reuse || !cached)) {
+      const bypass = u.visibility.value === 0
+      o.image.value = bypass ? universe.texture : hole.texture
+      if (!bypass && !f.black && !f.landing && (!reuse || !cached)) {
         renderer.setRenderTarget(hole)
         renderer.render(rays.mesh, camera)
       }

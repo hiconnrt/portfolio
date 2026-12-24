@@ -18,34 +18,6 @@
 .film #main {
   height: 1650svh;
 }
-.readout small:not([hidden]) {
-  display: block;
-  color: var(--dust);
-  text-align: center;
-  font-size: 14px;
-}
-.readout {
-  position: absolute;
-  bottom: 8%;
-  left: 71%;
-  transform: translateX(-50%);
-  z-index: 2;
-  color: var(--flare);
-  background: var(--void);
-  padding: 8px 14px;
-  border-bottom: 1px solid var(--disc2);
-  font-size: 16px;
-  font-weight: 520;
-  white-space: nowrap;
-}
-@media (max-width: 850px), (max-aspect-ratio: 1/1) {
-  .readout {
-    top: 46%;
-    bottom: auto;
-    left: 50%;
-    font-size: 14px;
-  }
-}
 .film .stage > section:not(#suit, #contact) {
   background: transparent;
 }

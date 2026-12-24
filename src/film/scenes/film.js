@@ -9,7 +9,7 @@ import { build as visor } from './visor'
 import { build as orbit } from './orbit'
 export async function build(kit) {
   const { renderer, camera, scene } = kit
-  const reflection = new WebGLRenderTarget(512, 320)
+  const reflection = new WebGLRenderTarget(512, 320, { samples: 4 })
   const hero = await suit(kit, reflection.texture)
   const sky = visor(kit),
     worlds = orbit(kit),
@@ -18,6 +18,10 @@ export async function build(kit) {
   const space = () => renderer.render(scene, camera)
   return {
     resize() {
+      if (reflection.samples !== kit.samples) {
+        reflection.dispose()
+        reflection.samples = kit.samples
+      }
       hero.resize()
       stages.forEach((s) => s.resize?.())
     },

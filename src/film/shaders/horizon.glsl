@@ -1,5 +1,5 @@
 uniform sampler2D universe;
-uniform float epoch,aspect,radius,angle,fall,medium;
+uniform float visibility,epoch,aspect,radius,angle,fall,medium;
 uniform vec2 center;
 // Radiance at a ray's crossing of the equatorial plane.
 vec4 disc(vec3 x){
@@ -67,5 +67,5 @@ void main(){
   rgb+=stars*(1.-alpha);
  }
  float weight=1.-smoothstep(3.3,6.9,radial);
- gl_FragColor=vec4(mix(base,rgb,weight),1.);
+ gl_FragColor=vec4(mix(base,rgb,weight*visibility),1.);
 }

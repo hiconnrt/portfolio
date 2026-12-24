@@ -6,7 +6,6 @@ import { dirname, resolve } from 'node:path'
 import { PerspectiveCamera, Vector2 } from 'three'
 import { scenes, target, length, frame } from '../src/film/director.js'
 import { path } from '../src/film/camera.js'
-import { pcs, links, says } from '../src/film/recording.js'
 
 const home = readFileSync('index.html', 'utf8')
 test('every original anchor has a unique HTML destination and a film stop', () => {
@@ -45,13 +44,6 @@ test('same camera position and aim at every sampled frame on return', () => {
     const forward = Array.from({ length: 513 }, (_, i) => at(i))
     for (let i = 512; i >= 0; i--) assert.deepEqual(at(i), forward[i])
   }
-})
-test('the original simulation is a recording, including patched computers eventually hit', () => {
-  assert.equal(pcs.length, 40)
-  assert.equal(pcs.filter((pc) => pc.patched).length, 10)
-  assert.ok(links.every((pair) => pair.every((id) => pcs[id])))
-  const totals = [1, 7, 11, 15, 20, 26, 34, 37, 40]
-  totals.forEach((count, n) => assert.ok(says[n].includes('· ' + count + ' of 40 computers hit')))
 })
 test('the four case studies and public media exist', () => {
   const routes = ['jm-safe', 'cyber-compromise-simulator', 'bluewire', 'tech-your-future']

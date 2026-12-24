@@ -34,6 +34,10 @@ export async function start(canvas, context, fallback) {
     query,
     opts,
     stage,
+    samples: 4,
+    invalidate() {
+      dirty = true
+    },
     quality: matchMedia('(pointer: coarse)').matches ? 'Medium' : 'High',
   }
   const film = await build(kit)
@@ -63,14 +67,13 @@ export async function start(canvas, context, fallback) {
       fps + ' fps · ' + kit.quality + ' · ' + renderer.info.render.calls + ' draws'
     if (!capture) {
       slow = fps < 30 ? slow + 1 : 0
-      if (slow >= 3 && kit.quality === 'High') {
-        kit.quality = 'Medium'
+      if (slow >= 3) {
+        if (kit.samples > 0) kit.samples = 0
+        else if (!kit.smallMaps) kit.smallMaps = true
+        else if (kit.quality === 'High') kit.quality = 'Medium'
+        else kit.low = true
         resize()
         slow = 0
-      }
-      if (slow >= 4 && kit.quality === 'Medium' && !kit.low) {
-        kit.low = true
-        resize()
       }
     }
     frames = 0
@@ -119,7 +122,7 @@ export async function start(canvas, context, fallback) {
     kit.width = width
     kit.height = height
     renderer.setPixelRatio(
-      kit.low ? 0.8 : Math.min(devicePixelRatio, kit.quality === 'High' ? 1.75 : 1.5),
+      Math.max(1, kit.low ? 1 : Math.min(devicePixelRatio, kit.quality === 'High' ? 1.75 : 1.5)),
     )
     renderer.setSize(width, height, false)
     move = path(camera, width / height, kit.phone)

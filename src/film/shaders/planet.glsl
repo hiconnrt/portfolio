@@ -1,24 +1,37 @@
-varying vec3 surface,normalEye,view;
-uniform float epoch,kind,turn;
+uniform sampler2D surfaceMap,clouds,cities;
+uniform vec3 sunlight,air;
+uniform float kind,relief;
+varying vec2 coord;
+varying vec3 n,v;
+// Color textures are decoded from sRGB by the GPU. The compositing passes
+// operate on display values, so encode once after lighting.
 void main(){
- vec3 n=normalize(normalEye),eye=normalize(view);
- float r=1.-clamp(dot(n,eye),0.,1.);
- vec3 l=normalize(vec3(.78,.63,-.27+.26*step(1.,kind)));
- float lit=dot(n,l);
- vec3 p=normalize(surface);
- vec2 xy=vec2(atan(p.x,p.z)+turn+epoch*.023,asin(p.y));
- float rock=fbm(xy*5.+fbm(xy*9.)*.9);
- float fine=fbm(xy*60.+rock*9.);
- float band=fbm(vec2(xy.x*1.8,xy.y*28.+rock*4.));
- float high=rock*.3+.48*band+.22*fine;
- vec3 soil=vec3(.65,.54,.49)*high;
- if(kind==1.)soil=vec3(.36,.37,.44)*(.5*rock+fine);
- if(kind==2.)soil=vec3(.66,.69,.74)*(.24+1.2*band);
- if(kind==3.)soil=vec3(.87,.83,.79)*(.64+.6*high);
- float shade=smoothstep(-.23,.92,lit+high*.18);
- vec3 col=space+soil*(shade+.073);
- float edge=pow(r,4.)*.72+pow(r,14.);
- col+=mix(ember,flare,shade)*edge*(.28+shade*.74);
- if(kind>3.5)col=space+pow(r,9.)*max(0.,lit)*flare;
- gl_FragColor=vec4(col,1.);
+ vec3 normal=normalize(n);
+ vec3 eye=normalize(v);
+ vec3 base=texture2D(surfaceMap,coord).rgb;
+ if(relief>0.){
+   float h=dot(base,vec3(.299,.587,.114));
+   vec3 a=dFdx(v), b=dFdy(v);
+   vec3 da=cross(b,normal),db=cross(normal,a);
+   float det=dot(a,da);
+   vec3 gradient=sign(det)*(dFdx(h)*da+dFdy(h)*db);
+   normal=normalize(max(abs(det),1.e-9)*normal+gradient*relief);
+ }
+ float d=dot(normal,sunlight);
+ float day=smoothstep(-.12,.28,d);
+ vec3 light=vec3(1.,.946,.872);
+ vec3 color=base*(max(d,0.)*light*1.36+.005);
+ if(kind<.5){
+   float c=texture2D(clouds,coord).r;
+   vec3 bright=mix(base*1.5,vec3(1.24),c*.86)*light*max(d,0.)*2.1;
+   vec3 dark=pow(texture2D(cities,coord).rgb,vec3(1.25))*vec3(3.4,2.7,1.9)*(1.-c*.6);
+   float twilight=(d-.05)*9.;
+   color=mix(dark,bright,day)+vec3(.175,.065,.02)*exp(-twilight*twilight);
+ }else{
+   color*=mix(.38,1.,day);
+ }
+ float edge=pow(1.-clamp(dot(normalize(n),eye),0.,1.),3.4);
+ color+=air*edge*smoothstep(-.2,.7,d);
+ color=(color*(2.51*color+.03))/(color*(2.43*color+.59)+.14);
+ gl_FragColor=sRGBTransferOETF(vec4(color,1.));
 }
