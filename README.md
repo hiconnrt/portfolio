@@ -19,7 +19,7 @@ npm test
 npm run preview -- --host 127.0.0.1 --port 4174 --strictPort
 ```
 
-Open [the built site](http://127.0.0.1:4174/). The tests read `dist/`, so rebuild after edits. See [the review report](REPORT.md) for timing, measurements and limitations. Local screenshots in `prompt/shots/fixes/` stay out of Git and the build.
+Open [the built site](http://127.0.0.1:4174/). The tests read `dist/`, so rebuild after edits. See [the review report](REPORT.md) for timing, measurements and limitations. Local screenshots in `prompt/shots/polish/` stay out of Git and the build.
 
 ## Try the film
 
@@ -66,7 +66,7 @@ The fitting screen changes the preview in memory. It never uploads the picture o
 | `index.html`, `projects/*/index.html`, `404.html` | Copy, links, image alternatives and metadata for all six pages                 |
 | `src/main.js`, `src/ui.js`                        | View choice, capability checks, menu, clipboard and image viewer               |
 | `src/film/director.js`, `camera.js`, `stage.js`   | Scene timing, anchor stops, camera curves, rendering and quality               |
-| `src/film/scenes/`, `src/film/shaders/`           | Textured planets, skills, trajectory, glass, planets and light                 |
+| `src/film/scenes/`, `src/film/shaders/`           | Textured planets, skills, trajectory, glass, black hole and light              |
 | `src/film/skill-icons.js`                         | Tile names, colors and local Simple Icons paths                                |
 | `src/astronaut/`, `public/astronaut/`             | Portrait interactions, tuning, aligned WebP layers and settings                |
 | `src/styles/`                                     | Shared tokens, Plain view, film, portrait, project pages and responsive styles |
@@ -87,8 +87,8 @@ Use `?capture=1` for stopped-frame comparisons. It disables idle time, automatic
 
 ## Before publishing
 
-- All changes are local on `cinematic`. The previous version is tagged `before-fixes`. Keep private material out of Git and stage only named files. Leave the backup HTML files alone.
-- Confirm the right to publish the astronaut photo, including its use in the home share image. Confirm the rating and any later JM Safe credit. Review the public copy and images for personal information. GitHub is the only supplied social profile. The reviewed résumé is included.
+- All changes are local on `cinematic`. The previous version is tagged `before-polish`. Keep private material out of Git and stage only named files. Leave the backup HTML files alone.
+- Confirm the right to publish the astronaut photo, including its use in the home share image. Confirm the rating and any later JM Safe credit. Review the public copy and images for personal information. GitHub and Instagram have supplied URLs. LinkedIn and X show "Soon" until their links are added. The reviewed résumé is included.
 - **Vercel** needs the Vite build with `npm ci`, `npm run build` and output directory `dist`. Check the six routes, redirects, custom 404, social URLs and metadata before promoting anything.
 - **GitHub Pages** needs its own build and upload of `dist/`. Serving the source branch as static files will break the site. For a project under `/portfolio/`, set the Vite base, adapt the root-relative image and fetch paths in JavaScript and test direct page loads, nested links and the 404 at that prefix. No hosting workflow or service setting was changed.
 - Publishing is a separate decision. A push to the production branch can update the live site.

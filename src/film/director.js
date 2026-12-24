@@ -37,6 +37,11 @@ export function ease(a, b, t) {
   const x = range(a, b, t)
   return x * x * (3 - 2 * x)
 }
+export function orbitScale(orbit, index) {
+  // Earth arrives from the arc at full size. Other planets grow as they approach.
+  const distance = orbit - index - 0.5
+  return 1 - ease(0.38, 0.72, index === 0 ? distance : Math.abs(distance))
+}
 export function frame(progress) {
   const raw = progress * length
   const t = Math.max(0, raw - lead)
@@ -65,6 +70,7 @@ export function frame(progress) {
     zoom: ease(0, 1.99, t),
     dive: ease(1.12, 2.05, t),
     through: ease(1.67, 2.08, t),
+    departure: ease(2.64, projectStart, t),
     gather: ease(8.9, 9.42, t),
     heat: ease(10.25, 12.85, t),
     fall: ease(13.35, 13.97, t),

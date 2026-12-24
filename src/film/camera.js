@@ -62,6 +62,8 @@ export function path(camera, aspect, phone) {
     route.getPoint(k, camera.position)
     look.getPoint(k, aim)
     pan.getPoint(k, shift)
+    // In portrait the curved approach would otherwise carry Earth past the right edge.
+    if (phone && f.orbit < 0.2) aim.lerp(centers[0], f.departure ** 2)
     camera.position.x += f.pointer.x * 0.042
     camera.position.y += f.pointer.y * 0.042
     if (f.opening) {

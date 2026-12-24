@@ -27,7 +27,6 @@
   pointer-events: none;
   left: 50%;
   bottom: calc(100% + 9px);
-  translate: -50%;
   white-space: nowrap;
   padding: 5px 11px;
   border-radius: 99px;
@@ -36,7 +35,7 @@
   font-weight: 650;
   opacity: 0;
   color: var(--flare);
-  transform: translateY(6px);
+  transform: translate(-50%, 6px);
   transition:
     transform 0.19s,
     opacity 0.13s;
@@ -46,7 +45,7 @@
   color: var(--ink);
 }
 .social:is(:hover, :focus-visible) span {
-  transform: none;
+  transform: translateX(-50%);
   opacity: 1;
 }
 .social small {
@@ -91,9 +90,33 @@
     height: 48px;
   }
 }
+/* Keep labels clear of View my work and Copy email when the panels stack. */
+@media (max-width: 850px) and (min-height: 541px), (max-aspect-ratio: 1/1) {
+  .socials {
+    position: relative;
+    width: fit-content;
+  }
+  .socials .social {
+    position: static;
+    translate: none !important;
+    transform: none;
+  }
+  :is(#suit, #contact) .social span {
+    left: calc(100% + 12px);
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+}
 @media (max-width: 360px) {
   .socials {
     gap: 4px;
+  }
+  #contact .social {
+    width: 44px;
+    height: 44px;
   }
   #suit .actions {
     gap: 5px;

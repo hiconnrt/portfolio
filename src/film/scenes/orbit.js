@@ -15,7 +15,7 @@ import {
   SRGBColorSpace,
 } from 'three'
 import { centers, lookout, stops } from '../camera'
-import { ease } from '../director'
+import { ease, orbitScale } from '../director'
 import planet from '../shaders/planet.glsl?raw'
 
 const maps = [
@@ -152,7 +152,8 @@ function images(kit) {
   return {
     update(f) {
       if (!started) return
-      const first = f.t >= 2.65 && f.t < 9.36 ? f.project : -1
+      // Warm the first maps while About is still, before Earth starts moving.
+      const first = f.t >= 2.12 && f.t < 9.36 ? f.project : -1
       const level = kit.compact || kit.smallMaps ? '2k' : 'full'
       const state = first + level
       if (state === previous) return
@@ -347,11 +348,11 @@ export function build(kit) {
         shots = stops(kit.width / kit.height, kit.phone)
       }
       const view = frameOf(f),
-        leaving = ease(2.64, 2.94, f.t),
+        leaving = f.departure,
         // The others are gone before Earth crosses their path.
         gone = ease(2.56, 2.73, f.t),
         after = 1 - ease(8.74, 9.32, f.t)
-      const near = (i) => 1 - ease(0.38, 0.72, Math.abs(f.orbit - i - 0.5))
+      const near = (i) => orbitScale(f.orbit, i)
       worlds.forEach((w, i) => {
         const { holder, body, uniforms, group, bands, center, sun } = w
         let size
@@ -407,7 +408,8 @@ export function build(kit) {
         } else {
           place = far.find(([stop, planet]) => planet === name && near(stop) > 0)
           if (place && after > 0)
-            size = background(holder, place[0], ...place.slice(2)) * near(place[0])
+            size =
+              background(holder, place[0], ...place.slice(2)) * near(place[0]) * ease(0, 0.12, f.orbit)
         }
         group.visible = size > 0.001 && !!uniforms.surfaceMap.value
         if (!group.visible) return
@@ -424,7 +426,11 @@ export function build(kit) {
         uniforms.surfaceMap.value = library.get('earth-day')
         uniforms.cities.value = library.get('earth-night')
         uniforms.clouds.value = library.get('earth-clouds')
-        group.scale.setScalar(background(earthrise.holder, 4, -0.33, 0.29, 0.12) * rise)
+        // On narrow screens the Moon fills the upper half. Keep Earth above the title.
+        const radius = kit.phone
+          ? background(earthrise.holder, 4, -0.36, -0.015, Math.min(0.12, (0.16 * kit.width) / kit.height))
+          : background(earthrise.holder, 4, -0.33, 0.29, 0.12)
+        group.scale.setScalar(radius * rise)
         flatten(earthrise, shots[4].eye, forward, [0.3, 0, -0.35])
         body.rotation.y = 3.4 + f.time * 0.02
       }

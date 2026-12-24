@@ -4,10 +4,10 @@ import { readFileSync, statSync, readdirSync, existsSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { dirname, resolve } from 'node:path'
 import { PerspectiveCamera, Vector2 } from 'three'
-import { scenes, target, length, frame } from '../src/film/director.js'
+import { scenes, target, length, frame, orbitScale } from '../src/film/director.js'
 import { resume, socials } from '../src/profile.js'
 import { groups, path as iconPath } from '../src/film/skill-icons.js'
-import { path } from '../src/film/camera.js'
+import { centers, path } from '../src/film/camera.js'
 
 const home = readFileSync('index.html', 'utf8')
 test('every original anchor has a unique HTML destination and a film stop', () => {
@@ -42,6 +42,20 @@ test('the fall reaches shadow before the hold and contact waits for daylight', (
   assert.equal(at(14.55).flash, 1)
   for (let t = 14.17; t < length - 2; t += 0.005) {
     if (at(t).daylight < 1) assert.equal(at(t).arrival, 0)
+  }
+})
+test('Earth stays full size and in view as the arc hands off to JM Safe', () => {
+  for (const aspect of [390 / 844, 820 / 1180, 1440 / 900, 2455 / 1250, 3440 / 1440]) {
+    const camera = new PerspectiveCamera(45, aspect, 0.03, 140)
+    const move = path(camera, aspect, aspect < 1)
+    for (let i = 494; i <= 554; i++) {
+      const f = frame(i / 100 / length)
+      assert.equal(f.departure, 1)
+      assert.equal(orbitScale(f.orbit, 0), 1)
+      move({ ...f, pointer: new Vector2(), opening: 0 })
+      const { x, y } = centers[0].clone().project(camera)
+      assert.ok(Math.abs(x) < 1 && Math.abs(y) < 1, `Earth offscreen at ${i} for aspect ${aspect}`)
+    }
   }
 })
 test('same camera position and aim at every sampled frame on return', () => {
