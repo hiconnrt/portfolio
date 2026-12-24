@@ -1,5 +1,8 @@
 import {setup,$} from './ui'
+import {intro,ready,localTune} from './astronaut/layers'
+import './styles/portrait.css'
 setup()
+intro()
 const root=document.documentElement,mode=$('#mode')
 const canvas=document.createElement('canvas')
 canvas.setAttribute('aria-hidden','true')
@@ -19,7 +22,7 @@ async function toggle(want,save){
  busy=true
  try{
  const {start}=await import('./film/stage')
- await document.fonts.ready
+ await Promise.all([document.fonts.ready,ready])
  dispose=await start(canvas,context,plain)
  mode.hidden=false;mode.textContent='Plain view'
  }catch(err){plain();root.classList.remove('film');console.error(err)}
@@ -28,4 +31,4 @@ async function toggle(want,save){
 mode.onclick=()=>toggle(!dispose,true)
 let pref
 try{pref=localStorage.getItem('java-view')}catch{}
-if(canRun&&pref==='plain'){mode.hidden=false;plain()}else toggle(true)
+if(canRun&&pref==='plain'&&!localTune){mode.hidden=false;plain()}else toggle(true)

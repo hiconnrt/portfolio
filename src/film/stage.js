@@ -7,7 +7,7 @@ import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import '../styles/film.css'
 import { $,all } from '../ui'
-import { build } from './scenes/gray'
+import { build } from './scenes/film'
 
 gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ignoreMobileResize:true})

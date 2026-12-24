@@ -5,7 +5,7 @@
 .film .stage #suit{z-index:auto;visibility:visible!important}
 .film #suit[inert] :is(.identity,.actions){visibility:hidden}
 .film .stage :is(a,button){pointer-events:auto}
-.film .identity,.film #suit .actions{z-index:2;clip-path:inset(calc(100% * (1 - var(--reveal))) 0 0 round 24px)}
+.film .identity,.film #suit .actions{z-index:2;clip-path:inset(calc(100% * (1 - var(--reveal))) 0 0)}
 .film .bar{background:none;pointer-events:none}
 .film .bar>*{pointer-events:auto}
 .dark{--text:var(--flare);--paper:var(--void);--quiet:var(--dust);--focus:var(--ember);background:var(--void)}

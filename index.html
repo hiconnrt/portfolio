@@ -52,7 +52,20 @@
 <div class="stage">
 <section id="suit">
  <div class="word" aria-hidden="true"><span>JA</span><span>VA</span></div>
- <div class="portrait"></div>
+ <svg class="field" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+ <g transform="rotate(-21 720 430)">
+ <ellipse cx="720" cy="430" rx="810" ry="352"/><ellipse cx="720" cy="430" rx="790" ry="341"/><ellipse cx="720" cy="430" rx="759" ry="320"/>
+ <ellipse cx="720" cy="430" rx="705" ry="288"/><ellipse cx="720" cy="430" rx="591" ry="267"/>
+ </g><ellipse cx="720" cy="430" rx="485" ry="536"/>
+</svg>
+<div class="portrait">
+ <div class="interior"><span aria-hidden="true">JAVA</span><img alt="" id="face" src="/astronaut/face.webp"></div>
+ <picture><source media="(max-width:850px)" srcset="/astronaut/glass-sm.webp"><img alt="" id="glass" src="/astronaut/glass.webp" fetchpriority="high"></picture>
+ <picture><source media="(max-width:850px)" srcset="/astronaut/suit-sm.webp"><img id="shell" src="/astronaut/suit.webp" alt="White astronaut suit with a dark reflective visor" fetchpriority="high"></picture>
+ <div class="meter" aria-hidden="true"><svg viewBox="0 0 102 102"><circle cx="51" cy="51" r="49" pathLength="100"/></svg><span></span></div>
+</div>
+<button id="reveal" hidden aria-label="Show my face" aria-pressed="false"></button>
+<div class="labels"><span>NYU Tandon · CS4CS<br><b>Full scholarship</b></span><span>Class of <b>2028</b></span></div>
  <div class="identity"><h1>Javokhir Uktamov</h1><p>Student developer exploring AI, cybersecurity, and software engineering.</p></div>
  <div class="actions"><a class="btn primary" href="#work">View my work</a><a class="btn" href="#contact">Contact</a></div>
 </section>
@@ -267,7 +280,7 @@
  <p>I play rated chess over the board, with a FIDE rating of <b>1386</b>, and I box. Both teach me to look at what’s in front of me, think before I commit, and drop a plan that has stopped working. I do the same when I write code.</p>
 </section>
 <section id="contact">
- <div class="invite"><h2>Have a program, project or opportunity in mind?</h2>
+ <span class="soon">Photo coming soon</span><div class="invite"><h2>Have a program, project or opportunity in mind?</h2>
  <p>I'm open to internships, technical programs, research and mentorship. Email is the best way to reach me, and technical questions are welcome.</p>
  <a class="mail" href="mailto:javohir.uktamov10@gmail.com">javohir.uktamov10@gmail.com</a>
  <button id="copy" hidden>Copy email</button><span role="status"></span></div>
