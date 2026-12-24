@@ -76,7 +76,7 @@
   }
   .film .stage #contact {
     background: var(--suit);
-    clip-path: inset(calc(100% - (100% + 48px) * var(--reveal)) 0 0);
+    --caption-space: 48px;
   }
   .film .stage #contact .soon {
     z-index: 3;
@@ -374,7 +374,15 @@
   justify-content: space-between;
   align-items: end;
   padding: 0 var(--edge) 66px;
-  clip-path: inset(calc(100% * (1 - var(--reveal))) 0 0);
+  --cut: calc(100% - (100% + var(--caption-space, 0px)) * var(--reveal));
+  clip-path: inset(var(--cut) 0 0);
+}
+/* Snap the leading edge of the panel to a pixel so letters at the
+   boundary always have their full backing, even over the dark suit. */
+@supports (top: round(up, 0px, 1px)) {
+  .film #contact {
+    clip-path: inset(round(up, var(--cut), 1px) 0 0);
+  }
 }
 .film .invite,
 .film #contact .actions {

@@ -2,7 +2,7 @@ varying vec2 vUv;
 uniform sampler2D image;
 uniform float aspect,flash,fall,hold,zoom;
 uniform vec2 focus;
-vec3 sampleLight(vec2 uv){return texture2D(image,focus+(uv-focus)/zoom).rgb;}
+vec3 sampleLight(vec2 uv){return texture2D(image,zoom==1.?uv:focus+(uv-focus)/zoom).rgb;}
 void main(){
  if(hold>.5){gl_FragColor=vec4(0.,0.,0.,1.);return;}
  if(flash>0.){

@@ -62,7 +62,7 @@ export async function build(kit, sky) {
       const z = wipe.update(f, u)
       const rest = f.landing ? 0 : 1 - ease(0, 0.85, f.t)
       const scale = f.landing
-        ? 1 + 0.28 * (1 - f.arrival)
+        ? 1 + 0.28 * (1 - f.settle)
         : 1 + z + 0.65 * f.zoom + f.zoom ** 6 * Math.max(3, 5 / base.x)
       const c = config
       u.fit.value.set(c.x, c.y, c.scale, (c.rotation * Math.PI) / 180)

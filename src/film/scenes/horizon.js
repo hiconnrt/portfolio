@@ -90,13 +90,16 @@ export function build(kit) {
             (phone ? -0.036 : 0.17) * approach,
         )
         .lerp(new Vector2(0.5, 0.5), f.fall)
-      // Slow hardware keeps one ray-traced frame and pushes through its shadow.
-      o.zoom.value = 1
+      // The near side of the disc is in front of the shadow. Move past it
+      // before the hold, keeping the center of the ray-traced shadow fixed.
+      o.focus.value.copy(u.center.value)
+      o.zoom.value = 1 + 14 * f.plunge * f.plunge
       if (reuse) {
         u.center.value.set(phone ? 0.5 : 0.7, phone ? 0.706 : 0.5)
         u.angle.value = 0.182
         u.radius.value = 0.027 + (phone ? 0.132 : 0.176)
         o.focus.value.copy(u.center.value)
+        // Slow hardware keeps one ray-traced frame and pushes through its shadow.
         o.zoom.value = 1 + f.fall * f.fall * 12 * Math.max(1, aspect)
       }
       if (!f.black && !f.landing && (!reuse || !cached)) {

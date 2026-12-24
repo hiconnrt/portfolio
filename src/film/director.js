@@ -53,11 +53,14 @@ export function frame(progress) {
     heat: ease(10.25, 12.85, t),
     gravity: ease(13.21, 13.89, t),
     fall: ease(13.35, 13.97, t),
+    plunge: ease(13.78, 13.97, t),
     flash: ease(14.17, 14.55, t),
     landing: t >= 14.17,
     day: t < 1.13 || t >= 14.36,
     black: t >= 13.97 && t < 14.17,
-    arrival: ease(14.42, 14.98, t),
+    settle: ease(14.49, 14.96, t),
+    daylight: ease(14.55, 14.85, t),
+    arrival: ease(14.86, 15.08, t),
     approach: ease(11.6, 12.89, t),
     glassBlend: ease(0.54, 1.55, t),
     still: ease(0.02, 0.55, t),
@@ -144,8 +147,8 @@ export function interfaceAt(go) {
     update(f) {
       const { t, orbit, flight, day } = f
       root.classList.toggle('dark', !day)
-      root.style.setProperty('--return', t < 14.55 ? 1 : ease(14.55, 14.97, t))
-      root.classList.toggle('eclipse', t > 13.77 && t < 14.84)
+      root.style.setProperty('--return', t < 14.55 ? 1 : f.daylight)
+      root.classList.toggle('eclipse', t > 13.77 && t < 14.87)
       const scene = scenes.findIndex((s) => t < s.end),
         i = scene < 0 ? 6 : scene
       const s = scenes[i]
