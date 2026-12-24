@@ -81,7 +81,6 @@ html:not(.film) .short-copy {
   width: min(35vw, 78svh);
   right: 17%;
   transform: translateY(-50%);
-  perspective: 1800px;
   --tilt: -13deg;
 }
 .film .proj:nth-child(even) .proj__shot {
@@ -102,7 +101,8 @@ html:not(.film) .short-copy {
   box-shadow:
     0 40px 95px rgb(0 0 0 / 0.68),
     0 0 0 1px rgb(255 255 255 / 0.18);
-  transform: rotateY(var(--tilt)) rotateX(3deg);
+  backface-visibility: hidden;
+  transform: perspective(1800px) rotateY(var(--tilt)) rotateX(3deg);
   transition: transform 0.22s;
 }
 .film .proj__shot img {
@@ -111,8 +111,12 @@ html:not(.film) .short-copy {
   object-position: 50% 0;
   border-radius: inherit;
 }
+.film .proj:nth-child(2) .proj__shot img {
+  object-fit: contain;
+  background: #04081c;
+}
 .film .proj__shot a:is(:hover, :focus-visible) {
-  transform: translateY(-7px) rotateY(0);
+  transform: perspective(1800px) translateY(-7px) rotateY(0);
 }
 .film .project-rail {
   position: absolute;

@@ -93,3 +93,75 @@
     display: none;
   }
 }
+
+/* A short landscape window has room beside the visor, but little below it. */
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .film .stage #suit,
+  .film .stage #contact {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 2.7vw 12px;
+  }
+  .film .stage .identity,
+  .film .stage #suit .actions,
+  .film .stage #contact .invite,
+  .film .stage #contact .actions {
+    padding: 12px;
+    border-radius: 16px;
+    margin: 0;
+    background: rgb(238 240 243/0.78);
+    backdrop-filter: blur(16px);
+  }
+  .film .stage .identity,
+  .film .stage #contact .invite {
+    width: 35vw;
+  }
+  .film .stage .identity h1 {
+    font-size: clamp(16px, 2.45vw, 22px);
+  }
+  .film .stage #suit .identity p,
+  .film .stage #contact .invite p {
+    font-size: clamp(12px, 1.55vw, 15px);
+    line-height: 1.25;
+  }
+  .film .stage #suit .actions,
+  .film .stage #contact .actions {
+    display: grid;
+    gap: 6px;
+  }
+  .film .stage :is(#suit, #contact) .actions .btn {
+    font-size: 13px;
+    min-height: 38px;
+    min-width: 0;
+    padding: 7px 12px;
+  }
+  .film .stage #contact {
+    height: 100%;
+    max-height: none;
+    clip-path: none;
+    background: none;
+    backdrop-filter: none;
+    padding-bottom: 52px;
+  }
+  .film .stage #contact > * {
+    clip-path: inset(var(--cut) 0 0);
+  }
+  .film .stage #contact .invite h2 {
+    font-size: clamp(14px, 1.9vw, 19px);
+  }
+  .film .stage #contact .mail {
+    font-size: 1.9vw;
+  }
+  .film .stage #contact footer {
+    font-size: 11px;
+    padding: 6px var(--edge);
+    gap: 2px;
+  }
+  .film .stage #contact footer .attribution {
+    font-size: 11px;
+    width: auto;
+    order: 0;
+  }
+}

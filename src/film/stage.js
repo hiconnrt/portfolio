@@ -121,7 +121,8 @@ export async function start(canvas, context, fallback) {
   function resize() {
     const width = stage.clientWidth,
       height = stage.clientHeight
-    kit.phone = matchMedia('(max-width:850px),(max-aspect-ratio:1/1)').matches
+    kit.compact = matchMedia('(max-width:850px),(max-aspect-ratio:1/1)').matches
+    kit.phone = kit.compact && !matchMedia('(max-height:540px) and (min-aspect-ratio: 1/1)').matches
     kit.width = width
     kit.height = height
     renderer.setPixelRatio(

@@ -21,3 +21,41 @@ The face photo is pending. LinkedIn, X and Instagram are omitted until real URLs
 ## Review
 
 Evidence for this round is local under `prompt/shots/fixes/`. Earlier benchmark results belong to the earlier design.
+
+### Screens and interactions
+
+Headless Chrome 159 ran the production preview on Windows. Each local sheet has ten frames, in order from the opening through the two statements, five projects, Skills and Contact.
+
+[390 × 844](prompt/shots/fixes/review-390.jpg) · [820 × 1180](prompt/shots/fixes/review-820.jpg) · [1280 × 720](prompt/shots/fixes/review-1280.jpg) · [1440 × 900](prompt/shots/fixes/review-1440.jpg) · [2455 × 1250](prompt/shots/fixes/review-2455.jpg) · [3440 × 1440](prompt/shots/fixes/review-3440.jpg)
+
+- The [hover sequence](prompt/shots/fixes/hover-series.jpg) samples the shoulder, glass and departure every 100 ms using Playwright's clock. I saw no orange wipe in the 23 frames. The placeholder stayed closed and out of keyboard navigation.
+- The [temporary reveal](prompt/shots/fixes/reveal.jpg) used a Moon map as an unmistakable test image. Mouse enter and leave, Enter and Space, emulated taps, the landing and Plain view showed the expected changes. A swipe from the suit scrolled. The placeholder was restored in source and build and its checksum matched the original.
+- I checked the skill hover, keyboard motion and tap reset, plus the cursor over GitHub, the suit, a screenshot and a skill. I checked navigation with Tab, skip, the five project controls, all four case-study links and Back. I also checked the phone menu, gallery keyboard controls and remembered view choice.
+- I opened the site with JavaScript disabled, reduced motion, unavailable WebGL, data saver and low memory. The plain HTML retained the statements, project links, social links and résumé. A separate check without the reviewed file omitted the résumé buttons.
+- The [contrast check](prompt/shots/fixes/contrast.txt) compared text color with the background at the same pixels with text hidden. The lowest measured ratio across the opening and Contact plates at all six sizes was 7.23 to 1. The extra [small-screen review](prompt/shots/fixes/small-screens.jpg) led to corrections for short windows and landscape phones.
+
+### Planet lighting
+
+I checked [the planets](prompt/shots/fixes/bodies.jpg) with the HTML overlays hidden at 1440 × 900, then [magnified the edges](prompt/shots/fixes/edges.jpg) twice. The [pixel check](prompt/shots/fixes/light.json) used the projected disc intersected with the viewport. I counted pixels with sRGB luma of at least 55 out of 255 as clearly lit. This is a visual threshold for this check.
+
+| Planet | Lit area |
+| --- | ---: |
+| Earth | 77.12% |
+| Mars | 57.26% |
+| Neptune | 52.71% |
+| Saturn | 73.12% |
+| Moon | 45.29% |
+
+JARVIS had 391,032 pixels inside the visible lunar disc. The project stops contain no demonstration geometry or annotations. The simulator's network diagram belongs to the HTML screenshot.
+
+### Performance and scope
+
+Chrome reported hardware rendering via ANGLE Direct3D 11 on an NVIDIA GeForce RTX 5060 with an Intel Core Ultra 5 225F. The [1280 × 720 test](prompt/shots/fixes/speed.json) averaged about 180 animation frames per second at the opening, Earth, Skills and black hole. At 2455 × 1250, a [20-second automatic scroll down and back](prompt/shots/fixes/drive.json) averaged 166 fps. The 95th percentile frame interval was 5.9 ms. Some frames took longer during scene changes. Staggering map uploads reduced the longest observed interval in these two runs from 295 to 128 ms. These are browser animation timings on this PC.
+
+Physical phones, other browsers, other graphics hardware and fitting the owner's actual photo were not tested. The production site was left alone.
+
+### Build and navigation checks
+
+The production build and all nine Node tests passed. Combined gzip size of the generated JavaScript was 220,047 bytes. [Browser checks](prompt/shots/fixes/verify.txt) found no missing local files or console errors across the six pages. Phone, tablet and desktop layout checks also covered short windows and landscape orientation.
+
+I compared 34 [scroll positions](prompt/shots/fixes/flight.jpg) on the way down and back with time and pointer motion frozen. The camera retraced its path. [Pixel differences](prompt/shots/fixes/reverse.json) greater than one channel level appeared inside the tilted Bluewire and Tech Your Future images. A [separate check](prompt/shots/fixes/match.json) confirmed identical sources, dimensions and coordinates on both passes. The pictures showed slight differences in how their detail was rendered, with no position jump.

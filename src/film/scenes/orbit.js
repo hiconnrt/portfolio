@@ -55,24 +55,55 @@ function images(kit) {
       : level === '2k' && ['earth-day', 'earth-night', 'mars', 'moon', 'saturn'].includes(name)
         ? '-2k'
         : '')
-  function fetchMap(key) {
+  // Decode off the rendering path. Stagger the large GPU uploads and drop
+  // stale requests if a menu jump or reversal changes the selected pair.
+  const uploads = []
+  function upload() {
+    const [key, entry] = uploads.shift()
+    if (!disposed && cache.get(key) === entry) {
+      kit.renderer.initTexture(entry.texture)
+      entry.ready = true
+      kit.invalidate()
+    }
+    if (uploads.length) requestAnimationFrame(upload)
+  }
+  async function fetchMap(key) {
     if (cache.has(key)) return
-    cache.set(key, null)
-    loader.load(
-      '/planets/' + key + '.webp',
-      (tex) => {
-        if (disposed || !wanted.has(key)) {
-          tex.dispose()
-          return
+    const entry = { ready: false, texture: null }
+    cache.set(key, entry)
+    let tex
+    try {
+      tex = await loader.loadAsync('/planets/' + key + '.webp')
+      if (!key.endsWith('-preview')) {
+        try {
+          const bitmap = await createImageBitmap(tex.image, {
+            imageOrientation: 'flipY',
+            premultiplyAlpha: 'none',
+            colorSpaceConversion: 'none',
+          })
+          tex.image = bitmap
+          tex.flipY = false
+          tex.addEventListener('dispose', () => bitmap.close())
+        } catch {
+          await tex.image.decode()
         }
-        tex.anisotropy = 16
-        if (!key.startsWith('earth-clouds')) tex.colorSpace = SRGBColorSpace
-        cache.set(key, tex)
-        kit.invalidate()
-      },
-      undefined,
-      () => cache.delete(key),
-    )
+      }
+    } catch {
+      tex?.dispose()
+      if (cache.get(key) === entry) cache.delete(key)
+      return
+    }
+    if (disposed || cache.get(key) !== entry) {
+      tex.dispose()
+      return
+    }
+    tex.anisotropy = 16
+    if (!key.startsWith('earth-clouds')) tex.colorSpace = SRGBColorSpace
+    entry.texture = tex
+    if (key.endsWith('-preview')) {
+      entry.ready = true
+      kit.invalidate()
+    } else if (uploads.push([key, entry]) === 1) requestAnimationFrame(upload)
   }
   const begin = () => {
     if (disposed) return
@@ -93,29 +124,27 @@ function images(kit) {
     update(f) {
       if (!started) return
       const first = f.t >= 2.65 && f.t < 9.36 ? f.project : -1
-      const level = kit.phone || kit.smallMaps ? '2k' : 'full'
+      const level = kit.compact || kit.smallMaps ? '2k' : 'full'
       const state = first + level
       if (state === previous) return
       previous = state
       wanted = new Set(maps.flat().map((n) => path(n, 'preview')))
       if (first >= 0)
         for (const name of maps.slice(first, first + 2).flat()) wanted.add(path(name, level))
-      for (const [key, tex] of cache)
+      for (const [key, entry] of cache)
         if (!wanted.has(key)) {
-          tex?.dispose()
+          entry.texture?.dispose()
           cache.delete(key)
         }
       wanted.forEach(fetchMap)
     },
     get(name) {
-      return (
-        cache.get(path(name, kit.phone || kit.smallMaps ? '2k' : 'full')) ||
-        cache.get(path(name, 'preview'))
-      )
+      const full = cache.get(path(name, kit.compact || kit.smallMaps ? '2k' : 'full'))
+      return full?.ready ? full.texture : cache.get(path(name, 'preview'))?.texture
     },
     dispose() {
       disposed = true
-      cache.forEach((tex) => tex?.dispose())
+      cache.forEach((entry) => entry.texture?.dispose())
       cache.clear()
     },
   }

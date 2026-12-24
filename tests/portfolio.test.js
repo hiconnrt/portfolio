@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, statSync, readdirSync } from 'node:fs'
+import { readFileSync, statSync, readdirSync, existsSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { dirname, resolve } from 'node:path'
 import { PerspectiveCamera, Vector2 } from 'three'
 import { scenes, target, length, frame } from '../src/film/director.js'
 import { resume, socials } from '../src/profile.js'
-import { existsSync } from 'node:fs'
+import { groups, path as iconPath } from '../src/film/skill-icons.js'
 import { path } from '../src/film/camera.js'
 
 const home = readFileSync('index.html', 'utf8')
@@ -89,7 +89,9 @@ test('built pages have local links, media, scripts, styles and hash targets', ()
   for (const name of pages) {
     const page = resolve('dist', name)
     const html = readFileSync(page, 'utf8')
-    for (const [, attr, raw] of html.matchAll(/\b(href|src|srcset|data-full)="([^"]*)"/g)) {
+    for (const [, attr, raw] of html.matchAll(
+      /\b(href|src|srcset|data-full|data-full-size)="([^"]*)"/g,
+    )) {
       for (const entry of attr === 'srcset' ? raw.split(',') : [raw]) {
         const url = entry.trim().split(/\s/)[0]
         assert.ok(url && url !== '#', name + ' has an empty link')
@@ -107,6 +109,37 @@ test('built pages have local links, media, scripts, styles and hash targets', ()
       }
     }
   }
+})
+test('the film has a complete local texture set and credits', () => {
+  const maps = [
+    'earth-day',
+    'earth-clouds',
+    'earth-night',
+    'mars',
+    'neptune',
+    'saturn',
+    'saturn-ring',
+    'moon',
+  ]
+  for (const name of maps) {
+    const levels = ['', '-preview']
+    if (!['earth-clouds', 'neptune', 'saturn-ring'].includes(name)) levels.push('-2k')
+    for (const level of levels)
+      assert.ok(statSync('dist/planets/' + name + level + '.webp').size > 0)
+  }
+  assert.ok(statSync('dist/planets/stars.webp').isFile())
+  assert.match(home, /solarsystemscope\.com\/textures\//)
+  assert.match(home, /creativecommons\.org\/licenses\/by\/4\.0\//)
+})
+test('each skill has one symbol and only the three learning tiles are flagged', () => {
+  assert.deepEqual(Object.keys(groups), ['AI', 'Web', 'Security', 'Tools'])
+  const all = Object.values(groups).flat()
+  assert.equal(new Set(all.map(([name]) => name)).size, 25)
+  for (const [, mark] of all) assert.ok(iconPath(mark).length)
+  assert.deepEqual(
+    all.filter(([, , learning]) => learning).map(([name]) => name),
+    ['Computer vision', 'Voice + gesture', 'React'],
+  )
 })
 test('production files stay within the JS budget and exclude local material', () => {
   const files = readdirSync('dist', { recursive: true })

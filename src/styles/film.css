@@ -94,6 +94,7 @@
   z-index: 2;
 }
 .film .stage #suit {
+  height: 100%;
   z-index: auto;
   visibility: visible !important;
 }

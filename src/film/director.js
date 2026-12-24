@@ -126,7 +126,12 @@ export function interfaceAt(go) {
     return button
   })
   panels[0].append(rail)
-  const pictures = all('.proj__shot img').map((img) => ({ img, srcset: img.srcset, alt: img.alt }))
+  const pictures = all('.proj__shot img').map((img) => ({
+    img,
+    srcset: img.srcset,
+    loading: img.loading,
+    alt: img.alt,
+  }))
   function set(el, v) {
     const hide = v <= 0
     if (el.inert !== hide) el.inert = hide
@@ -213,6 +218,7 @@ export function interfaceAt(go) {
         for (const item of pictures.slice(index, index + 2)) {
           const img = item.img
           if (!img.dataset.fullSize || img.getAttribute('srcset') === img.dataset.fullSize) continue
+          img.loading = 'eager'
           img.srcset = img.dataset.fullSize
           img.alt = img.dataset.filmAlt || item.alt
         }
@@ -223,7 +229,8 @@ export function interfaceAt(go) {
     dispose() {
       arc.remove()
       rail.remove()
-      for (const { img, srcset, alt } of pictures) {
+      for (const { img, srcset, loading, alt } of pictures) {
+        img.loading = loading
         img.srcset = srcset
         img.alt = alt
       }

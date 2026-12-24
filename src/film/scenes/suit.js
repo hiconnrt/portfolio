@@ -55,7 +55,7 @@ export async function build(kit, sky) {
       const rest = f.landing ? 0 : f.cover
       const spread = kit.phone ? 0.045 * f.left : 0.12 * f.right + 0.32 * f.left
       const scale = f.landing
-        ? 1 + 0.28 * (1 - f.settle)
+        ? 1 + 0.28 * (1 - f.settle) - (kit.phone && kit.height < 670 ? 0.19 * f.settle : 0)
         : 1 + z + spread + 0.65 * f.zoom + f.zoom ** 6 * Math.max(3, 5 / base.x)
       const c = config
       u.fit.value.set(c.x, c.y, c.scale, (c.rotation * Math.PI) / 180)
@@ -74,7 +74,8 @@ export async function build(kit, sky) {
       u.offset.value.copy(f.pointer)
       u.dive.value = f.landing ? 0 : f.glassBlend
       u.through.value = f.landing ? 0 : f.through
-      if (f.landing && kit.phone) u.anchor.value.y += kit.height < 780 ? 0.205 : 0.151
+      if (f.landing && kit.phone)
+        u.anchor.value.y += kit.height < 670 ? 0.26 : kit.height < 780 ? 0.205 : 0.151
       word.style.opacity = f.landing ? 1 : rest
       field.style.opacity = 0.18 * (f.landing ? 1 : rest)
       word.style.transform =

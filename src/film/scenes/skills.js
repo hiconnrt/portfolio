@@ -3,9 +3,8 @@ import { groups, path } from '../skill-icons'
 import { ease } from '../director'
 import '../../styles/skills.css'
 
-export function build(kit) {
-  const section = $('#skills'),
-    long = $('.caps'),
+export function build() {
+  const long = $('.caps'),
     grid = document.createElement('div')
   const note = document.createElement('p')
   note.className = 'learning-note'

@@ -194,7 +194,8 @@
 .tune button {
   color: var(--ember);
 }
-@media (min-aspect-ratio: 1/1) and (min-width: 851px) {
+@media (min-aspect-ratio: 1/1) and (min-width: 851px),
+  (min-aspect-ratio: 1/1) and (max-height: 540px) {
   .word {
     font-size: min(36vw, 59svh);
     top: 19%;
@@ -204,7 +205,7 @@
     transform: scaleX(0.98);
   }
 }
-@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+@media (max-width: 850px) and (min-height: 541px), (max-aspect-ratio: 1/1) {
   .stage {
     --photo: min(263vw, 137svh);
     --center: 53svh;
@@ -223,14 +224,15 @@
     transform-origin: left center;
   }
 }
-@media (max-height: 700px) and (max-width: 850px) {
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
   .stage {
     --center: 52svh;
     --photo: min(246vw, 118svh);
   }
 }
 /* 1. JA and VA are measured from the astronaut, not from the edges of the screen */
-@media (min-aspect-ratio: 1/1) and (min-width: 851px) {
+@media (min-aspect-ratio: 1/1) and (min-width: 851px),
+  (min-aspect-ratio: 1/1) and (max-height: 540px) {
   .stage {
     --gap: calc(var(--photo) * 0.148);
     --type: min(var(--photo) * 0.308, (45vw - var(--gap)) / 0.79);
@@ -382,7 +384,7 @@ html:not(.film) #glass {
   left: auto;
   right: 5.5vw;
 }
-@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+@media (max-width: 850px) and (min-height: 541px), (max-aspect-ratio: 1/1) {
   .film .statements p {
     left: var(--edge);
     width: 89%;
