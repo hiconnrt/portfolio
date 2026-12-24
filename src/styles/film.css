@@ -29,8 +29,18 @@
 .film .identity,.film #suit .actions{z-index:2;clip-path:inset(calc(100% * (1 - var(--reveal))) 0 0)}
 .film .bar{background:none;pointer-events:none}
 .film .bar>*{pointer-events:auto}
+.film .bar :is(a,button){transition:none}
+.film #suit[inert] .labels{display:none}
+.film .stage #chess p{background:linear-gradient(90deg,rgb(7 7 11/.94),rgb(7 7 11/.86));padding:14px 18px;border-radius:15px;margin-left:-18px}
+.film #suit .word{transition:none}
+.dark .bar{background:linear-gradient(var(--void),rgb(7 7 11/.82) 76%,transparent)!important}
 .dark{--text:var(--flare);--paper:var(--void);--quiet:var(--dust);--focus:var(--ember);background:var(--void)}
 .dark .bar{background:linear-gradient(var(--void),transparent)}
+.film .stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--flare);opacity:0;z-index:4}
+.film:not(.dark) .stage:has(#suit[inert]):after{opacity:calc(1 - var(--return))}
+.film:not(.dark) .stage:has(#suit[inert]) .word{visibility:hidden}
+.film .stage #chess{background:linear-gradient(90deg,rgb(7 7 11/.92),rgb(7 7 11/.78) 83%,transparent);padding:2vw}
+.film #chess h2{font-size:clamp(35px,4.2vw,84px)}
 .eclipse :is(.bar,.track){visibility:hidden}
 .track{position:fixed;z-index:5;right:9px;top:35%;height:30%;width:32px;color:var(--text)}
 .track svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1;overflow:visible}

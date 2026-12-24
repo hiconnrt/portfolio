@@ -19,7 +19,7 @@ export function frame(progress){
  zoom:ease(0,1.99,t),dive:ease(1.12,2.05,t),through:ease(1.67,2.08,t),
  pull:ease(8.75,9.5,t),gather:ease(8.9,9.42,t),heat:ease(10.25,12.85,t),
  gravity:ease(13.21,13.89,t),fall:ease(13.35,13.97,t),flash:ease(14.17,14.55,t),
- landing:t>=14.17,day:t<1.35||t>=14.36,black:t>=13.97&&t<14.17,
+ landing:t>=14.17,day:t<1.13||t>=14.36,black:t>=13.97&&t<14.17,
  arrival:ease(14.42,14.98,t)}
 }
 export function interfaceAt(go){
@@ -52,7 +52,8 @@ export function interfaceAt(go){
  update(f){
  const {t,orbit,flight,day}=f
  root.classList.toggle('dark',!day)
- root.classList.toggle('eclipse',t>13.77&&t<14.55)
+ root.style.setProperty('--return',t<14.55?1:ease(14.55,14.97,t))
+ root.classList.toggle('eclipse',t>13.77&&t<14.84)
  const scene=scenes.findIndex(s=>t<s.end),i=scene<0?6:scene
  const s=scenes[i]
  line.style.strokeDashoffset=1-(i+range(s.start,s.end,t))/6

@@ -38,7 +38,7 @@ void main(){
  }
  interior*=1.-smoothstep(.64,1.07,d);
  vec3 photo=texture2D(glass,q+vec2(.012*wipe,0.)).rgb;
- vec2 reflected=mix(.5+p*(.39+.065*d*d)+mouse*.06,vUv,through);
+ vec2 reflected=mix(.5+p*(.39+.065*d*d)+mouse*.06,vUv,smoothstep(.15,1.,dive)*.84+.16*through);
  vec3 scene=texture2D(sky,reflected+.08*p*sin(through*3.14159)).rgb;
  vec3 closed=photo+scene*.36;
  vec3 inside=mix(closed,interior,wipe)+ember*rim;
