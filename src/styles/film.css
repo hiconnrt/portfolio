@@ -1,107 +1,522 @@
-.film #main{height:1650svh}
-.readout{position:absolute;bottom:8%;left:71%;transform:translateX(-50%);z-index:2;color:var(--flare);background:var(--void);padding:8px 14px;border-bottom:1px solid var(--disc2);font-size:16px;font-weight:520;white-space:nowrap}
-@media(max-width:850px),(max-aspect-ratio:1/1){.readout{top:46%;bottom:auto;left:50%;font-size:14px}}
-.film .stage>section:not(#suit,#contact){background:transparent}
-.film .stage #contact{--text:var(--ink);--paper:var(--suit);--quiet:var(--slate);--focus:var(--ember-deep)}
-.film .stage .proj{background:transparent}
-.film #about .about{background:linear-gradient(transparent,rgb(7 7 11/.83) 15%);border-radius:25px;padding:3vh 2vw}
-@media(max-width:850px),(max-aspect-ratio:1/1){
-.film #about .about{background:rgb(7 7 11/.88);padding:14px}
-.film #about .about__text p:not(:first-of-type){display:none}
-.film #about .facts{font-size:15px}
-.film .stage #contact{background:var(--suit)}
-.film .stage #contact .soon{top:-38px}
-.film .stage #contact .invite p{line-height:1.32;margin-bottom:.3em}
-.film .stage #contact .invite{padding-top:14px}
-.film .stage #contact .invite h2{max-width:34ch;margin-bottom:8px}
-.film .stage #contact .invite .mail{margin-top:4px}
-.film .stage #contact #copy{padding:4px 0}
-.film .stage #contact .actions{padding:6px var(--edge)}
-.film .stage #contact footer{padding-block:10px}
+.frozen * {
+  transition: none !important;
 }
-.film .stage .proj__row{box-shadow:0 0 0 1px rgb(252 250 249/.1) inset}
-.film .stage{height:100svh;position:sticky;top:0;overflow:clip;isolation:isolate}
-.film .stage>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.film .stage>section{position:absolute;inset:0;background:none;padding:0;height:100%;visibility:hidden;pointer-events:none;z-index:2}
-.film .stage #suit{z-index:auto;visibility:visible!important}
-.film #suit[inert] :is(.identity,.actions){visibility:hidden}
-.film .stage :is(a,button){pointer-events:auto}
-.film .identity,.film #suit .actions{z-index:2;clip-path:inset(calc(100% * (1 - var(--reveal))) 0 0)}
-.film .bar{background:none;pointer-events:none}
-.film .bar>*{pointer-events:auto}
-.film .bar :is(a,button){transition:none}
-.film #suit[inert] .labels{display:none}
-.film .stage #chess p{background:linear-gradient(90deg,rgb(7 7 11/.94),rgb(7 7 11/.86));padding:14px 18px;border-radius:15px;margin-left:-18px}
-.film #suit .word{transition:none}
-.dark .bar{background:linear-gradient(var(--void),rgb(7 7 11/.82) 76%,transparent)!important}
-.dark{--text:var(--flare);--paper:var(--void);--quiet:var(--dust);--focus:var(--ember);background:var(--void)}
-.dark .bar{background:linear-gradient(var(--void),transparent)}
-.film .stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--flare);opacity:0;z-index:4}
-.film:not(.dark) .stage:has(#suit[inert]):after{opacity:calc(1 - var(--return))}
-.film:not(.dark) .stage:has(#suit[inert]) .word{visibility:hidden}
-.film .stage #chess{background:linear-gradient(90deg,rgb(7 7 11/.92),rgb(7 7 11/.78) 83%,transparent);padding:2vw}
-.film #chess h2{font-size:clamp(35px,4.2vw,84px)}
-.eclipse :is(.bar,.track){visibility:hidden}
-.track{position:fixed;z-index:5;right:9px;top:35%;height:30%;width:32px;color:var(--text)}
-.track svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1;overflow:visible}
-.track path:first-child{opacity:.26}
-.track path+path{stroke-dasharray:1;stroke:var(--focus)}
-.track a{position:absolute;display:grid;place-items:center;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%}
-.track a:before{content:"";width:5px;height:5px;background:var(--text);border-radius:100%;box-shadow:0 0 0 1px var(--paper)}
-.track a:is(:hover,[aria-current]):before{background:var(--focus);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--focus)}
-.film #work>h2,.film #experience>h2{display:none}
-.film .stage>section:where(#about,#chess,#skills),.film .stage :where(.proj,.prog){position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:39vw;height:auto;inset-inline-end:auto;bottom:auto;padding:0;border:none;clip-path:inset(0 calc((1 - var(--reveal))*100%) 0 0 round 20px)}
-.film .proj{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:0;max-width:630px}
-.film .proj__shot{width:min(40%,28svh);margin:0 0 -1px}
-.film .proj__shot img{border-radius:24px 24px 0 0}
-.film .proj__shot figcaption{display:none}
-.film .proj__row{background:var(--hull);padding:clamp(20px,2vw,40px);border-radius:0 26px 26px 26px;width:100%;position:relative}
-.film .measure{position:absolute;bottom:100%;left:45%;border-bottom:1px solid var(--line)}
-.film .proj--next .measure{position:static}
-.film .proj--next .proj__row{border-radius:26px}
-.film .proj .meta{font-size:15px}
-.film .proj h3{font-size:clamp(24px,2.9vw,52px)}
-.film .stage #about{width:86vw;top:59%}
-.film #about .intro{display:none}
-.film #about .about{align-items:end}
-.film #experience .prog{width:85vw}
-.film #skills{width:86vw}
-.film .caps{grid-template-columns:repeat(4,1fr);gap:3vw}
-.film .cap h3{font-size:22px}
-.film #contact{display:flex;justify-content:space-between;align-items:end;padding:0 var(--edge) 66px;clip-path:inset(calc(100% * (1 - var(--reveal))) 0 0)}
-.film .invite,.film #contact .actions{background:var(--suit);padding:24px;border-radius:24px}
-.film #contact .actions{margin:0;display:grid}
-.film .invite{width:36vw}
-.film #contact h2{font-size:clamp(21px,2.1vw,42px)}
-.film .mail{font-size:1.8vw}
-.film footer{position:absolute;bottom:0;left:0;width:100%;padding-inline:var(--edge);background:var(--suit)}
-@media(max-width:850px),(max-aspect-ratio:1/1){
-.film #main{height:1200svh}
-.film .stage #about,.film .stage #chess,.film .stage #skills,.film #work .proj,.film #experience .prog{left:5vw;width:89vw;max-width:none;top:auto;bottom:4svh;transform:none}
-.film .proj__shot{width:30%;max-width:14svh}
-.film .measure{font-size:20px;left:36%}
-.film .proj__row{padding:18px}
-.film .proj p{margin-top:8px;line-height:1.36}
-.film .proj__go{margin-top:14px}
-.film .proj__go a{font-size:15px}
-.film .proj .meta{display:none}
-.film .prog{gap:10px}
-.film .prog .cert{display:grid;grid-template-columns:35% 1fr;gap:12px}
-.film #about .about{display:block}
-.film #about .facts{margin-top:18px}
-.film .facts div{padding:5px 0}
-.film .school img{display:none}
-.film #skills,.film #about,.film .prog,.film .proj{max-height:82svh;overflow-y:auto;pointer-events:auto}
-.film .caps{grid-template-columns:100%}
-.track{transform:scale(.65);transform-origin:right;top:16%;right:4px}
-.film #contact{display:block;top:auto;bottom:0;height:auto;padding:0 0 52px;background:var(--suit);border-radius:24px 24px 0 0}
-.film .invite{width:auto;padding:20px var(--edge) 0}
-.film #contact .actions{display:flex;padding:12px var(--edge)}
-.film .mail{font-size:5.2vw}
-.film .invite p{font-size:16px}
+.stats {
+  position: fixed;
+  z-index: 45;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--void);
+  font-size: 14px;
+  color: var(--flare);
+  padding: 5px 9px;
+  white-space: nowrap;
+  border-radius: 10px;
+  pointer-events: none;
 }
-@media(max-height:690px) and (min-aspect-ratio:1/1){
-.film :is(.proj,.prog,#about,#skills,#chess){max-height:78svh;overflow:auto;top:55%;bottom:auto;transform:translateY(-50%);pointer-events:auto}
-.film .proj__shot{width:90px}
-.film .proj{justify-content:flex-end}
+.film #main {
+  height: 1650svh;
+}
+.readout small:not([hidden]) {
+  display: block;
+  color: var(--dust);
+  text-align: center;
+  font-size: 14px;
+}
+.readout {
+  position: absolute;
+  bottom: 8%;
+  left: 71%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: var(--flare);
+  background: var(--void);
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--disc2);
+  font-size: 16px;
+  font-weight: 520;
+  white-space: nowrap;
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .readout {
+    top: 46%;
+    bottom: auto;
+    left: 50%;
+    font-size: 14px;
+  }
+}
+.film .stage > section:not(#suit, #contact) {
+  background: transparent;
+}
+.film .stage #contact {
+  --text: var(--ink);
+  --paper: var(--suit);
+  --quiet: var(--slate);
+  --focus: var(--ember-deep);
+}
+.film .stage .proj {
+  background: transparent;
+}
+.film #about .about {
+  background: linear-gradient(transparent, rgb(7 7 11/0.83) 15%);
+  border-radius: 25px;
+  padding: 3vh 2vw;
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .film #about .about {
+    background: rgb(7 7 11/0.88);
+    padding: 14px;
+  }
+  .film #about .about__text p:not(:first-of-type) {
+    display: none;
+  }
+  .film #about .facts {
+    font-size: 15px;
+  }
+  .film .stage #contact {
+    background: var(--suit);
+    clip-path: inset(calc(100% - (100% + 48px) * var(--reveal)) 0 0);
+  }
+  .film .stage #contact .soon {
+    z-index: 3;
+    top: -38px;
+  }
+  .film .stage #contact .invite p {
+    line-height: 1.32;
+    margin-bottom: 0.3em;
+  }
+  .film .stage #contact .invite {
+    padding-top: 14px;
+  }
+  .film .stage #contact .invite h2 {
+    max-width: 34ch;
+    margin-bottom: 8px;
+  }
+  .film .stage #contact .invite .mail {
+    margin-top: 4px;
+  }
+  .film .stage #contact #copy {
+    padding: 4px 0;
+  }
+  .film .stage #contact .actions {
+    padding: 6px var(--edge);
+  }
+  .film .stage #contact footer {
+    padding-block: 10px;
+  }
+}
+.film .stage .proj__row {
+  box-shadow: 0 0 0 1px rgb(252 250 249/0.1) inset;
+}
+.film .stage {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: clip;
+  isolation: isolate;
+}
+.film .stage > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.film .stage > section {
+  position: absolute;
+  inset: 0;
+  background: none;
+  padding: 0;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.film .stage #suit {
+  z-index: auto;
+  visibility: visible !important;
+}
+.film #suit[inert] :is(.identity, .actions) {
+  visibility: hidden;
+}
+.film .stage :is(a, button) {
+  pointer-events: auto;
+}
+.film .identity,
+.film #suit .actions {
+  z-index: 2;
+  clip-path: inset(calc(100% * (1 - var(--reveal))) 0 0);
+}
+.film .bar {
+  background: linear-gradient(rgb(223 226 230/0.97), rgb(223 226 230/0.91) 72%, transparent);
+  pointer-events: none;
+}
+.film .stage {
+  background: var(--suit);
+}
+.film .bar #nav a:focus-visible {
+  outline-offset: 0;
+}
+.film .stage .proj__go a:focus-visible,
+.film #suit .actions a:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--focus);
+}
+.film .stage .proj__go .primary:focus-visible {
+  outline-color: var(--ink);
+}
+.film #suit .actions .primary:focus-visible {
+  outline-color: var(--flare);
+}
+.film .bar > * {
+  pointer-events: auto;
+}
+.film .bar :is(a, button) {
+  transition: none;
+}
+.film #suit[inert] .labels {
+  display: none;
+}
+.film .stage #chess p {
+  padding-bottom: 4px;
+}
+.film .stage #chess h2 {
+  isolation: isolate;
+}
+.film .stage #chess h2 div div {
+  padding-bottom: 0.07em;
+  margin-bottom: -0.07em;
+}
+.film .stage .prog__links,
+.film .stage .measure {
+  background: var(--void);
+  border-radius: 9px;
+  padding: 4px 8px;
+  width: fit-content;
+}
+.film .stage .measure {
+  font-size: clamp(18px, 1.7vw, 32px);
+}
+.film .stage .prog__body {
+  border-radius: 12px;
+}
+.film #suit .word {
+  transition: none;
+}
+.film.dark .bar {
+  background: linear-gradient(var(--void), rgb(7 7 11/0.92) 76%, transparent);
+}
+.dark {
+  --text: var(--flare);
+  --paper: var(--void);
+  --quiet: var(--dust);
+  --focus: var(--ember);
+  background: var(--void);
+}
+
+.film .stage:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--flare);
+  opacity: 0;
+  z-index: 4;
+}
+.film:not(.dark) .stage:has(#suit[inert]):after {
+  opacity: calc(1 - var(--return));
+}
+
+.film .stage > section#chess {
+  background: linear-gradient(90deg, rgb(7 7 11/0.92), rgb(7 7 11/0.87) 94%, rgb(7 7 11/0.87));
+  padding: 2vw;
+}
+.film #chess h2 {
+  font-size: clamp(35px, 4.2vw, 84px);
+}
+.eclipse :is(.bar, .track) {
+  visibility: hidden;
+}
+.track {
+  position: fixed;
+  z-index: 5;
+  right: 9px;
+  top: 35%;
+  height: 30%;
+  width: 32px;
+  color: var(--text);
+}
+.track svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  overflow: visible;
+}
+.track path:first-child {
+  opacity: 0.26;
+}
+.track path + path {
+  stroke-dasharray: 1;
+  stroke: var(--focus);
+}
+.track a {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.track a:before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--text);
+  border-radius: 100%;
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.track a:is(:hover, [aria-current]):before {
+  background: var(--focus);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px var(--focus);
+}
+.film #work > h2,
+.film #experience > h2 {
+  display: none;
+}
+.film .stage > section:where(#about, #chess, #skills),
+.film .stage :where(.proj, .prog) {
+  position: absolute;
+  left: 6vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 39vw;
+  height: auto;
+  inset-inline-end: auto;
+  bottom: auto;
+  padding: 0;
+  border: none;
+  clip-path: inset(0 calc((1 - var(--reveal)) * 100%) 0 0 round 20px);
+}
+.film .proj {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 0;
+  max-width: 630px;
+}
+.film .proj__shot {
+  width: min(40%, 28svh);
+  margin: 0 0 -1px;
+}
+.film .proj__shot img {
+  border-radius: 24px 24px 0 0;
+}
+.film .proj__shot figcaption {
+  display: none;
+}
+.film .proj__row {
+  background: var(--hull);
+  padding: clamp(20px, 2vw, 40px);
+  border-radius: 0 26px 26px 26px;
+  width: 100%;
+  position: relative;
+}
+.film .measure {
+  position: absolute;
+  bottom: 100%;
+  left: 45%;
+  border-bottom: 1px solid var(--line);
+}
+.film .proj--next .measure {
+  position: static;
+}
+.film .proj--next .proj__row {
+  border-radius: 26px;
+}
+.film .proj .meta {
+  font-size: 15px;
+}
+.film .proj h3 {
+  font-size: clamp(24px, 2.9vw, 52px);
+}
+.film .stage #about {
+  width: 86vw;
+  top: 59%;
+}
+.film #about .intro {
+  display: none;
+}
+.film #about .about {
+  align-items: end;
+}
+.film #experience .prog {
+  width: 85vw;
+}
+.film #skills {
+  width: 86vw;
+}
+.film .caps {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3vw;
+}
+.film .cap h3 {
+  font-size: 22px;
+}
+.film #contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0 var(--edge) 66px;
+  clip-path: inset(calc(100% * (1 - var(--reveal))) 0 0);
+}
+.film .invite,
+.film #contact .actions {
+  background: var(--suit);
+  padding: 24px;
+  border-radius: 24px;
+}
+.film #contact .actions {
+  margin: 0;
+  display: grid;
+}
+.film .invite {
+  width: 36vw;
+}
+.film #contact h2 {
+  font-size: clamp(21px, 2.1vw, 42px);
+}
+.film .mail {
+  font-size: 1.8vw;
+}
+.film footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding-inline: var(--edge);
+  background: var(--suit);
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .film #main {
+    height: 1200svh;
+  }
+  .film .stage #about,
+  .film .stage #chess,
+  .film .stage #skills,
+  .film #work .proj,
+  .film #experience .prog {
+    left: 5vw;
+    width: 89vw;
+    max-width: none;
+    top: auto;
+    bottom: 4svh;
+    transform: none;
+  }
+  .film .proj__shot {
+    width: 30%;
+    max-width: 14svh;
+  }
+  .film .measure {
+    font-size: 20px;
+    left: 36%;
+  }
+  .film .proj__row {
+    padding: 18px;
+  }
+  .film .proj p {
+    margin-top: 8px;
+    line-height: 1.36;
+  }
+  .film .proj__go {
+    margin-top: 14px;
+  }
+  .film .proj__go a {
+    font-size: 15px;
+  }
+  .film .proj .meta {
+    display: none;
+  }
+  .film .prog {
+    gap: 10px;
+  }
+  .film .prog .cert {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 12px;
+  }
+  .film #about .about {
+    display: block;
+  }
+  .film #about .facts {
+    margin-top: 18px;
+  }
+  .film .facts div {
+    padding: 5px 0;
+  }
+  .film .school img {
+    display: none;
+  }
+  .film #skills,
+  .film #about,
+  .film .prog,
+  .film .proj {
+    max-height: 82svh;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .film .caps {
+    grid-template-columns: 100%;
+  }
+  .track {
+    transform: scale(0.65);
+    transform-origin: right;
+    top: 16%;
+    right: 4px;
+  }
+  .film #contact {
+    display: block;
+    top: auto;
+    bottom: 0;
+    height: auto;
+    padding: 0 0 52px;
+    background: var(--suit);
+    border-radius: 24px 24px 0 0;
+  }
+  .film .invite {
+    width: auto;
+    padding: 20px var(--edge) 0;
+  }
+  .film #contact .actions {
+    display: flex;
+    padding: 12px var(--edge);
+  }
+  .film .mail {
+    font-size: 5.2vw;
+  }
+  .film .invite p {
+    font-size: 16px;
+  }
+}
+@media (max-height: 690px) and (min-aspect-ratio: 1/1) {
+  .film :is(.proj, .prog, #about, #skills, #chess) {
+    max-height: 78svh;
+    overflow: auto;
+    top: 55%;
+    bottom: auto;
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+  .film .proj__shot {
+    width: 90px;
+  }
+  .film .proj {
+    justify-content: flex-end;
+  }
 }

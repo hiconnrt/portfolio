@@ -1,2 +1,24 @@
-@font-face{font-family:Mona;src:url('/assets/fonts/mona.woff2') format('woff2');font-stretch:75% 125%;font-weight:200 900;font-display:swap}
-:root{--suit:#DFE2E6;--ink:#0B0B10;--slate:#4C4E5A;--void:#07070B;--hull:#15141C;--haze:#29272E;--flare:#FCFAF9;--dust:#A9A6B4;--ember:#F0A868;--ember-deep:#8A3F0E;--disc1:#6E5B4E;--disc2:#B39C8B;--disc3:#DFCEC1;--edge:clamp(20px,3.2vw,80px);--line:color-mix(in srgb,currentColor 23%,transparent)}
+@font-face {
+  font-family: Mona;
+  src: url('/assets/fonts/mona.woff2') format('woff2');
+  font-stretch: 75% 125%;
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --suit: #dfe2e6;
+  --ink: #0b0b10;
+  --slate: #4c4e5a;
+  --void: #07070b;
+  --hull: #15141c;
+  --haze: #29272e;
+  --flare: #fcfaf9;
+  --dust: #a9a6b4;
+  --ember: #f0a868;
+  --ember-deep: #8a3f0e;
+  --disc1: #6e5b4e;
+  --disc2: #b39c8b;
+  --disc3: #dfcec1;
+  --edge: clamp(20px, 3.2vw, 80px);
+  --line: color-mix(in srgb, currentColor 23%, transparent);
+}

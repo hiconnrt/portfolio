@@ -1,264 +1,567 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyber Compromise Simulator · Javokhir Uktamov</title>
-<meta name="description" content="A network attack simulator from NYU Tandon CS4CS. How it models spread through flat and segmented networks, what the numbers say, and what it leaves out.">
-<meta name="author" content="Javokhir Uktamov">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#DFE2E6" id="themeColorMeta">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cyber Compromise Simulator · Javokhir Uktamov</title>
+    <meta
+      name="description"
+      content="A network attack simulator from NYU Tandon CS4CS. How it models spread through flat and segmented networks, what the numbers say, and what it leaves out."
+    />
+    <meta name="author" content="Javokhir Uktamov" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#DFE2E6" id="themeColorMeta" />
 
-<link rel="canonical" href="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/cyber-compromise-simulator/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Javokhir Uktamov">
-<meta property="og:title" content="Cyber Compromise Simulator · Javokhir Uktamov">
-<meta property="og:description" content="A network attack simulator from NYU Tandon CS4CS. How it models spread through flat and segmented networks, what the numbers say, and what it leaves out.">
-<meta property="og:url" content="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/cyber-compromise-simulator/">
-<meta property="og:image" content="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/assets/og/cyber-compromise-simulator.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cyber Compromise Simulator, a project by a team including Javokhir Uktamov, with a screenshot.">
-<meta name="twitter:card" content="summary_large_image">
+    <link
+      rel="canonical"
+      href="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/cyber-compromise-simulator/"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Javokhir Uktamov" />
+    <meta property="og:title" content="Cyber Compromise Simulator · Javokhir Uktamov" />
+    <meta
+      property="og:description"
+      content="A network attack simulator from NYU Tandon CS4CS. How it models spread through flat and segmented networks, what the numbers say, and what it leaves out."
+    />
+    <meta
+      property="og:url"
+      content="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/cyber-compromise-simulator/"
+    />
+    <meta
+      property="og:image"
+      content="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/assets/og/cyber-compromise-simulator.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cyber Compromise Simulator, a project by a team including Javokhir Uktamov, with a screenshot."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
 
-<link rel="icon" href="../../favicon.ico" sizes="32x32">
-<link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+    <link rel="icon" href="../../favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
 
-<link rel="preload" href="/assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/project.css">
-<script type="module" src="/src/project.js"></script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "WebPage",
- "name": "Cyber Compromise Simulator",
- "description": "A network attack simulator from NYU Tandon CS4CS. How it models spread through flat and segmented networks, what the numbers say, and what it leaves out.",
- "url": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/cyber-compromise-simulator/",
- "primaryImageOfPage": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/assets/og/cyber-compromise-simulator.jpg",
- "inLanguage": "en",
- "author": {
-  "@type": "Person",
-  "name": "Javokhir Uktamov",
-  "url": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/"
- },
- "about": {
-  "@type": "WebApplication",
-  "name": "Cyber Compromise Simulator",
-  "url": "https://cyber-compromise-simulator.onrender.com"
- }
-}
-</script></head>
-<body id="top"><a href="#main" class="skip">Skip to content</a>
-<header class="bar"><a class="brand" href="../../">JAVA</a><button id="menu" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="../../#work">Work</a><a href="../../#experience">Experience</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav></header>
-<main id="main" tabindex="-1">
-<p class="crumb shell"><a class="link" href="../../#work">← All projects</a></p>
+    <link rel="preload" href="/assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/project.css" />
+    <script type="module" src="/src/project.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Cyber Compromise Simulator",
+        "description": "A network attack simulator from NYU Tandon CS4CS. How it models spread through flat and segmented networks, what the numbers say, and what it leaves out.",
+        "url": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/cyber-compromise-simulator/",
+        "primaryImageOfPage": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/assets/og/cyber-compromise-simulator.jpg",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "name": "Javokhir Uktamov",
+          "url": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/"
+        },
+        "about": {
+          "@type": "WebApplication",
+          "name": "Cyber Compromise Simulator",
+          "url": "https://cyber-compromise-simulator.onrender.com"
+        }
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="bar">
+      <a class="brand" href="../../">JAVA</a
+      ><button id="menu" hidden aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="../../#work">Work</a><a href="../../#experience">Experience</a
+        ><a href="../../#about">About</a><a href="../../#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <p class="crumb shell"><a class="link" href="../../#work">← All projects</a></p>
 
-<header class="case-head shell">
-  <div class="case-head__copy">
-    <p class="eyebrow">Cybersecurity research</p>
-    <h1>Cyber Compromise Simulator</h1>
-    <p class="case-lead">How far does an attack spread when an office network is split into departments, and when more of its computers are patched?</p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="https://cyber-compromise-simulator.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Open simulator, opens in a new tab">Open simulator</a>
-      <a class="btn" href="https://github.com/hiconnrt/Cyber-Compromise-Simulator" target="_blank" rel="noopener noreferrer" aria-label="Simulator source code on GitHub, opens in a new tab"><svg aria-hidden="true"><use href="#i-github"></use></svg>Source code</a>
-    </div>
-    <p class="case-tip">Every computer in it is made up. It does not scan or touch a real network. The first load can take up to a minute.</p>
-  </div>
-  <dl class="facts">
-    <div><dt>Status</dt><dd>Live</dd></div>
-    <div><dt>When</dt><dd>August 2026, online since November 2026</dd></div>
-    <div><dt>Team</dt><dd>Team of three in NYU Tandon’s CS4CS program</dd></div>
-    <div><dt>My role</dt><dd>I wrote the materials and methods and the conclusions.</dd></div>
-    <div><dt>Built with</dt><dd>React, TypeScript, Vite, Tailwind CSS, Canvas and Recharts</dd></div>
-  </dl>
-</header>
+      <header class="case-head shell">
+        <div class="case-head__copy">
+          <p class="eyebrow">Cybersecurity research</p>
+          <h1>Cyber Compromise Simulator</h1>
+          <p class="case-lead">
+            How far does an attack spread when an office network is split into departments, and when
+            more of its computers are patched?
+          </p>
+          <div class="btn-row">
+            <a
+              class="btn btn--primary"
+              href="https://cyber-compromise-simulator.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open simulator, opens in a new tab"
+              >Open simulator</a
+            >
+            <a
+              class="btn"
+              href="https://github.com/hiconnrt/Cyber-Compromise-Simulator"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Simulator source code on GitHub, opens in a new tab"
+              >Source code</a
+            >
+          </div>
+          <p class="case-tip">
+            Every computer in it is made up. It does not scan or touch a real network. The first
+            load can take up to a minute.
+          </p>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>Status</dt>
+            <dd>Live</dd>
+          </div>
+          <div>
+            <dt>When</dt>
+            <dd>August 2026, online since November 2026</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>Team of three in NYU Tandon’s CS4CS program</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>I wrote the materials and methods and the conclusions.</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>React, TypeScript, Vite, Tailwind CSS, Canvas and Recharts</dd>
+          </div>
+        </dl>
+      </header>
 
-<figure class="case-shot shell">
-  <a href="../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"  class="shot__view" data-lightbox aria-label="Enlarge: the segmented network" data-cap="A segmented network during a run. Red is compromised, orange is vulnerable, blue is patched. Dashed lines cross between departments.">
-    <img src="../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"
-         srcset="../../assets/projects/cyber-compromise-simulator/simulator-network-640.webp 640w, ../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp 1200w"
-         sizes="(min-width:1400px) 960px, (min-width:1000px) 70vw, 92vw" width="1200" height="900" fetchpriority="high" decoding="async"
-         alt="A simulated network of 100 computers in four departments. Red marks are compromised computers, orange are vulnerable, blue are patched, and dashed lines connect departments.">
-  </a>
-  <figcaption>A segmented network during a run. Red is compromised, orange is vulnerable, blue is patched. Dashed lines cross between departments.</figcaption>
-</figure>
-
-<section class="case-sec shell">
-  <h2>The question</h2>
-  <div class="case-body">
-    <p>Once one computer is compromised, an attacker tries to reach the next one. Two common defenses are splitting the network into separate parts, called segmentation, and keeping software up to date, called patching.</p>
-    <p>The simulator lets you change both and watch what happens. It is for students, and for anyone learning how network defenses work.</p>
-  </div>
-</section>
-
-<section class="case-sec shell">
-  <h2>The two networks</h2>
-  <div class="case-body">
-    <p>Both have about the same number of connections. What changes is where those connections go.</p>
-    <div class="nets">
-      <figure>
-        <h3>Flat</h3>
-        <svg viewBox="20 6 310 340" role="img" aria-label="A flat network: 40 computers in a ring, with 80 connections running in every direction.">
-          <path d="M71.9 249.9L235.1 57.1M235.1 57.1L175 285M175 285L115.4 58M115.4 58L134.9 298.5M134.9 298.5L258.4 91.6M258.4 91.6L260.6 260.6M260.6 260.6L261.6 237.9M261.6 237.9L111.6 262.3M111.6 262.3L265.9 128.7M265.9 128.7L288 232.6M288 232.6L257.1 115.3M257.1 115.3L90.1 259.9M90.1 259.9L291.5 193.4M291.5 193.4L124 275M124 275L84.8 129M84.8 129L216.6 303M216.6 303L211.9 61.3M211.9 61.3L299 175M299 175L74.2 159M74.2 159L291.3 137.2M291.3 137.2L41.5 175M41.5 175L241.3 83.8M241.3 83.8L57.4 136.8M57.4 136.8L159.2 75.2M159.2 75.2L85.5 109.9M85.5 109.9L79.7 205.9M79.7 205.9L137.5 59.7M137.5 59.7L57.6 193.6M57.6 193.6L302.5 216.4M302.5 216.4L195.9 42.9M195.9 42.9L297.3 155.6M297.3 155.6L240.2 264.7M240.2 264.7L64.1 231.5M64.1 231.5L175 68.1M175 68.1L111.9 88.1M111.9 88.1L153.8 308.6M153.8 308.6L231.7 286.4M231.7 286.4L102.5 102.5M102.5 102.5L193.6 292.4M193.6 292.4L71.9 249.9M84.8 129L134.9 298.5M159.2 75.2L153.8 308.6M64.1 231.5L235.1 57.1M115.4 58L297.3 155.6M258.4 91.6L64.1 231.5M74.2 159L153.8 308.6M261.6 237.9L115.4 58M134.9 298.5L195.9 42.9M57.6 193.6L211.9 61.3M260.6 260.6L291.3 137.2M231.7 286.4L137.5 59.7M115.4 58L216.6 303M71.9 249.9L240.2 264.7M111.9 88.1L124 275M216.6 303L102.5 102.5M258.4 91.6L124 275M195.9 42.9L90.1 259.9M260.6 260.6L241.3 83.8M111.6 262.3L299 175M159.2 75.2L102.5 102.5M258.4 91.6L257.1 115.3M216.6 303L85.5 109.9M57.6 193.6L231.7 286.4M291.5 193.4L137.5 59.7M137.5 59.7L153.8 308.6M153.8 308.6L124 275M291.5 193.4L216.6 303M297.3 155.6L57.4 136.8M240.2 264.7L57.4 136.8M153.8 308.6L90.1 259.9M64.1 231.5L71.9 249.9M115.4 58L90.1 259.9M124 275L57.6 193.6M85.5 109.9L74.2 159M84.8 129L193.6 292.4M134.9 298.5L111.9 88.1M216.6 303L240.2 264.7M261.6 237.9L134.9 298.5M291.5 193.4L84.8 129M216.6 303L57.6 193.6"/><path class="net-pc" d="M299 175h.01M291.5 193.4h.01M302.5 216.4h.01M288 232.6h.01M261.6 237.9h.01M260.6 260.6h.01M240.2 264.7h.01M231.7 286.4h.01M216.6 303h.01M193.6 292.4h.01M175 285h.01M153.8 308.6h.01M134.9 298.5h.01M124 275h.01M111.6 262.3h.01M90.1 259.9h.01M71.9 249.9h.01M64.1 231.5h.01M79.7 205.9h.01M57.6 193.6h.01M41.5 175h.01M74.2 159h.01M57.4 136.8h.01M84.8 129h.01M85.5 109.9h.01M102.5 102.5h.01M111.9 88.1h.01M115.4 58h.01M137.5 59.7h.01M159.2 75.2h.01M175 68.1h.01M195.9 42.9h.01M211.9 61.3h.01M235.1 57.1h.01M241.3 83.8h.01M258.4 91.6h.01M257.1 115.3h.01M265.9 128.7h.01M291.3 137.2h.01M297.3 155.6h.01"/>
-        </svg>
-        <figcaption>One open office. Any computer can be connected to any other.</figcaption>
-      </figure>
-      <figure>
-        <h3>Segmented</h3>
-        <svg viewBox="20 6 310 340" role="img" aria-label="A segmented network: 40 computers in four departments, HR, Finance, IT and Engineering. 72 connections stay inside a department and 10 cross between them.">
-          <path d="M62.6 69.8L84.1 116.8M84.1 116.8L40.8 93.8M40.8 93.8L40.5 83.6M40.5 83.6L121.3 78.5M121.3 78.5L113.3 63.8M113.3 63.8L49.4 55.6M49.4 55.6L74.1 52.3M74.1 52.3L91.3 132.4M91.3 132.4L88.1 107.5M88.1 107.5L62.6 69.8M49.4 55.6L40.8 93.8M113.3 63.8L84.1 116.8M88.1 107.5L121.3 78.5M40.5 83.6L62.6 69.8M113.3 63.8L40.5 83.6M84.1 116.8L74.1 52.3M40.8 93.8L113.3 63.8M84.1 116.8L88.1 107.5M300.3 111.4L279 134.4M279 134.4L298.4 109.5M298.4 109.5L286.1 55.2M286.1 55.2L260 142.5M260 142.5L245.6 120.9M245.6 120.9L301.6 129.4M301.6 129.4L279.5 82.6M279.5 82.6L267 117M267 117L295 90.8M295 90.8L300.3 111.4M286.1 55.2L279.5 82.6M298.4 109.5L300.3 111.4M301.6 129.4L295 90.8M298.4 109.5L245.6 120.9M279 134.4L286.1 55.2M267 117L301.6 129.4M279 134.4L245.6 120.9M295 90.8L279 134.4M106.7 264L114.6 249.3M114.6 249.3L107 293.3M107 293.3L102 270.1M102 270.1L74.1 256.9M74.1 256.9L71.3 219.7M71.3 219.7L89.2 232M89.2 232L86.3 208.6M86.3 208.6L40.2 239.3M40.2 239.3L99 245.3M99 245.3L106.7 264M107 293.3L86.3 208.6M40.2 239.3L114.6 249.3M106.7 264L89.2 232M114.6 249.3L86.3 208.6M71.3 219.7L114.6 249.3M99 245.3L74.1 256.9M114.6 249.3L102 270.1M71.3 219.7L102 270.1M254 301.1L222.2 245.9M222.2 245.9L283.6 305M283.6 305L271.8 294.3M271.8 294.3L246.3 251M246.3 251L276.8 251.8M276.8 251.8L253.9 238.2M253.9 238.2L236.4 258.8M236.4 258.8L237.3 287.3M237.3 287.3L223.8 276M223.8 276L254 301.1M276.8 251.8L283.6 305M223.8 276L276.8 251.8M283.6 305L253.9 238.2M276.8 251.8L237.3 287.3M223.8 276L253.9 238.2M222.2 245.9L237.3 287.3M271.8 294.3L254 301.1M246.3 251L222.2 245.9"/><path class="net-cross" d="M102 270.1L271.8 294.3M106.7 264L245.6 120.9M267 117L74.1 52.3M89.2 232L286.1 55.2M62.6 69.8L253.9 238.2M286.1 55.2L114.6 249.3M74.1 52.3L279.5 82.6M40.2 239.3L121.3 78.5M86.3 208.6L253.9 238.2M107 293.3L62.6 69.8"/><path class="net-pc" d="M62.6 69.8h.01M286.1 55.2h.01M107 293.3h.01M254 301.1h.01M113.3 63.8h.01M260 142.5h.01M89.2 232h.01M271.8 294.3h.01M74.1 52.3h.01M295 90.8h.01M99 245.3h.01M246.3 251h.01M88.1 107.5h.01M279 134.4h.01M74.1 256.9h.01M283.6 305h.01M40.8 93.8h.01M245.6 120.9h.01M106.7 264h.01M222.2 245.9h.01M91.3 132.4h.01M267 117h.01M86.3 208.6h.01M236.4 258.8h.01M84.1 116.8h.01M298.4 109.5h.01M71.3 219.7h.01M276.8 251.8h.01M121.3 78.5h.01M279.5 82.6h.01M102 270.1h.01M237.3 287.3h.01M49.4 55.6h.01M300.3 111.4h.01M114.6 249.3h.01M253.9 238.2h.01M40.5 83.6h.01M301.6 129.4h.01M40.2 239.3h.01M223.8 276h.01"/>
-          <text x="90" y="22">HR</text><text x="260" y="22">Finance</text><text x="90" y="338">IT</text><text x="260" y="338">Engineering</text>
-        </svg>
-        <figcaption>Four departments. Only the 10 dashed lines cross between them.</figcaption>
-      </figure>
-    </div>
-    <p class="meta">Drawn with the simulator's own network code, using 40 computers instead of the usual 100 so the lines are easier to see.</p>
-  </div>
-</section>
-
-<section class="case-sec shell">
-  <h2>How one run works</h2>
-  <div class="case-body">
-    <p>These are the default settings. You can change most of them in the simulator.</p>
-  </div>
-  <div class="case-wide">
-    <figure class="flow">
-      <ol aria-label="Steps in one run">
-        <li><p class="label">Build</p><b>Make a network</b><p>100 computers, with about six connections each.</p></li>
-        <li><p class="label">Patch</p><b>Protect some of it</b><p>A quarter of the computers are patched, chosen at random. One unpatched computer starts out compromised.</p></li>
-        <li><p class="label">Spread</p><b>Try every neighbor</b><p>At each step, compromised computers try the ones they connect to. It works 70% of the time on an unpatched computer and 10% on a patched one.</p></li>
-        <li><p class="label">Stop</p><b>Count the damage</b><p>The run ends when a step reaches nobody new, or after 50 steps.</p></li>
-      </ol>
-    </figure>
-  </div>
-</section>
-
-<section class="case-sec shell">
-  <h2>Decisions</h2>
-  <div class="case-body choices">
-    <div class="choice">
-      <h3>Many runs, not one</h3>
-      <dl>
-        <div><dt>Instead of</dt><dd>Trusting a single run.</dd></div>
-        <div><dt>Why</dt><dd>One run depends on luck. The full experiment does 30 runs for each of 8 setups, 240 in total, and shows how much they vary.</dd></div>
-        <div><dt>The cost</dt><dd>It gives an average and a range, which takes more explaining than one number.</dd></div>
-      </dl>
-    </div>
-    <div class="choice">
-      <h3>Randomness you can repeat</h3>
-      <dl>
-        <div><dt>Instead of</dt><dd>New random numbers every time.</dd></div>
-        <div><dt>Why</dt><dd>Each run starts from a seed number. The same seed gives the same network and the same result, so anyone can check it.</dd></div>
-        <div><dt>The cost</dt><dd>One seed is still one sample. You have to try several.</dd></div>
-      </dl>
-    </div>
-    <div class="choice">
-      <h3>Everyone moves at once</h3>
-      <dl>
-        <div><dt>Instead of</dt><dd>Updating computers one after another.</dd></div>
-        <div><dt>Why</dt><dd>A computer reached in this step cannot attack until the next one, so nobody gets a head start from being first in the list.</dd></div>
-        <div><dt>The cost</dt><dd>Real attacks do not wait for turns.</dd></div>
-      </dl>
-    </div>
-    <div class="choice">
-      <h3>It all runs in the browser</h3>
-      <dl>
-        <div><dt>Instead of</dt><dd>Running the experiments on a server.</dd></div>
-        <div><dt>Why</dt><dd>There is nothing to install and no account to make.</dd></div>
-        <div><dt>The cost</dt><dd>Big experiments use your own computer's power.</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="case-sec shell">
-  <h2>What the numbers say</h2>
-  <div class="case-body">
-    <p><b>Patching helped. Splitting the network slowed the attack but did not stop it.</b> The averages also hide something. At 75% patched, about a quarter of the runs ended almost at once, and every other run still reached 90% of the computers or more.</p>
-    <div class="results-wrap" role="region" aria-label="Results table" tabindex="0">
-    <table class="results">
-      <caption>Averages from 30 runs per row, using the default settings and seed 42.</caption>
-      <thead>
-        <tr><td></td><th class="is-group" colspan="2" scope="colgroup">Computers compromised</th><th class="is-group" colspan="2" scope="colgroup">New ones in the busiest step</th></tr>
-        <tr><th scope="col">Patched</th><th scope="col">Flat</th><th scope="col">Seg&shy;mented</th><th scope="col">Flat</th><th scope="col">Seg&shy;mented</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">0%</th><td>96.7%</td><td>100%</td><td>41.5</td><td>32.4</td></tr>
-        <tr><th scope="row">25%</th><td>92.5%</td><td>88.8%</td><td>30.3</td><td>22.8</td></tr>
-        <tr><th scope="row">50%</th><td>82.0%</td><td>82.4%</td><td>19.2</td><td>15.4</td></tr>
-        <tr><th scope="row">75%</th><td>71.9%</td><td>75.0%</td><td>12.3</td><td>11.3</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p>At 25% patched, the simulator's own tests found no reliable difference between the two layouts in how far the attack got (p = 0.60). You can see the same table in the simulator under Research Experiment.</p>
-  </div>
-</section>
-
-<section class="case-sec shell">
-  <h2>What it leaves out</h2>
-  <div class="case-body">
-    <ul class="bullets">
-      <li><div><b>Nobody fights back.</b> Compromised computers are never found or cleaned up, and they keep trying at every step. That is a big reason most runs end so high.</div></li>
-      <li><div><b>The odds are chosen, not measured.</b> The 70% and 10% are settings, not data from real attacks.</div></li>
-      <li><div><b>Every computer is alike.</b> Real networks have servers, firewalls and accounts with different levels of access.</div></li>
-      <li><div><b>One quiet step ends the run,</b> even when the attack could still have spread later.</div></li>
-    </ul>
-    <p>So this is a way to compare ideas, not a prediction about a real company.</p>
-  </div>
-</section>
-
-<section class="case-sec shell">
-  <h2>Inside the simulator</h2>
-  <div class="case-body">
-    <ul class="bullets">
-      <li><div>A live map of 20 to 200 computers</div></li>
-      <li><div>Charts that compare network layouts and patching levels, with results you can download</div></li>
-      <li><div>A research poster view, short lessons and a quiz</div></li>
-      <li><div>A Python version to download and run yourself</div></li>
-    </ul>
-    <p>Here are both networks two steps into a run, with the same settings. The attack has reached 19 computers in the flat one and 15 in the segmented one.</p>
-    <div class="shots">
-      <figure>
-        <a href="../../assets/projects/cyber-compromise-simulator/simulator-flat-1200.webp"  class="shot__view" data-lightbox data-full="../../assets/projects/cyber-compromise-simulator/simulator-flat-1200.webp" aria-label="Enlarge: the flat network, step 2" data-cap="Flat network, step 2: 19 of 100 computers compromised.">
-          <img src="../../assets/projects/cyber-compromise-simulator/simulator-flat-640.webp" width="640" height="480" loading="lazy" decoding="async"
-               alt="A simulated flat network: 100 computers in a ring with lines running between all sides. 19 are marked compromised in red.">
+      <figure class="case-shot shell">
+        <a
+          href="../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"
+          class="shot__view"
+          data-lightbox
+          aria-label="Enlarge: the segmented network"
+          data-cap="A segmented network during a run. Red is compromised, orange is vulnerable, blue is patched. Dashed lines cross between departments."
+        >
+          <img
+            src="../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"
+            srcset="
+              ../../assets/projects/cyber-compromise-simulator/simulator-network-640.webp   640w,
+              ../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp 1200w
+            "
+            sizes="(min-width:1400px) 960px, (min-width:1000px) 70vw, 92vw"
+            width="1200"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+            alt="A simulated network of 100 computers in four departments. Red marks are compromised computers, orange are vulnerable, blue are patched, and dashed lines connect departments."
+          />
         </a>
-        <figcaption>Flat network, step 2: 19 of 100 computers compromised.</figcaption>
+        <figcaption>
+          A segmented network during a run. Red is compromised, orange is vulnerable, blue is
+          patched. Dashed lines cross between departments.
+        </figcaption>
       </figure>
-      <figure>
-        <a href="../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"  class="shot__view" data-lightbox data-full="../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp" aria-label="Enlarge: the segmented network, step 2" data-cap="Segmented network, step 2: 15 of 100 computers compromised.">
-          <img src="../../assets/projects/cyber-compromise-simulator/simulator-network-640.webp" width="640" height="480" loading="lazy" decoding="async"
-               alt="A simulated segmented network: 100 computers in four departments. 15 are marked compromised in red, most of them in Engineering and Human Resources.">
-        </a>
-        <figcaption>Segmented network, step 2: 15 of 100 computers compromised.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
 
-<section class="case-sec shell">
-  <h2>Questions?</h2>
-  <div class="case-body">
-    <p>If you want to know more about the simulator, email me. Technical questions are welcome.</p>
-    <p><a class="mail" href="mailto:javohir.uktamov10@gmail.com">javohir.uktamov10@gmail.com</a></p>
-  </div>
-</section>
+      <section class="case-sec shell">
+        <h2>The question</h2>
+        <div class="case-body">
+          <p>
+            Once one computer is compromised, an attacker tries to reach the next one. Two common
+            defenses are splitting the network into separate parts, called segmentation, and keeping
+            software up to date, called patching.
+          </p>
+          <p>
+            The simulator lets you change both and watch what happens. It is for students, and for
+            anyone learning how network defenses work.
+          </p>
+        </div>
+      </section>
 
-<nav class="more shell" aria-label="More projects">
-  <a href="../../projects/jm-safe/"><span class="label">← Previous project</span><b>JM Safe</b></a>
-  <a href="../../projects/bluewire/"><span class="label">Next project →</span><b>Bluewire Tech</b></a>
-</nav>
+      <section class="case-sec shell">
+        <h2>The two networks</h2>
+        <div class="case-body">
+          <p>
+            Both have about the same number of connections. What changes is where those connections
+            go.
+          </p>
+          <div class="nets">
+            <figure>
+              <h3>Flat</h3>
+              <svg
+                viewBox="20 6 310 340"
+                role="img"
+                aria-label="A flat network: 40 computers in a ring, with 80 connections running in every direction."
+              >
+                <path
+                  d="M71.9 249.9L235.1 57.1M235.1 57.1L175 285M175 285L115.4 58M115.4 58L134.9 298.5M134.9 298.5L258.4 91.6M258.4 91.6L260.6 260.6M260.6 260.6L261.6 237.9M261.6 237.9L111.6 262.3M111.6 262.3L265.9 128.7M265.9 128.7L288 232.6M288 232.6L257.1 115.3M257.1 115.3L90.1 259.9M90.1 259.9L291.5 193.4M291.5 193.4L124 275M124 275L84.8 129M84.8 129L216.6 303M216.6 303L211.9 61.3M211.9 61.3L299 175M299 175L74.2 159M74.2 159L291.3 137.2M291.3 137.2L41.5 175M41.5 175L241.3 83.8M241.3 83.8L57.4 136.8M57.4 136.8L159.2 75.2M159.2 75.2L85.5 109.9M85.5 109.9L79.7 205.9M79.7 205.9L137.5 59.7M137.5 59.7L57.6 193.6M57.6 193.6L302.5 216.4M302.5 216.4L195.9 42.9M195.9 42.9L297.3 155.6M297.3 155.6L240.2 264.7M240.2 264.7L64.1 231.5M64.1 231.5L175 68.1M175 68.1L111.9 88.1M111.9 88.1L153.8 308.6M153.8 308.6L231.7 286.4M231.7 286.4L102.5 102.5M102.5 102.5L193.6 292.4M193.6 292.4L71.9 249.9M84.8 129L134.9 298.5M159.2 75.2L153.8 308.6M64.1 231.5L235.1 57.1M115.4 58L297.3 155.6M258.4 91.6L64.1 231.5M74.2 159L153.8 308.6M261.6 237.9L115.4 58M134.9 298.5L195.9 42.9M57.6 193.6L211.9 61.3M260.6 260.6L291.3 137.2M231.7 286.4L137.5 59.7M115.4 58L216.6 303M71.9 249.9L240.2 264.7M111.9 88.1L124 275M216.6 303L102.5 102.5M258.4 91.6L124 275M195.9 42.9L90.1 259.9M260.6 260.6L241.3 83.8M111.6 262.3L299 175M159.2 75.2L102.5 102.5M258.4 91.6L257.1 115.3M216.6 303L85.5 109.9M57.6 193.6L231.7 286.4M291.5 193.4L137.5 59.7M137.5 59.7L153.8 308.6M153.8 308.6L124 275M291.5 193.4L216.6 303M297.3 155.6L57.4 136.8M240.2 264.7L57.4 136.8M153.8 308.6L90.1 259.9M64.1 231.5L71.9 249.9M115.4 58L90.1 259.9M124 275L57.6 193.6M85.5 109.9L74.2 159M84.8 129L193.6 292.4M134.9 298.5L111.9 88.1M216.6 303L240.2 264.7M261.6 237.9L134.9 298.5M291.5 193.4L84.8 129M216.6 303L57.6 193.6"
+                />
+                <path
+                  class="net-pc"
+                  d="M299 175h.01M291.5 193.4h.01M302.5 216.4h.01M288 232.6h.01M261.6 237.9h.01M260.6 260.6h.01M240.2 264.7h.01M231.7 286.4h.01M216.6 303h.01M193.6 292.4h.01M175 285h.01M153.8 308.6h.01M134.9 298.5h.01M124 275h.01M111.6 262.3h.01M90.1 259.9h.01M71.9 249.9h.01M64.1 231.5h.01M79.7 205.9h.01M57.6 193.6h.01M41.5 175h.01M74.2 159h.01M57.4 136.8h.01M84.8 129h.01M85.5 109.9h.01M102.5 102.5h.01M111.9 88.1h.01M115.4 58h.01M137.5 59.7h.01M159.2 75.2h.01M175 68.1h.01M195.9 42.9h.01M211.9 61.3h.01M235.1 57.1h.01M241.3 83.8h.01M258.4 91.6h.01M257.1 115.3h.01M265.9 128.7h.01M291.3 137.2h.01M297.3 155.6h.01"
+                />
+              </svg>
+              <figcaption>One open office. Any computer can be connected to any other.</figcaption>
+            </figure>
+            <figure>
+              <h3>Segmented</h3>
+              <svg
+                viewBox="20 6 310 340"
+                role="img"
+                aria-label="A segmented network: 40 computers in four departments, HR, Finance, IT and Engineering. 72 connections stay inside a department and 10 cross between them."
+              >
+                <path
+                  d="M62.6 69.8L84.1 116.8M84.1 116.8L40.8 93.8M40.8 93.8L40.5 83.6M40.5 83.6L121.3 78.5M121.3 78.5L113.3 63.8M113.3 63.8L49.4 55.6M49.4 55.6L74.1 52.3M74.1 52.3L91.3 132.4M91.3 132.4L88.1 107.5M88.1 107.5L62.6 69.8M49.4 55.6L40.8 93.8M113.3 63.8L84.1 116.8M88.1 107.5L121.3 78.5M40.5 83.6L62.6 69.8M113.3 63.8L40.5 83.6M84.1 116.8L74.1 52.3M40.8 93.8L113.3 63.8M84.1 116.8L88.1 107.5M300.3 111.4L279 134.4M279 134.4L298.4 109.5M298.4 109.5L286.1 55.2M286.1 55.2L260 142.5M260 142.5L245.6 120.9M245.6 120.9L301.6 129.4M301.6 129.4L279.5 82.6M279.5 82.6L267 117M267 117L295 90.8M295 90.8L300.3 111.4M286.1 55.2L279.5 82.6M298.4 109.5L300.3 111.4M301.6 129.4L295 90.8M298.4 109.5L245.6 120.9M279 134.4L286.1 55.2M267 117L301.6 129.4M279 134.4L245.6 120.9M295 90.8L279 134.4M106.7 264L114.6 249.3M114.6 249.3L107 293.3M107 293.3L102 270.1M102 270.1L74.1 256.9M74.1 256.9L71.3 219.7M71.3 219.7L89.2 232M89.2 232L86.3 208.6M86.3 208.6L40.2 239.3M40.2 239.3L99 245.3M99 245.3L106.7 264M107 293.3L86.3 208.6M40.2 239.3L114.6 249.3M106.7 264L89.2 232M114.6 249.3L86.3 208.6M71.3 219.7L114.6 249.3M99 245.3L74.1 256.9M114.6 249.3L102 270.1M71.3 219.7L102 270.1M254 301.1L222.2 245.9M222.2 245.9L283.6 305M283.6 305L271.8 294.3M271.8 294.3L246.3 251M246.3 251L276.8 251.8M276.8 251.8L253.9 238.2M253.9 238.2L236.4 258.8M236.4 258.8L237.3 287.3M237.3 287.3L223.8 276M223.8 276L254 301.1M276.8 251.8L283.6 305M223.8 276L276.8 251.8M283.6 305L253.9 238.2M276.8 251.8L237.3 287.3M223.8 276L253.9 238.2M222.2 245.9L237.3 287.3M271.8 294.3L254 301.1M246.3 251L222.2 245.9"
+                />
+                <path
+                  class="net-cross"
+                  d="M102 270.1L271.8 294.3M106.7 264L245.6 120.9M267 117L74.1 52.3M89.2 232L286.1 55.2M62.6 69.8L253.9 238.2M286.1 55.2L114.6 249.3M74.1 52.3L279.5 82.6M40.2 239.3L121.3 78.5M86.3 208.6L253.9 238.2M107 293.3L62.6 69.8"
+                />
+                <path
+                  class="net-pc"
+                  d="M62.6 69.8h.01M286.1 55.2h.01M107 293.3h.01M254 301.1h.01M113.3 63.8h.01M260 142.5h.01M89.2 232h.01M271.8 294.3h.01M74.1 52.3h.01M295 90.8h.01M99 245.3h.01M246.3 251h.01M88.1 107.5h.01M279 134.4h.01M74.1 256.9h.01M283.6 305h.01M40.8 93.8h.01M245.6 120.9h.01M106.7 264h.01M222.2 245.9h.01M91.3 132.4h.01M267 117h.01M86.3 208.6h.01M236.4 258.8h.01M84.1 116.8h.01M298.4 109.5h.01M71.3 219.7h.01M276.8 251.8h.01M121.3 78.5h.01M279.5 82.6h.01M102 270.1h.01M237.3 287.3h.01M49.4 55.6h.01M300.3 111.4h.01M114.6 249.3h.01M253.9 238.2h.01M40.5 83.6h.01M301.6 129.4h.01M40.2 239.3h.01M223.8 276h.01"
+                />
+                <text x="90" y="22">HR</text>
+                <text x="260" y="22">Finance</text>
+                <text x="90" y="338">IT</text>
+                <text x="260" y="338">Engineering</text>
+              </svg>
+              <figcaption>
+                Four departments. Only the 10 dashed lines cross between them.
+              </figcaption>
+            </figure>
+          </div>
+          <p class="meta">
+            Drawn with the simulator's own network code, using 40 computers instead of the usual 100
+            so the lines are easier to see.
+          </p>
+        </div>
+      </section>
 
-</main>
+      <section class="case-sec shell">
+        <h2>How one run works</h2>
+        <div class="case-body">
+          <p>These are the default settings. You can change most of them in the simulator.</p>
+        </div>
+        <div class="case-wide">
+          <figure class="flow">
+            <ol aria-label="Steps in one run">
+              <li>
+                <p class="label">Build</p>
+                <b>Make a network</b>
+                <p>100 computers, with about six connections each.</p>
+              </li>
+              <li>
+                <p class="label">Patch</p>
+                <b>Protect some of it</b>
+                <p>
+                  A quarter of the computers are patched, chosen at random. One unpatched computer
+                  starts out compromised.
+                </p>
+              </li>
+              <li>
+                <p class="label">Spread</p>
+                <b>Try every neighbor</b>
+                <p>
+                  At each step, compromised computers try the ones they connect to. It works 70% of
+                  the time on an unpatched computer and 10% on a patched one.
+                </p>
+              </li>
+              <li>
+                <p class="label">Stop</p>
+                <b>Count the damage</b>
+                <p>The run ends when a step reaches nobody new, or after 50 steps.</p>
+              </li>
+            </ol>
+          </figure>
+        </div>
+      </section>
 
-<footer class="shell site-foot">
-  <span><a class="foot-brand" href="../../" aria-label="JAVA, homepage">JAVA</a> · © 2026 Javokhir Uktamov</span>
-  <nav class="foot-links" aria-label="Footer">
-    <a href="#top">Back to top ↑</a>
-    <a href="mailto:javohir.uktamov10@gmail.com">Email</a>
-    <a href="https://github.com/hiconnrt" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </nav>
-</footer>
+      <section class="case-sec shell">
+        <h2>Decisions</h2>
+        <div class="case-body choices">
+          <div class="choice">
+            <h3>Many runs, not one</h3>
+            <dl>
+              <div>
+                <dt>Instead of</dt>
+                <dd>Trusting a single run.</dd>
+              </div>
+              <div>
+                <dt>Why</dt>
+                <dd>
+                  One run depends on luck. The full experiment does 30 runs for each of 8 setups,
+                  240 in total, and shows how much they vary.
+                </dd>
+              </div>
+              <div>
+                <dt>The cost</dt>
+                <dd>
+                  It gives an average and a range, which takes more explaining than one number.
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div class="choice">
+            <h3>Randomness you can repeat</h3>
+            <dl>
+              <div>
+                <dt>Instead of</dt>
+                <dd>New random numbers every time.</dd>
+              </div>
+              <div>
+                <dt>Why</dt>
+                <dd>
+                  Each run starts from a seed number. The same seed gives the same network and the
+                  same result, so anyone can check it.
+                </dd>
+              </div>
+              <div>
+                <dt>The cost</dt>
+                <dd>One seed is still one sample. You have to try several.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="choice">
+            <h3>Everyone moves at once</h3>
+            <dl>
+              <div>
+                <dt>Instead of</dt>
+                <dd>Updating computers one after another.</dd>
+              </div>
+              <div>
+                <dt>Why</dt>
+                <dd>
+                  A computer reached in this step cannot attack until the next one, so nobody gets a
+                  head start from being first in the list.
+                </dd>
+              </div>
+              <div>
+                <dt>The cost</dt>
+                <dd>Real attacks do not wait for turns.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="choice">
+            <h3>It all runs in the browser</h3>
+            <dl>
+              <div>
+                <dt>Instead of</dt>
+                <dd>Running the experiments on a server.</dd>
+              </div>
+              <div>
+                <dt>Why</dt>
+                <dd>There is nothing to install and no account to make.</dd>
+              </div>
+              <div>
+                <dt>The cost</dt>
+                <dd>Big experiments use your own computer's power.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
 
-</body></html>
+      <section class="case-sec shell">
+        <h2>What the numbers say</h2>
+        <div class="case-body">
+          <p>
+            <b>Patching helped. Splitting the network slowed the attack but did not stop it.</b> The
+            averages also hide something. At 75% patched, about a quarter of the runs ended almost
+            at once, and every other run still reached 90% of the computers or more.
+          </p>
+          <div class="results-wrap" role="region" aria-label="Results table" tabindex="0">
+            <table class="results">
+              <caption>
+                Averages from 30 runs per row, using the default settings and seed 42.
+              </caption>
+              <thead>
+                <tr>
+                  <td></td>
+                  <th class="is-group" colspan="2" scope="colgroup">Computers compromised</th>
+                  <th class="is-group" colspan="2" scope="colgroup">
+                    New ones in the busiest step
+                  </th>
+                </tr>
+                <tr>
+                  <th scope="col">Patched</th>
+                  <th scope="col">Flat</th>
+                  <th scope="col">Seg&shy;mented</th>
+                  <th scope="col">Flat</th>
+                  <th scope="col">Seg&shy;mented</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">0%</th>
+                  <td>96.7%</td>
+                  <td>100%</td>
+                  <td>41.5</td>
+                  <td>32.4</td>
+                </tr>
+                <tr>
+                  <th scope="row">25%</th>
+                  <td>92.5%</td>
+                  <td>88.8%</td>
+                  <td>30.3</td>
+                  <td>22.8</td>
+                </tr>
+                <tr>
+                  <th scope="row">50%</th>
+                  <td>82.0%</td>
+                  <td>82.4%</td>
+                  <td>19.2</td>
+                  <td>15.4</td>
+                </tr>
+                <tr>
+                  <th scope="row">75%</th>
+                  <td>71.9%</td>
+                  <td>75.0%</td>
+                  <td>12.3</td>
+                  <td>11.3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            At 25% patched, the simulator's own tests found no reliable difference between the two
+            layouts in how far the attack got (p = 0.60). You can see the same table in the
+            simulator under Research Experiment.
+          </p>
+        </div>
+      </section>
+
+      <section class="case-sec shell">
+        <h2>What it leaves out</h2>
+        <div class="case-body">
+          <ul class="bullets">
+            <li>
+              <div>
+                <b>Nobody fights back.</b> Compromised computers are never found or cleaned up, and
+                they keep trying at every step. That is a big reason most runs end so high.
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>The odds are chosen, not measured.</b> The 70% and 10% are settings, not data
+                from real attacks.
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>Every computer is alike.</b> Real networks have servers, firewalls and accounts
+                with different levels of access.
+              </div>
+            </li>
+            <li>
+              <div>
+                <b>One quiet step ends the run,</b> even when the attack could still have spread
+                later.
+              </div>
+            </li>
+          </ul>
+          <p>So this is a way to compare ideas, not a prediction about a real company.</p>
+        </div>
+      </section>
+
+      <section class="case-sec shell">
+        <h2>Inside the simulator</h2>
+        <div class="case-body">
+          <ul class="bullets">
+            <li><div>A live map of 20 to 200 computers</div></li>
+            <li>
+              <div>
+                Charts that compare network layouts and patching levels, with results you can
+                download
+              </div>
+            </li>
+            <li><div>A research poster view, short lessons and a quiz</div></li>
+            <li><div>A Python version to download and run yourself</div></li>
+          </ul>
+          <p>
+            Here are both networks two steps into a run, with the same settings. The attack has
+            reached 19 computers in the flat one and 15 in the segmented one.
+          </p>
+          <div class="shots">
+            <figure>
+              <a
+                href="../../assets/projects/cyber-compromise-simulator/simulator-flat-1200.webp"
+                class="shot__view"
+                data-lightbox
+                data-full="../../assets/projects/cyber-compromise-simulator/simulator-flat-1200.webp"
+                aria-label="Enlarge: the flat network, step 2"
+                data-cap="Flat network, step 2: 19 of 100 computers compromised."
+              >
+                <img
+                  src="../../assets/projects/cyber-compromise-simulator/simulator-flat-640.webp"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  alt="A simulated flat network: 100 computers in a ring with lines running between all sides. 19 are marked compromised in red."
+                />
+              </a>
+              <figcaption>Flat network, step 2: 19 of 100 computers compromised.</figcaption>
+            </figure>
+            <figure>
+              <a
+                href="../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"
+                class="shot__view"
+                data-lightbox
+                data-full="../../assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"
+                aria-label="Enlarge: the segmented network, step 2"
+                data-cap="Segmented network, step 2: 15 of 100 computers compromised."
+              >
+                <img
+                  src="../../assets/projects/cyber-compromise-simulator/simulator-network-640.webp"
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  alt="A simulated segmented network: 100 computers in four departments. 15 are marked compromised in red, most of them in Engineering and Human Resources."
+                />
+              </a>
+              <figcaption>Segmented network, step 2: 15 of 100 computers compromised.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec shell">
+        <h2>Questions?</h2>
+        <div class="case-body">
+          <p>
+            If you want to know more about the simulator, email me. Technical questions are welcome.
+          </p>
+          <p>
+            <a class="mail" href="mailto:javohir.uktamov10@gmail.com"
+              >javohir.uktamov10@gmail.com</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <nav class="more shell" aria-label="More projects">
+        <a href="../../projects/jm-safe/"
+          ><span class="label">← Previous project</span><b>JM Safe</b></a
+        >
+        <a href="../../projects/bluewire/"
+          ><span class="label">Next project →</span><b>Bluewire Tech</b></a
+        >
+      </nav>
+    </main>
+
+    <footer class="shell site-foot">
+      <span
+        ><a class="foot-brand" href="../../" aria-label="JAVA, homepage">JAVA</a> · © 2026 Javokhir
+        Uktamov</span
+      >
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#top">Back to top ↑</a>
+        <a href="mailto:javohir.uktamov10@gmail.com">Email</a>
+        <a href="https://github.com/hiconnrt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,2 +1,2 @@
-import {setup} from './ui'
+import { setup } from './ui'
 setup()
