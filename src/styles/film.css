@@ -50,7 +50,7 @@
 .track a:before{content:"";width:5px;height:5px;background:var(--text);border-radius:100%;box-shadow:0 0 0 1px var(--paper)}
 .track a:is(:hover,[aria-current]):before{background:var(--focus);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--focus)}
 .film #work>h2,.film #experience>h2{display:none}
-.film :is(.proj,.prog,#about,#chess,#skills){position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:39vw;height:auto;inset-inline-end:auto;bottom:auto;padding:0;border:none;clip-path:inset(0 calc((1 - var(--reveal))*100%) 0 0 round 20px)}
+.film .stage>:where(#about,#chess,#skills),.film .stage :where(.proj,.prog){position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:39vw;height:auto;inset-inline-end:auto;bottom:auto;padding:0;border:none;clip-path:inset(0 calc((1 - var(--reveal))*100%) 0 0 round 20px)}
 .film .proj{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:0;max-width:630px}
 .film .proj__shot{width:min(40%,28svh);margin:0 0 -1px}
 .film .proj__shot img{border-radius:24px 24px 0 0}
@@ -61,10 +61,10 @@
 .film .proj--next .proj__row{border-radius:26px}
 .film .proj .meta{font-size:15px}
 .film .proj h3{font-size:clamp(24px,2.9vw,52px)}
-.film #about{width:86vw;top:59%}
+.film .stage #about{width:86vw;top:59%}
 .film #about .intro{display:none}
 .film #about .about{align-items:end}
-.film .stage .prog{width:85vw}
+.film #experience .prog{width:85vw}
 .film #skills{width:86vw}
 .film .caps{grid-template-columns:repeat(4,1fr);gap:3vw}
 .film .cap h3{font-size:22px}
@@ -77,7 +77,7 @@
 .film footer{position:absolute;bottom:0;left:0;width:100%;padding-inline:var(--edge);background:var(--suit)}
 @media(max-width:850px),(max-aspect-ratio:1/1){
 .film #main{height:1200svh}
-.film :is(.proj,.prog,#about,#chess,#skills){left:5vw;width:89vw;max-width:none;top:auto;bottom:4svh;transform:none}
+.film .stage #about,.film .stage #chess,.film .stage #skills,.film #work .proj,.film #experience .prog{left:5vw;width:89vw;max-width:none;top:auto;bottom:4svh;transform:none}
 .film .proj__shot{width:30%;max-width:14svh}
 .film .measure{font-size:20px;left:36%}
 .film .proj__row{padding:18px}

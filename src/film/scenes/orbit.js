@@ -157,7 +157,11 @@ export function build(kit){
  if(active)caption=text
  })
  status.hidden=!caption||f.part<.13||f.part>.87||f.t<3||f.t>8.8||f.opening>.05
- status.textContent=caption
+ if(status.textContent!==caption)status.textContent=caption
+ if(kit.phone&&!status.hidden){
+ const panel=document.querySelectorAll('.proj')[f.project]
+ status.style.top=Math.min(kit.height*.465,panel.getBoundingClientRect().top-40)+'px'
+ }else status.style.top=''
  },dispose(){
  status.remove()
  group.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()})

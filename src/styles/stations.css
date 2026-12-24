@@ -1,0 +1,64 @@
+.film .stage #skills{top:53%;bottom:auto;transform:translateY(-50%);max-height:none;overflow:visible}
+#skills .link{color:var(--ember)}
+.film #skills h2{margin-bottom:1.5vh}
+.film #skills>.link{position:absolute;top:2vh;right:0}
+.map{position:relative;height:60svh}
+.map svg,.tools,.destinations{position:absolute;inset:0;width:100%;height:100%}
+.map path{fill:none;stroke:var(--disc2);stroke-width:1;opacity:.29;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw))}
+.map path.lit{opacity:1;stroke:var(--ember);filter:drop-shadow(0 0 6px var(--ember))}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);height:64%;align-items:center;justify-items:center}
+.tools button{background:var(--void);color:var(--flare);padding:5px 9px;border-radius:15px;position:relative}
+.tools button:before,.destinations span:before{content:'';width:7px;height:7px;display:inline-block;border-radius:50%;background:currentColor;margin:0 .45em .1em 0;box-shadow:0 0 10px currentColor}
+.tools button:nth-child(even){top:1.8vh}
+.tools small{display:block;font-size:13px;color:var(--dust)}
+.tools button:has(small){color:var(--dust)}
+.tools button[aria-pressed=true],.destinations .lit{color:var(--ember)}
+.destinations{display:flex;top:78%;height:10%;justify-content:space-around;align-items:center}
+.destinations span{background:var(--hull);padding:7px 14px;border-radius:12px;font-weight:600}
+.map p{text-align:center;position:absolute;bottom:0;width:100%;max-width:none}
+.inventory{--quiet:var(--dust);--text:var(--flare);padding:30px}
+.inventory .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px}
+.inventory div{display:block}
+.inventory p{text-align:left;margin:8px 0}
+.inventory>button{position:sticky;top:0;display:block;margin-left:auto;background:var(--hull);border-radius:10px;margin-bottom:15px}
+.trajectory{position:absolute;inset:0;width:100%;height:100%;stroke:var(--disc2);z-index:1;fill:none;pointer-events:none}
+.trajectory path{opacity:.41;vector-effect:non-scaling-stroke}
+.trajectory path+path{opacity:1;stroke:var(--ember);stroke-dasharray:1}
+.trajectory circle{fill:var(--void)}
+.trajectory .beacon,.trajectory .active{fill:var(--ember);filter:drop-shadow(0 0 8px var(--ember))}
+.film .stage .prog{left:7vw;grid-template-columns:45% 40%;justify-content:space-between;gap:0}
+.film .prog h3{font-size:clamp(30px,3vw,64px);text-shadow:0 2px 8px var(--void)}
+.film .prog .cert{padding:12px;filter:drop-shadow(12px 5px 35px rgb(240 168 104/.18))}
+.film .prog .cert img{max-height:47svh;object-fit:contain;border-radius:8px}
+.film .prog .cert figcaption{background:var(--void);padding:12px 18px;border-radius:14px}
+.film .prog .prog__when{background:var(--void);padding:6px 9px;width:fit-content;border-radius:10px}
+.film .prog .prog__body{background:linear-gradient(90deg,rgb(7 7 11/.77),transparent)}
+.film .prog .prog__links a{color:var(--ember)}
+.film .prog .chip{display:none}
+.film .stage #contact .actions{background:var(--suit)}
+.film.landed .stage #suit .word{visibility:visible}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+.film .stage .prog{grid-template-columns:100%;left:5vw;gap:9px}
+.film .prog .cert{padding:0;align-items:center}
+.film .prog .cert figcaption{font-size:14px;padding:9px;margin:0}
+.film .prog .notes,.film .prog .prog__links{margin-top:10px}
+.film .prog .notes>div{padding:9px 0;grid-template-columns:24% 1fr}
+.film .prog .prog__when{background:var(--void);padding:6px 9px;width:fit-content;border-radius:10px}
+.film .prog .prog__body{background:rgb(7 7 11/.83);padding:12px;border-radius:16px}
+.film .prog .meta{margin-top:5px}
+.film .prog h3{font-size:clamp(23px,5vw,38px)}
+.film .stage #skills{width:90%;top:54%;left:5%}
+.map{height:70svh}
+.tools{height:66%;grid-template-columns:repeat(3,1fr)}
+.tools button{font-size:clamp(13px,3.35vw,17px);padding:4px}
+.tools button:before{width:5px;height:5px}
+.tools button:nth-child(even){top:0}
+.tools small{font-size:11px}
+.destinations{top:69%;display:grid;height:21%;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center}
+.destinations span{font-size:clamp(12px,3vw,16px);padding:5px 0}
+.map p{font-size:14px}
+.film #skills>.link{top:6px;font-size:15px}
+.film .stage #chess p{margin:0;padding:5px 0;background:transparent}
+.film .stage #chess{background:linear-gradient(transparent,rgb(7 7 11/.96) 14%);padding:6svh 6px 0}
+}
+

@@ -35,7 +35,8 @@ export function build(kit){
  u.aspect.value=o.aspect.value=aspect
  u.radius.value=.008+.019*f.heat+approach*(phone?.132:.176)+f.fall*f.fall*1.25*Math.max(aspect,1)
  u.angle.value=.24-.058*approach-.142*f.fall
- u.center.value.set(.73-(phone?.23:.03)*approach,.67-(phone?-.036:.17)*approach).lerp(new Vector2(.5,.5),f.fall)
+ const transit=ease(2.42,3.32,f.t)*(1.-ease(9.45,11.5,f.t))
+ u.center.value.set(.62+transit*(phone?-.49:-.13)+(phone?-.12:.08)*approach,.67+.13*transit-(phone?-.036:.17)*approach).lerp(new Vector2(.5,.5),f.fall)
  renderer.setRenderTarget(hole)
  if(!f.black&&!f.landing)renderer.render(rays.mesh,camera)
  renderer.setRenderTarget(target)
