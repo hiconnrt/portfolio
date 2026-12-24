@@ -2,6 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- GitHub Pages serves this repository without building it. Send visitors to the built site. -->
+    <script>
+      if (location.hostname.endsWith('.github.io'))
+        location.replace(
+          'https://portfolio-five-gamma-rzy6zwyssn.vercel.app' +
+            location.pathname.replace(/^\/portfolio/, '') +
+            location.hash,
+        )
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Javokhir Uktamov (JAVA) · Student developer in AI, cybersecurity and software</title>
     <meta
