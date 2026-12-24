@@ -44,7 +44,7 @@
   function load(){
     if(loading || flat) return;
     loading = true;
-    Promise.all([need(), add('assets/vendor/three/three.min.js'), add(DIR + 'stage.js')]).then(mount).catch(giveUp);
+    Promise.all([need(), window.loadThree(), add(DIR + 'stage.js')]).then(mount).catch(giveUp);
   }
   function mount(){
     if(flat) return;                                         /* too late: the picture stays */
@@ -171,3 +171,4 @@
   }
   if(document.readyState === 'complete') soon(); else addEventListener('load', soon);
 })();
+

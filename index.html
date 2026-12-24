@@ -62,7 +62,7 @@
 <script defer src="assets/js/viewer.js"></script>
 <script defer src="assets/js/projects.js"></script>
 <script defer src="assets/js/pixels.js"></script>
-<script defer src="assets/js/exhibit.js"></script>
+<script type="module">window.loadThree=()=>import("three").then(m=>window.THREE=m)</script><script defer src="assets/js/exhibit.js"></script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Javokhir Uktamov","alternateName":"JAVA",
@@ -497,3 +497,4 @@
 </div>
 </body>
 </html>
+
