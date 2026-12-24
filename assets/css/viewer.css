@@ -1,0 +1,16 @@
+/* Pictures that open full size, and the viewer they open in. */
+.shot__view{display:grid;place-items:center;width:100%;cursor:zoom-in}
+.shot__view:focus-visible{outline-offset:-4px}
+
+.lightbox{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:4.5rem clamp(1rem,4vw,3rem) 1.5rem;background:var(--bg)}
+.lightbox.is-open{display:grid}
+.lightbox__fig{display:grid;gap:var(--sp-3);justify-items:center;max-height:100%}
+.lightbox__fig img{max-width:min(1200px,92vw);max-height:72vh;width:auto;object-fit:contain}
+.lightbox__cap{font-size:var(--fs-sm);color:var(--text-muted);text-align:center;max-width:70ch}
+.lightbox__bar{position:absolute;top:var(--sp-3);right:var(--sp-4);display:flex;gap:var(--sp-3);align-items:center}
+.lightbox__count{font-size:var(--fs-label);color:var(--text-muted)}
+.lightbox__nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lightbox__nav--prev{left:var(--sp-4)}
+.lightbox__nav--next{right:var(--sp-4)}
+
+.img-missing{padding:2rem;text-align:center;color:var(--text-muted);font-size:var(--fs-xs)}

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JM Safe · Javokhir Uktamov</title>
+<meta name="description" content="How JM Safe works: a personal-safety web app prototype that saves video on the phone and drafts an incident summary with AI. What is real, what is simulated, and what went wrong.">
+<meta name="author" content="Javokhir Uktamov">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0E12" id="themeColorMeta">
+
+<link rel="canonical" href="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/jm-safe/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javokhir Uktamov">
+<meta property="og:title" content="JM Safe · Javokhir Uktamov">
+<meta property="og:description" content="How JM Safe works: a personal-safety web app prototype that saves video on the phone and drafts an incident summary with AI. What is real, what is simulated, and what went wrong.">
+<meta property="og:url" content="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/jm-safe/">
+<meta property="og:image" content="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/assets/og/jm-safe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JM Safe, a project by Javokhir Uktamov, with a screenshot.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/nav.css">
+<link rel="stylesheet" href="../../assets/css/case.css">
+<link rel="stylesheet" href="../../assets/css/viewer.css">
+
+<script>
+/* Stays inline: the theme must be set before the first paint, or a visitor
+   who prefers light sees a dark flash. */
+(function(d){
+  d.classList.add('js');
+  var t = null;
+  try { t = localStorage.getItem('ju-theme'); } catch(e){}
+  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', t);
+})(document.documentElement);
+</script>
+<script defer src="../../assets/js/data.js"></script>
+<script defer src="../../assets/js/core.js"></script>
+<script defer src="../../assets/js/nav.js"></script>
+<script defer src="../../assets/js/viewer.js"></script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "JM Safe",
+ "description": "How JM Safe works: a personal-safety web app prototype that saves video on the phone and drafts an incident summary with AI. What is real, what is simulated, and what went wrong.",
+ "url": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/jm-safe/",
+ "primaryImageOfPage": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/assets/og/jm-safe.jpg",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Javokhir Uktamov",
+  "url": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/"
+ },
+ "about": {
+  "@type": "WebApplication",
+  "name": "JM Safe",
+  "url": "https://jm-safe.onrender.com"
+ }
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="g-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
+</defs></svg>
+
+<!-- TOP MENU -->
+<header class="site-nav" id="siteNav">
+  <div class="shell site-nav__bar">
+    <a class="brand" href="../../" aria-label="JAVA, homepage">JAVA</a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../#work" aria-current="true">Work</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-btn" id="themeBtn" type="button" aria-label="Switch color theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+    </button>
+    <button class="nav-btn nav-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
+      Menu<i aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<p class="crumb shell"><a class="link" href="../../#work">← All projects</a></p>
+
+<header class="case-head shell">
+  <div class="case-head__copy">
+    <p class="eyebrow">AI and personal safety</p>
+    <h1>JM Safe</h1>
+    <p class="case-lead">A web app that saves short video clips on your phone, tracks your location, and drafts an incident summary with AI.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="https://jm-safe.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Open live demo of JM Safe, opens in a new tab"><svg aria-hidden="true"><use href="#g-ext"></use></svg>Open live demo</a>
+    </div>
+    <p class="case-tip">The demo asks for your camera and location, and it never dials 911. The first load can take up to a minute.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Status</dt><dd>Demo prototype</dd></div>
+    <div><dt>When</dt><dd>First version July 2026, updated through October 2026</dd></div>
+    <div><dt>My role</dt><dd>Built the first version solo, in about four hours</dd></div>
+    <div><dt>Where it started</dt><dd>Google Developer Groups AI Builder Day, at NYU Tandon</dd></div>
+    <div><dt>Built with</dt><dd>JavaScript, TypeScript, Node.js, Express, Vite, Tailwind CSS and Google Gemini</dd></div>
+  </dl>
+</header>
+
+<figure class="case-shot shell">
+  <button type="button" class="shot__view" data-lightbox aria-label="Enlarge: two JM Safe screens" data-cap="The first version. Left: the emergency screen. Right: the responder dashboard, which is simulated. The location is covered for privacy.">
+    <img src="../../assets/projects/jm-safe/jm-safe-screens-1200.webp"
+         srcset="../../assets/projects/jm-safe/jm-safe-screens-640.webp 640w, ../../assets/projects/jm-safe/jm-safe-screens-1200.webp 1200w"
+         sizes="(min-width:1400px) 960px, (min-width:1000px) 70vw, 92vw" width="1200" height="900" fetchpriority="high" decoding="async"
+         alt="Two JM Safe screens. Left: the emergency screen with location, camera and call buttons. Right: a demo responder dashboard with a location, covered here for privacy, and an AI summary.">
+  </button>
+  <figcaption>The first version. Left: the emergency screen. Right: the responder dashboard, which is simulated. The location is covered for privacy.</figcaption>
+</figure>
+
+<section class="case-sec shell">
+  <h2>The problem</h2>
+  <div class="case-body">
+    <p>In an emergency, the hardest part is often communication. Someone in danger has to stay calm enough to explain where they are and what is happening to a person who cannot see any of it. Details get lost at the worst possible moment.</p>
+    <p>JM Safe is for people who may need to record what is happening and share where they are, but cannot reliably speak or describe it.</p>
+    <p class="callout"><b>JM Safe is not an emergency service.</b> It is not connected to police, fire or ambulance services. In a real emergency, call 911.</p>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>What is real and what isn't</h2>
+  <div class="case-body trio">
+    <div>
+      <h3>Works</h3>
+      <ul>
+        <li>Your location, with a reading of how accurate it is</li>
+        <li>Short video clips, saved on the phone when the browser allows it</li>
+        <li>A recording label that says whether video is really being saved</li>
+        <li>An incident summary drafted by AI, or a plain template when AI is not available</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Simulated, and labeled that way</h3>
+      <ul>
+        <li>The Police, Ambulance and Fire buttons: nobody receives the alert</li>
+        <li>The responder dashboard: the "units en route" status is only a timer</li>
+        <li>The 911 button in the public demo: it shows what would happen and never dials</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Only an idea</h3>
+      <ul>
+        <li>A button on the phone's lock screen: a web app cannot add one</li>
+        <li>Live video sent to police: most of that is not possible from a browser</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>How it works</h2>
+  <div class="case-body">
+    <p>Two things happen side by side. Video is saved on the phone and stays there. When you send an alert, only your description and location go to my server, which asks the AI for a short summary.</p>
+  </div>
+  <div class="case-wide">
+    <figure class="flow">
+      <h3>When you send an alert</h3>
+      <ol>
+        <li><p class="label">Phone</p><b>You tap a button</b><p>Your description and location are sent to the server. Video is not.</p></li>
+        <li><p class="label">Server</p><b>The request is checked</b><p>It must come from the app itself, make sense, and stay under 10 requests a minute.</p></li>
+        <li><p class="label">Server and Gemini</p><b>AI drafts a summary</b><p>Gemini answers in a fixed list of fields. The server fills in anything it left out.</p>
+          <p class="flow__alt">If AI is off, busy or too slow, the server writes a plain template with the same facts.</p></li>
+        <li><p class="label">Phone</p><b>You read the result</b><p>It is marked as an unverified AI draft or as a template, so you always know which one you have.</p></li>
+      </ol>
+    </figure>
+    <figure class="flow flow--quiet">
+      <h3>At the same time, only on the phone</h3>
+      <ol>
+        <li><p class="label">Phone</p><b>The camera records</b><p>You can switch between the front and back cameras.</p></li>
+        <li><p class="label">Phone</p><b>Video becomes clips</b><p>A new clip starts every 30 seconds.</p></li>
+        <li><p class="label">Phone</p><b>Clips are saved as they record</b><p>About every two seconds, so a crash loses very little.</p></li>
+        <li><p class="label">Phone</p><b>Old clips are cleared</b><p>Clips from around an alert are kept separately and for longer.</p></li>
+      </ol>
+      <figcaption>Checked against the app's code in December 2026.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>Decisions</h2>
+  <div class="case-body choices">
+    <div class="choice">
+      <h3>The AI key stays on the server</h3>
+      <dl>
+        <div><dt>Instead of</dt><dd>Calling Gemini straight from the web page, which was the quick four-hour shortcut.</dd></div>
+        <div><dt>Why</dt><dd>A key inside a web page is a key you have published. Every visitor gets a copy.</dd></div>
+        <div><dt>The cost</dt><dd>The app now needs a server. The free one goes to sleep, so the first visit is slow.</dd></div>
+      </dl>
+    </div>
+    <div class="choice">
+      <h3>Save first, network second</h3>
+      <dl>
+        <div><dt>Instead of</dt><dd>Sending video somewhere and hoping the signal holds.</dd></div>
+        <div><dt>Why</dt><dd>A dropped connection cannot lose a clip that is already on the phone.</dd></div>
+        <div><dt>The cost</dt><dd>Phones have limited space, so older clips have to be cleared automatically.</dd></div>
+      </dl>
+    </div>
+    <div class="choice">
+      <h3>One recorder at a time</h3>
+      <dl>
+        <div><dt>Instead of</dt><dd>Overlapping two recorders so there is never a gap between clips.</dd></div>
+        <div><dt>Why</dt><dd>Two recorders on one camera is not reliable in every phone browser, iPhone Safari included.</dd></div>
+        <div><dt>The cost</dt><dd>A very short gap between clips: tens of milliseconds in Chrome on a computer.</dd></div>
+      </dl>
+    </div>
+    <div class="choice">
+      <h3>A fixed format for the AI</h3>
+      <dl>
+        <div><dt>Instead of</dt><dd>Letting it write a free paragraph.</dd></div>
+        <div><dt>Why</dt><dd>Coordinates and video are not something a person can act on quickly. A short list of the same fields every time is.</dd></div>
+        <div><dt>The cost</dt><dd>Unusual details can get left out, so the app tells you to check the summary before sharing it.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>What went wrong</h2>
+  <div class="case-body choices">
+    <div class="choice">
+      <h3>Summaries stopped halfway</h3>
+      <div class="choice__text">
+        <p>Some AI summaries were cut off after the second field. The model was allowed 400 tokens, which are small pieces of text, and its hidden "thinking" step was using about 397 of them. Almost nothing was left for the answer.</p>
+        <p>The fix had three parts: turn the thinking down to minimal, raise the limit to 1,024, and have the server fill in any field that is still missing. A complete summary now takes about 80 tokens.</p>
+      </div>
+    </div>
+    <div class="choice">
+      <h3>Permission prompts interrupt an emergency</h3>
+      <div class="choice__text"><p>Camera and location both need a clear yes from the user. That is friction at the worst moment. Browsers do it to protect people, so it has to be designed around, not removed.</p></div>
+    </div>
+    <div class="choice">
+      <h3>Browsers support different things</h3>
+      <div class="choice__text"><p>The first version tried face detection, which most browsers do not have. So the app checks for each optional feature, and when one is not there, the screen says so. The current version leaves face detection out.</p></div>
+    </div>
+    <div class="choice">
+      <h3>The idea was bigger than four hours</h3>
+      <div class="choice__text"><p>I cut what I could and labeled the rest. Anything that could not be real in the time available was marked as simulated inside the app.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>Screens</h2>
+  <div class="case-body shots">
+    <figure>
+      <button type="button" class="shot__view" data-lightbox aria-label="Enlarge: the emergency screen" data-cap="Emergency screen, first version. The Police, Ambulance and Fire buttons are simulated.">
+        <img src="../../assets/projects/jm-safe/jm-safe-emergency.webp" width="691" height="1092" loading="lazy" decoding="async"
+             alt="Emergency screen with active location, camera panel, description field, and Police, Ambulance and Fire options above a Call 911 Direct button.">
+      </button>
+      <figcaption>Emergency screen, first version. The Police, Ambulance and Fire buttons are simulated.</figcaption>
+    </figure>
+    <figure>
+      <button type="button" class="shot__view" data-lightbox aria-label="Enlarge: the responder dashboard" data-cap="Responder dashboard, first version. Fully simulated: nobody is on the other end.">
+        <img src="../../assets/projects/jm-safe/jm-safe-dashboard.webp" width="612" height="940" loading="lazy" decoding="async"
+             alt="Demo responder dashboard with a video panel, a GPS location covered for privacy, and a Gemini AI summary.">
+      </button>
+      <figcaption>Responder dashboard, first version. Fully simulated: nobody is on the other end.</figcaption>
+    </figure>
+    <figure>
+      <button type="button" class="shot__view" data-lightbox data-full="../../assets/projects/jm-safe/lock-screen-idea-1200.webp" aria-label="Enlarge: the lock-screen idea" data-cap="Lock-screen idea from when the app was called SafeLink. Never built: a web app cannot put a button on the lock screen.">
+        <img src="../../assets/projects/jm-safe/lock-screen-idea-640.webp" width="640" height="427" loading="lazy" decoding="async"
+             alt="Design concept showing the SafeLink shortcut on an iPhone and an Android lock screen.">
+      </button>
+      <figcaption>Lock-screen idea from when the app was called SafeLink. It was never built.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>What has been tested</h2>
+  <div class="case-body">
+    <ul class="bullets">
+      <li><div>More than 200 automated tests. The camera and location tests run in Chrome, with a pretend camera.</div></li>
+      <li><div>The public version was checked on October 14, 2026: five checks passed. The sixth was skipped because it tests real dialing, which the demo has switched off.</div></li>
+      <li><div><b>Not tested yet:</b> any real phone, including iPhones. Nobody has used it in a real emergency, and nobody should.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>Privacy and security</h2>
+  <div class="case-body">
+    <ul class="bullets">
+      <li><div><b>Video stays on your phone.</b> The code includes an encrypted backup that is off unless you choose it. The public demo does not have it at all.</div></li>
+      <li><div><b>What does leave the phone:</b> when you tap Police, Ambulance or Fire, your description and location go to my server, and to Google's Gemini if AI is on. If the app cannot confirm its privacy settings, it leaves your location out.</div></li>
+      <li><div><b>Street addresses are off by default,</b> because looking one up would send your location to another company.</div></li>
+      <li><div><b>Clips do not pile up.</b> The newest 20 are kept, and clips from around an alert are kept separately, up to 120. You can delete any clip yourself.</div></li>
+      <li><div><b>The AI is told to treat your words only as a description,</b> never as instructions. It can still be wrong, which is why every summary says it is unverified.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>What I learned</h2>
+  <div class="case-body">
+    <ul class="bullets">
+      <li><div>Being open about limits is a feature. Labeling the simulated parts made a less impressive demo and a far more honest one.</div></li>
+      <li><div>Where the AI key lives is a design decision, not a detail.</div></li>
+      <li><div>AI is one part, not the product. Gemini did one job well. The rest was recording, storage and the interface.</div></li>
+      <li><div>Software that people might lean on in a crisis should never overstate what it does.</div></li>
+    </ul>
+    <h3>What comes next</h3>
+    <ul class="bullets">
+      <li><div>Test it on real phones.</div></li>
+      <li><div>Protect the server better against automated misuse before any wider use.</div></li>
+      <li><div>Explain the camera and location requests before the browser asks, and let people choose how long clips are kept.</div></li>
+      <li><div>Make it easier to use under stress: larger targets, high contrast, vibration and voice.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>Questions?</h2>
+  <div class="case-body">
+    <p>If you want to know more about JM Safe, email me. Technical questions are welcome.</p>
+    <p><a class="mail" href="mailto:javohir.uktamov10@gmail.com">javohir.uktamov10@gmail.com</a></p>
+  </div>
+</section>
+
+<nav class="more shell" aria-label="More projects">
+  <a href="../../projects/tech-your-future/"><span class="label">← Previous project</span><b>Tech Your Future</b></a>
+  <a href="../../projects/cyber-compromise-simulator/"><span class="label">Next project →</span><b>Cyber Compromise Simulator</b></a>
+</nav>
+
+</main>
+
+<footer class="shell site-foot">
+  <span><a class="foot-brand" href="../../" aria-label="JAVA, homepage">JAVA</a> · © 2026 Javokhir Uktamov</span>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="#top">Back to top ↑</a>
+    <a href="mailto:javohir.uktamov10@gmail.com">Email</a>
+    <a href="https://github.com/hiconnrt" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</footer>
+
+<!-- IMAGE VIEWER -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lightbox__bar">
+    <span class="lightbox__count mono" id="lbCount" aria-live="polite"></span>
+    <button class="btn btn--icon btn--sm" id="lbClose" aria-label="Close viewer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <button class="btn btn--icon lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="btn btn--icon lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <figure class="lightbox__fig">
+    <img id="lbImg" alt="">
+    <figcaption class="lightbox__cap" id="lbCap"></figcaption>
+  </figure>
+</div>
+</body>
+</html>

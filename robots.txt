@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-five-gamma-rzy6zwyssn.vercel.app/sitemap.xml

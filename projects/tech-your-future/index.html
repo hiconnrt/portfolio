@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Your Future · Javokhir Uktamov</title>
+<meta name="description" content="A career-advice chatbot for high school students, built by a team of five in the TECH360 program. How the prompt works, its rules, and what the team learned.">
+<meta name="author" content="Javokhir Uktamov">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0B0E12" id="themeColorMeta">
+
+<link rel="canonical" href="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/tech-your-future/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Javokhir Uktamov">
+<meta property="og:title" content="Tech Your Future · Javokhir Uktamov">
+<meta property="og:description" content="A career-advice chatbot for high school students, built by a team of five in the TECH360 program. How the prompt works, its rules, and what the team learned.">
+<meta property="og:url" content="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/tech-your-future/">
+<meta property="og:image" content="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/assets/og/tech-your-future.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tech Your Future, a project by a team including Javokhir Uktamov, with a screenshot.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/nav.css">
+<link rel="stylesheet" href="../../assets/css/case.css">
+<link rel="stylesheet" href="../../assets/css/viewer.css">
+
+<script>
+/* Stays inline: the theme must be set before the first paint, or a visitor
+   who prefers light sees a dark flash. */
+(function(d){
+  d.classList.add('js');
+  var t = null;
+  try { t = localStorage.getItem('ju-theme'); } catch(e){}
+  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.setAttribute('data-theme', t);
+})(document.documentElement);
+</script>
+<script defer src="../../assets/js/data.js"></script>
+<script defer src="../../assets/js/core.js"></script>
+<script defer src="../../assets/js/nav.js"></script>
+<script defer src="../../assets/js/viewer.js"></script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Tech Your Future",
+ "description": "A career-advice chatbot for high school students, built by a team of five in the TECH360 program. How the prompt works, its rules, and what the team learned.",
+ "url": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/tech-your-future/",
+ "primaryImageOfPage": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/assets/og/tech-your-future.jpg",
+ "inLanguage": "en",
+ "author": {
+  "@type": "Person",
+  "name": "Javokhir Uktamov",
+  "url": "https://portfolio-five-gamma-rzy6zwyssn.vercel.app/"
+ },
+ "about": {
+  "@type": "SoftwareApplication",
+  "name": "Tech Your Future",
+  "url": "https://poe.com/Tech_Your_Future-1"
+ }
+}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="g-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
+</defs></svg>
+
+<!-- TOP MENU -->
+<header class="site-nav" id="siteNav">
+  <div class="shell site-nav__bar">
+    <a class="brand" href="../../" aria-label="JAVA, homepage">JAVA</a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../../#work" aria-current="true">Work</a></li>
+        <li><a href="../../#experience">Experience</a></li>
+        <li><a href="../../#about">About</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-btn" id="themeBtn" type="button" aria-label="Switch color theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+    </button>
+    <button class="nav-btn nav-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
+      Menu<i aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<p class="crumb shell"><a class="link" href="../../#work">← All projects</a></p>
+
+<header class="case-head shell">
+  <div class="case-head__copy">
+    <p class="eyebrow">AI chatbot for career advice</p>
+    <h1>Tech Your Future</h1>
+    <p class="case-lead">A chatbot that asks high school students what they like, then suggests technology careers with the skills, classes and first steps for each.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="https://poe.com/Tech_Your_Future-1" target="_blank" rel="noopener noreferrer" aria-label="Open chatbot on Poe, opens in a new tab"><svg aria-hidden="true"><use href="#g-ext"></use></svg>Open chatbot</a>
+    </div>
+    <p class="case-tip">It runs on Poe, a website that hosts chatbots. Poe may ask you to sign in.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Status</dt><dd>Published on Poe</dd></div>
+    <div><dt>When</dt><dd>2026, over three weeks</dd></div>
+    <div><dt>My role</dt><dd>One of five students. I presented two parts of the final pitch.</dd></div>
+    <div><dt>Program</dt><dd>TECH360, by America On Tech</dd></div>
+    <div><dt>Built with</dt><dd>Poe, GPT-4o mini, a written prompt and a set of career sources</dd></div>
+  </dl>
+</header>
+
+<figure class="case-shot case-shot--mat shell">
+  <button type="button" class="shot__view" data-lightbox aria-label="Enlarge: the chatbot's welcome message" data-cap="The chatbot's welcome message on Poe.">
+    <img src="../../assets/projects/tech-your-future/tyf-welcome-821.webp"
+         srcset="../../assets/projects/tech-your-future/tyf-welcome-640.webp 640w, ../../assets/projects/tech-your-future/tyf-welcome-821.webp 821w"
+         sizes="(min-width:900px) 821px, 92vw" width="821" height="436" fetchpriority="high" decoding="async"
+         alt="Tech_Your_Future open on Poe, showing its description, the GPT-4o mini model label, and its opening message: “Hey there! Welcome to Tech_Your_Future! Ready to explore the world of technology? I’ll help you discover careers that fit your interests, skills, and goals.”">
+  </button>
+  <figcaption>The chatbot's welcome message on Poe.</figcaption>
+</figure>
+
+<section class="case-sec shell">
+  <h2>The problem</h2>
+  <div class="case-body">
+    <p>High school students are asked to plan for a working life they cannot see yet. Career advice is often generic, technology moves faster than the advice does, and AI is changing which jobs will still be there.</p>
+    <p>The task was a chatbot that helps a student find a technology career that fits them and is likely to still be worth having. It is for students who are unsure what to do after graduation and do not know the vocabulary yet.</p>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>My role</h2>
+  <div class="case-body">
+    <p>This was a team project: five students, Team #2 of the TECH360 group. We wrote and improved one shared prompt together, and each of us published and tested our own copy of the bot on Poe.</p>
+    <p>In the final pitch to the whole program, I presented two parts: What's Next and the Conclusion.</p>
+    <p class="callout"><b>What we built, and what we didn't.</b> Our work is the written prompt, the career sources and the testing. The AI model is OpenAI's GPT-4o mini, and Poe hosts the chatbot.</p>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>How it works</h2>
+  <div class="case-body">
+    <p>There is no code behind it. A written prompt tells the model what order to talk in and which rules always apply.</p>
+  </div>
+  <div class="case-wide">
+    <figure class="flow">
+      <h3>The order of the conversation</h3>
+      <ol>
+        <li><p class="label">First</p><b>Say hello and ask</b><p>It asks about favorite subjects and hobbies.</p></li>
+        <li><p class="label">Then</p><b>Run a short quiz</b><p>Do you prefer building, solving problems, designing, coding, or working with people?</p></li>
+        <li><p class="label">Only now</p><b>Suggest careers</b><p>Three to five that match the answers. Each comes with what the job is, the skills, the classes, the first steps and the job outlook.</p></li>
+        <li><p class="label">Last</p><b>Look ahead</b><p>Each job is rated High, Medium or Low for how likely it is to stay valuable as AI advances. One or two backup careers follow.</p></li>
+      </ol>
+    </figure>
+    <figure class="flow flow--quiet">
+      <h3>Rules that always apply</h3>
+      <ol>
+        <li><p class="label">Off topic</p><b>Come back to careers</b><p>An unrelated question gets steered back to the subject.</p></li>
+        <li><p class="label">Personal details</p><b>Never ask</b><p>No home address, banking details or full name.</p></li>
+        <li><p class="label">Not appropriate</p><b>Point to an adult</b><p>It sends the student to a parent or guardian.</p></li>
+        <li><p class="label">Career facts</p><b>Use the sources</b><p>Pace University, Business.com, Pluralsight and the University of Cincinnati.</p></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>Problems and what we did</h2>
+  <div class="case-body choices">
+    <div class="choice">
+      <h3>General questions get general advice</h3>
+      <dl>
+        <div><dt>Problem</dt><dd>Asked for careers with no context, the model gives a reasonable list that has nothing to do with the student.</dd></div>
+        <div><dt>What we did</dt><dd>We fixed the order: greet, ask, quiz, and only then recommend. Every suggestion comes from something the student said.</dd></div>
+      </dl>
+    </div>
+    <div class="choice">
+      <h3>Conversations wander</h3>
+      <dl>
+        <div><dt>Problem</dt><dd>Anything can be typed into a chat box. A bot that happily talks about the World Cup is no longer a career tool.</dd></div>
+        <div><dt>What we did</dt><dd>We wrote the redirect into the rules, so it was not left to the model's judgment.</dd></div>
+      </dl>
+    </div>
+    <div class="choice">
+      <h3>Advice needs a source</h3>
+      <dl>
+        <div><dt>Problem</dt><dd>Claims about which jobs are growing should not come from how confident the model sounds.</dd></div>
+        <div><dt>What we did</dt><dd>We gathered career and job-outlook material and gave it to the bot to answer from.</dd></div>
+      </dl>
+    </div>
+    <div class="choice">
+      <h3>It talks to teenagers</h3>
+      <dl>
+        <div><dt>Problem</dt><dd>It must not become a place where students type personal information.</dd></div>
+        <div><dt>What we did</dt><dd>The prompt forbids asking for it, and points students to teachers, parents and counselors as well.</dd></div>
+      </dl>
+    </div>
+    <div class="choice">
+      <h3>Every test used up budget</h3>
+      <dl>
+        <div><dt>Problem</dt><dd>The program had a fixed number of Poe points, so we could not test by trial and error.</dd></div>
+        <div><dt>What we did</dt><dd>We numbered every version of the prompt. When a change made the bot worse, we could find it and go back.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>How we worked</h2>
+  <div class="case-body">
+    <p>We had three weeks and followed the program's design steps: choose an area (we took Science and Technology), collect problems, write a problem statement, then write the prompt in four parts: description, rules, order of conversation and personality.</p>
+    <p>Each version was tested on Poe and revised. We added the career sources once the conversation itself worked. The project ended with a pitch to the full TECH360 program.</p>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>Limits</h2>
+  <div class="case-body">
+    <ul class="bullets">
+      <li><div>It is a prompt on Poe, not an app we host or control.</div></li>
+      <li><div>Its ratings are an AI's opinion based on the sources, not a forecast.</div></li>
+      <li><div>It can be wrong. It is a place to start exploring, not a replacement for a school counselor, and the bot says so itself.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>What I learned</h2>
+  <div class="case-body">
+    <ul class="bullets">
+      <li><div>The order of the conversation improved the answers more than any change in wording.</div></li>
+      <li><div>Rules have to be written down. Anything left to the model's judgment is not a rule, it is a hope.</div></li>
+      <li><div>Sources matter. Career advice needs something behind it besides a confident tone.</div></li>
+      <li><div>Building something and pitching it are separate skills, and the pitch needs its own preparation.</div></li>
+    </ul>
+    <h3>What could come next</h3>
+    <ul class="bullets">
+      <li><div>More languages, so students anywhere can use it.</div></li>
+      <li><div>Up-to-date salaries, in-demand skills and free courses.</div></li>
+      <li><div>Advice that builds on earlier conversations, not just one.</div></li>
+      <li><div>A place inside a website that students already use for careers.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="case-sec shell">
+  <h2>Questions?</h2>
+  <div class="case-body">
+    <p>If you want to know more about the chatbot, email me. Technical questions are welcome.</p>
+    <p><a class="mail" href="mailto:javohir.uktamov10@gmail.com">javohir.uktamov10@gmail.com</a></p>
+  </div>
+</section>
+
+<nav class="more shell" aria-label="More projects">
+  <a href="../../projects/bluewire/"><span class="label">← Previous project</span><b>Bluewire Tech</b></a>
+  <a href="../../projects/jm-safe/"><span class="label">Next project →</span><b>JM Safe</b></a>
+</nav>
+
+</main>
+
+<footer class="shell site-foot">
+  <span><a class="foot-brand" href="../../" aria-label="JAVA, homepage">JAVA</a> · © 2026 Javokhir Uktamov</span>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="#top">Back to top ↑</a>
+    <a href="mailto:javohir.uktamov10@gmail.com">Email</a>
+    <a href="https://github.com/hiconnrt" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</footer>
+
+<!-- IMAGE VIEWER -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lightbox__bar">
+    <span class="lightbox__count mono" id="lbCount" aria-live="polite"></span>
+    <button class="btn btn--icon btn--sm" id="lbClose" aria-label="Close viewer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <button class="btn btn--icon lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="btn btn--icon lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <figure class="lightbox__fig">
+    <img id="lbImg" alt="">
+    <figcaption class="lightbox__cap" id="lbCap"></figcaption>
+  </figure>
+</div>
+</body>
+</html>
