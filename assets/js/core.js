@@ -89,7 +89,7 @@
 
   /* ─── a missing image should never leave an empty frame ─────────── */
   function missing(im){
-    var holder = im.closest('.shot__view, .cert__mat, .proj__shot, .feat__shot');
+    var holder = im.closest('.shot__view, .cert__mat, .proj__shot, .exhibit__stage');
     if(!holder) return;
     var note = document.createElement('span');
     note.className = 'img-missing';

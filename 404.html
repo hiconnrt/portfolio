@@ -36,6 +36,8 @@
   try { t = localStorage.getItem('ju-theme'); } catch(e){}
   if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   d.setAttribute('data-theme', t);
+  /* if a script does not arrive, show the page as it is without scripts, so no button is dead */
+  addEventListener('error', function(e){ if(/js\/(data|core|nav)\.js$/.test(e.target.src)) d.classList.remove('js'); }, true);
 })(document.documentElement);
 </script>
 <script defer src="assets/js/data.js"></script>

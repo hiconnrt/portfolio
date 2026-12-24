@@ -26,32 +26,35 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-
+<script>
+/* Stays inline and above the styles: the theme must be set before the first paint, or a visitor who
+   prefers light sees a dark flash. It also asks early for the exhibit picture in that theme. */
+(function(d, im){
+  var t = null; try { t = localStorage.getItem('ju-theme'); } catch(e){}
+  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  d.classList.add('js', 'ex'); d.setAttribute('data-theme', t);
+  /* if a script does not arrive, hide the buttons that need it: .ex for the exhibit, .js for all */
+  addEventListener('error', function(e){ var m = /js\/(data|core|nav|exhibit)\.js$/.exec(e.target.src); if(m) d.classList.remove(m[1] === 'exhibit' ? 'ex' : 'js'); }, true);
+  im.fetchPriority = 'high'; im.sizes = '(min-width:1000px) 50vw, 92vw';
+  im.srcset = [640, 800, 1280].map(function(w){ return 'assets/exhibit/simulator-' + t + '-' + w + '.webp ' + w + 'w'; }).join();
+})(document.documentElement, new Image());
+</script>
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/nav.css">
 <link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/exhibit.css">
 <link rel="stylesheet" href="assets/css/viewer.css">
 
 <script>
-/* Stays inline: the theme must be set before the first paint, or a visitor
-   who prefers light sees a dark flash. */
-(function(d){
-  d.classList.add('js');
-  var t = null;
-  try { t = localStorage.getItem('ju-theme'); } catch(e){}
-  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  d.setAttribute('data-theme', t);
-})(document.documentElement);
-</script>
-<script>
-/* Also before the first paint: should the featured screenshot build itself from pixels?
-   Once per visit, never with reduced motion, data saving or a low-memory device. */
-try {
-  if(!sessionStorage.getItem('ju-fx') && !matchMedia('(prefers-reduced-motion: reduce)').matches && window.ResizeObserver &&
-     !(navigator.connection && navigator.connection.saveData) && !(navigator.deviceMemory < 3)) document.documentElement.classList.add('fx');
-} catch(e){}
+/* Also before the first paint. .flat: no 3D and no opening effect, for reduced motion, data saving
+   or a low-memory device. .fx: the first project picture builds itself from pixels, once per visit. */
+(function(d, n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || (n.connection && n.connection.saveData) || n.deviceMemory < 3 ||
+     !window.ResizeObserver || !window.WebGL2RenderingContext) return d.classList.add('flat');
+  try { if(!sessionStorage.getItem('ju-fx')) d.classList.add('fx'); } catch(e){}
+})(document.documentElement, navigator);
 </script>
 <script defer src="assets/js/data.js"></script>
 <script defer src="assets/js/core.js"></script>
@@ -59,32 +62,21 @@ try {
 <script defer src="assets/js/viewer.js"></script>
 <script defer src="assets/js/projects.js"></script>
 <script defer src="assets/js/pixels.js"></script>
+<script defer src="assets/js/exhibit.js"></script>
 
 <script type="application/ld+json">
-{
-  "@context":"https://schema.org","@type":"Person",
-  "name":"Javokhir Uktamov",
-  "alternateName":"JAVA",
-  "url":"https://portfolio-five-gamma-rzy6zwyssn.vercel.app/",
-  "jobTitle":"Student Software Developer",
-  "email":"mailto:javohir.uktamov10@gmail.com",
-  "sameAs":["https://github.com/hiconnrt"],
+{"@context":"https://schema.org","@type":"Person","name":"Javokhir Uktamov","alternateName":"JAVA",
+  "url":"https://portfolio-five-gamma-rzy6zwyssn.vercel.app/","jobTitle":"Student Software Developer",
+  "email":"mailto:javohir.uktamov10@gmail.com","sameAs":["https://github.com/hiconnrt"],
   "address":{"@type":"PostalAddress","addressLocality":"Brooklyn","addressRegion":"NY","addressCountry":"US"},
-  "alumniOf":[
-    {"@type":"EducationalOrganization","name":"Coney Island Prep High School"},
-    {"@type":"EducationalOrganization","name":"NYU Tandon School of Engineering K12 STEM Center"},
-    {"@type":"Organization","name":"America On Tech"}
-  ],
-  "knowsLanguage":["English","Russian","Uzbek"],
-  "knowsAbout":["Artificial Intelligence","Full-Stack Web Development","Cybersecurity","JavaScript","Python"]
-}
+  "alumniOf":[{"@type":"EducationalOrganization","name":"Coney Island Prep High School"},{"@type":"EducationalOrganization","name":"NYU Tandon School of Engineering K12 STEM Center"},{"@type":"Organization","name":"America On Tech"}],
+  "knowsLanguage":["English","Russian","Uzbek"],"knowsAbout":["Artificial Intelligence","Full-Stack Web Development","Cybersecurity","JavaScript","Python"]}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="grid-bg" aria-hidden="true"></div>
-
 <!-- Icons, used with <use href="#name"> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18a2.7 2.7 0 0 0-1.13-1.49c-.92-.63.07-.62.07-.62a2.1 2.1 0 0 1 1.53 1.03 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.22-.25-4.55-1.11-4.55-4.94a3.9 3.9 0 0 1 1.03-2.68 3.6 3.6 0 0 1 .1-2.64s.84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02a3.6 3.6 0 0 1 .1 2.64 3.9 3.9 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94a2.4 2.4 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2Z"/></symbol>
@@ -101,18 +93,11 @@ try {
     <a class="brand" href="#top" aria-label="JAVA, back to top">JAVA</a>
     <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <button class="nav-btn" id="themeBtn" type="button" aria-label="Switch color theme">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-    </button>
-    <button class="nav-btn nav-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
-      Menu<i aria-hidden="true"></i>
-    </button>
+    <button class="nav-btn" id="themeBtn" type="button" aria-label="Switch color theme"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
+    <button class="nav-btn nav-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu<i aria-hidden="true"></i></button>
   </div>
 </header>
 
@@ -139,22 +124,49 @@ try {
     <p class="status">Open to internships and technical programs</p>
   </div>
 
-  <article class="feat" aria-labelledby="featName">
-    <!-- --px is this screenshot shrunk to 24 x 38 pixels, for the opening effect (assets/js/pixels.js) -->
-    <div class="feat__shot" style="--px:url(data:image/webp;base64,UklGRpgBAABXRUJQVlA4IIwBAACQCACdASoYACYAPjkWiEMiISEdWzQAIAOEswBdmdpCG7Afp366umAbx1+2/o30cl7BVAI745AY6JSSaf9rqmt8xO9JfBVpGsfsGhXGwAD+/6vvBzYkhkYAE5UliM9DpKxIcjC7iFBGuwQJzhym4r7LLgmJE/fJgs/0gE67FK8lfz9aGBoXjUKjTeIfMMMz3JnQtg0zup3AcDT/p0IX9a6+XB9eMDA7KSzI0FBelqPsPKw93dwAOssK/A6FI2dnQX2v+Nd/ZsBzZmZSsB3PecvTe6eJGl1U1ASYD0OnXv76IXnYJ6jn/jF+/+7T/dPYhkf1v3DG3Tf3o7fe7gTJn/85rv9M16UnyVn/IMnv1/mERVXOiLF0nt8kxMdjYpUmFzMsrRvpex3GQlsVFIIBBimchOk0PkX8m/8XOv9/n+a03i5/kNIDzF1eTD8FLHaaSyefwTzxZ+w6Y9APdlekZoSEP+smBEwTk+fmdwVdKpyTXz/bzlr4OWHojX5tXPmfJC7WcguL6rPoqg6TAAA=)">
-      <img src="assets/projects/jm-safe/jm-safe-emergency.webp" width="691" height="1092" decoding="async" fetchpriority="high"
-           alt="JM Safe on a phone: recording and location status at the top, a camera area, then Police, Ambulance, Fire and Call 911 buttons.">
+  <!-- 3D EXHIBIT, made live by assets/js/exhibit.js. Its shapes and step sentences are in assets/js/exhibit/ -->
+  <article class="exhibit" id="exhibit" aria-labelledby="ex-simulator">
+    <div class="exhibit__tabs" id="exTabs" role="group" aria-label="Choose a project">
+      <button type="button" data-show="simulator" aria-pressed="true">Simulator</button><button type="button" data-show="jm-safe" aria-pressed="false">JM Safe</button>
+      <button type="button" data-show="bluewire" aria-pressed="false">Bluewire</button><button type="button" data-show="tech-your-future" aria-pressed="false">Tech Your Future</button>
     </div>
-    <div class="feat__body">
-      <p class="eyebrow">Featured project</p>
-      <h2 id="featName">JM Safe</h2>
-      <p class="meta">AI and personal safety<br>Demo prototype</p>
-      <p>A personal-safety web app that saves short video clips on your phone, tracks your location, and drafts an incident summary with AI.</p>
-      <dl class="notes">
-        <div><dt>My role</dt><dd>Built the first version solo, in about four hours at AI Builder Day 2026.</dd></div>
-        <div><dt>One decision</dt><dd>The AI key stays on the server, never on the phone, and every AI summary is labeled as an unverified draft.</dd></div>
-      </dl>
-      <a class="btn btn--sm feat__go" href="projects/jm-safe/" aria-label="View project: JM Safe">View project</a>
+    <div class="exhibit__stage" id="exStage">
+      <img class="for-dark" src="assets/exhibit/simulator-dark-1280.webp" srcset="assets/exhibit/simulator-dark-640.webp 640w, assets/exhibit/simulator-dark-800.webp 800w, assets/exhibit/simulator-dark-1280.webp 1280w" sizes="(min-width:1000px) 50vw, 92vw" width="1280" height="800" loading="lazy" decoding="async"
+           alt="A network of 40 computers in four departments, drawn as blocks in 3D. 20 are hit, and the ones hit earliest are the tallest.">
+      <img class="for-light" src="assets/exhibit/simulator-light-1280.webp" srcset="assets/exhibit/simulator-light-640.webp 640w, assets/exhibit/simulator-light-800.webp 800w, assets/exhibit/simulator-light-1280.webp 1280w" sizes="(min-width:1000px) 50vw, 92vw" width="1280" height="800" loading="lazy" decoding="async"
+           alt="A network of 40 computers in four departments, drawn as blocks in 3D. 20 are hit, and the ones hit earliest are the tallest.">
+      <div class="exhibit__tags" aria-hidden="true"><span style="--x:53.1;--y:23.2;--ax:0%;--ay:-100%">HR</span><span style="--x:75.2;--y:62.5;--ax:0%;--ay:0%">Finance</span><span style="--x:17.1;--y:63.2;--ax:-100%;--ay:0%">IT</span><span style="--x:45;--y:85;--ax:-100%;--ay:0%">Engineering</span></div>
+    </div>
+    <div class="exhibit__bar">
+      <p class="exhibit__read" id="exRead">Step 4 of 8 · 20 of 40 computers hit</p>
+      <div class="exhibit__ctl">
+        <button class="btn btn--sm" id="exPlay" type="button" aria-describedby="exRead">Play</button>
+        <input type="range" id="exStep" min="0" max="8" value="4" autocomplete="off" aria-label="Step" aria-valuetext="Step 4 of 8 · 20 of 40 computers hit">
+      </div>
+      <p class="exhibit__sorry">The 3D version could not start here, so this is a picture of it.</p>
+      <ul class="exhibit__key" id="exKey"><li><i class="k-warm"></i>Hit</li><li><i class="k-accent"></i>Patched</li><li><i class="k-idle"></i>Not hit</li></ul>
+    </div>
+    <div class="exhibit__texts">
+      <div class="exhibit__body is-on" data-show="simulator">
+        <h2 id="ex-simulator">Cyber Compromise Simulator</h2><p class="meta">Cybersecurity · Research simulator, live</p>
+        <dl class="notes"><div><dt>What you're seeing</dt><dd>One recorded run of an attack crossing an office network. Taller blocks were hit earlier. Ten computers are patched, so they are harder to hit.</dd></div><div><dt>My role</dt><dd>Team project at NYU Tandon CS4CS.</dd></div></dl>
+        <a class="btn btn--sm exhibit__go" href="projects/cyber-compromise-simulator/" aria-label="View project: Cyber Compromise Simulator">View project</a>
+      </div>
+      <div class="exhibit__body" data-show="jm-safe">
+        <h2 id="ex-jm-safe">JM Safe</h2><p class="meta">AI and personal safety · Demo prototype</p>
+        <dl class="notes"><div><dt>What you're seeing</dt><dd>Video is saved on the phone. An alert sends only your words and location, and AI drafts a summary. It is a demo: it never contacts emergency services.</dd></div><div><dt>My role</dt><dd>Built the first version solo at AI Builder Day 2026.</dd></div></dl>
+        <a class="btn btn--sm exhibit__go" href="projects/jm-safe/" aria-label="View project: JM Safe">View project</a>
+      </div>
+      <div class="exhibit__body" data-show="bluewire">
+        <h2 id="ex-bluewire">Bluewire Tech</h2><p class="meta">Web · Store website, live</p>
+        <dl class="notes"><div><dt>What you're seeing</dt><dd>The way from just looking to one product. Quick View is a pop-up, and closing it puts you back where you were.</dd></div><div><dt>My role</dt><dd>Team class project.</dd></div></dl>
+        <a class="btn btn--sm exhibit__go" href="projects/bluewire/" aria-label="View project: Bluewire Tech">View project</a>
+      </div>
+      <div class="exhibit__body" data-show="tech-your-future">
+        <h2 id="ex-tech-your-future">Tech Your Future</h2><p class="meta">AI · Career chatbot, published on Poe</p>
+        <dl class="notes"><div><dt>What you're seeing</dt><dd>The order the chatbot always follows. The answers and ratings here are an example: real ones depend on what a student says.</dd></div><div><dt>My role</dt><dd>One of five students. I presented two parts of the pitch.</dd></div></dl>
+        <a class="btn btn--sm exhibit__go" href="projects/tech-your-future/" aria-label="View project: Tech Your Future">View project</a>
+      </div>
     </div>
   </article>
 </header>
@@ -186,10 +198,12 @@ try {
         </div>
       </div>
       <figure class="proj__shot">
+        <!-- --px is this picture shrunk to 32 x 24 pixels, for the opening effect (assets/js/pixels.js) -->
+        <div class="px" style="--px:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASogABgAPq1GnEmmI6KhN/VYAMAViWMAuwBFihQKLc5C8pkM28wdqj3N7VoxwAD++pp2cXIDu/Wc2IFKcuOEc5YqyNdH7g/kUl29LajOINtSD/4SsbByFZnAHw1brU0UcDlBXt0DvTXKflTxjPBxMXZZogdiZeb34v/WnXNkoa/K3yMZEiNniyEc06v2+h+G7v3sVDo1euu3eveSj66IROJzUEowaMQNAewgAA==)">
         <img src="assets/projects/jm-safe/jm-safe-screens-1200.webp"
-             srcset="assets/projects/jm-safe/jm-safe-screens-640.webp 640w, assets/projects/jm-safe/jm-safe-screens-1200.webp 1200w"
-             sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
+             srcset="assets/projects/jm-safe/jm-safe-screens-640.webp 640w, assets/projects/jm-safe/jm-safe-screens-1200.webp 1200w" sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
              alt="Two JM Safe screens. Left: the emergency screen with location, camera and call buttons. Right: a demo responder dashboard with a location, covered here for privacy, and an AI summary.">
+        </div>
         <figcaption>Screens from the first version. The responder dashboard on the right is simulated.</figcaption>
       </figure>
     </li>
@@ -209,8 +223,7 @@ try {
       </div>
       <figure class="proj__shot">
         <img src="assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"
-             srcset="assets/projects/cyber-compromise-simulator/simulator-network-640.webp 640w, assets/projects/cyber-compromise-simulator/simulator-network-1200.webp 1200w"
-             sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
+             srcset="assets/projects/cyber-compromise-simulator/simulator-network-640.webp 640w, assets/projects/cyber-compromise-simulator/simulator-network-1200.webp 1200w" sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
              alt="A simulated network of 100 computers in four departments. Red marks are compromised computers, orange are vulnerable, blue are patched, and dashed lines connect departments.">
         <figcaption>Step 2 of one run: 100 computers in four departments. Red ones are compromised.</figcaption>
       </figure>
@@ -231,8 +244,7 @@ try {
       </div>
       <figure class="proj__shot">
         <img src="assets/projects/bluewire/bluewire-explore-1200.webp"
-             srcset="assets/projects/bluewire/bluewire-explore-640.webp 640w, assets/projects/bluewire/bluewire-explore-1200.webp 1200w"
-             sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
+             srcset="assets/projects/bluewire/bluewire-explore-640.webp 640w, assets/projects/bluewire/bluewire-explore-1200.webp 1200w" sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
              alt="The Featured Products section of the Bluewire Tech store: one large card for a phone case with a strap, and two smaller cards for headphones and a charger, on a navy background.">
         <figcaption>Featured products on the Explore page.</figcaption>
       </figure>
@@ -252,8 +264,7 @@ try {
       </div>
       <figure class="proj__shot">
         <img src="assets/projects/tech-your-future/tyf-greeting-820.webp"
-             srcset="assets/projects/tech-your-future/tyf-greeting-640.webp 640w, assets/projects/tech-your-future/tyf-greeting-820.webp 820w"
-             sizes="(min-width:640px) 50vw, 100vw" width="820" height="615" loading="lazy" decoding="async"
+             srcset="assets/projects/tech-your-future/tyf-greeting-640.webp 640w, assets/projects/tech-your-future/tyf-greeting-820.webp 820w" sizes="(min-width:640px) 50vw, 100vw" width="820" height="615" loading="lazy" decoding="async"
              alt="The Tech Your Future chatbot on Poe, showing its description, the GPT-4o mini label and its welcome message.">
         <figcaption>The chatbot's welcome message on Poe.</figcaption>
       </figure>
@@ -362,9 +373,7 @@ try {
           <div><dt>Made</dt><dd>The first version of JM Safe, then called SafeLink: from an empty file to a working demo in about four hours.</dd></div>
         </dl>
       </div>
-      <div class="prog__links">
-        <a class="link" href="projects/jm-safe/">See JM Safe</a>
-      </div>
+      <div class="prog__links"><a class="link" href="projects/jm-safe/">See JM Safe</a></div>
     </article>
   </div>
 </section>
@@ -381,13 +390,9 @@ try {
       <p>Right now I'm working on JARVIS, a Python assistant for Windows, and learning React.</p>
     </div>
     <dl class="facts">
-      <div>
-        <dt>School</dt>
-        <dd class="school">
-          <img src="assets/education/coney-island-prep.jpg" alt="" width="432" height="432" loading="lazy" decoding="async">
-          <span>Coney Island Prep High School<br>Class of 2028</span>
-        </dd>
-      </div>
+      <div><dt>School</dt>
+        <dd class="school"><img src="assets/education/coney-island-prep.jpg" alt="" width="432" height="432" loading="lazy" decoding="async">
+          <span>Coney Island Prep High School<br>Class of 2028</span></dd></div>
       <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
       <div><dt>Languages</dt><dd>English, Russian, Uzbek</dd></div>
       <div><dt>Looking for</dt><dd>2026&ndash;27 internships, including remote work</dd></div>
@@ -409,22 +414,19 @@ try {
     <div class="certs">
       <figure class="cert">
         <button class="cert__mat" type="button" data-lightbox data-full="assets/certificates/nyu-cs4cs-1330.webp" aria-label="Enlarge the CS4CS certificate">
-          <img src="assets/certificates/nyu-cs4cs-640.webp" width="640" height="497" loading="lazy" decoding="async"
-               alt="Certificate of Completion: Javokhir Uktamov has successfully completed the NYU Tandon School of Engineering's Center for K12 STEM Education program Computer Science for Cyber Security, Summer 2026.">
+          <img src="assets/certificates/nyu-cs4cs-640.webp" width="640" height="497" loading="lazy" decoding="async" alt="Certificate of Completion: Javokhir Uktamov has successfully completed the NYU Tandon School of Engineering's Center for K12 STEM Education program Computer Science for Cyber Security, Summer 2026.">
         </button>
         <figcaption><h3>CS4CS: Computer Science for Cyber Security</h3><p>NYU Tandon, Center for K12 STEM Education<br>Summer 2026</p></figcaption>
       </figure>
       <figure class="cert">
         <button class="cert__mat" type="button" data-lightbox data-full="assets/certificates/tech360-america-on-tech.jpg" aria-label="Enlarge the TECH360 certificate">
-          <img src="assets/certificates/tech360-america-on-tech-640.webp" width="640" height="497" loading="lazy" decoding="async"
-               alt="Certificate of Achievement from America On Tech awarded to Javokhir Uktamov for successful completion of the TECH360 Summer 2026 Intro to AI Program.">
+          <img src="assets/certificates/tech360-america-on-tech-640.webp" width="640" height="497" loading="lazy" decoding="async" alt="Certificate of Achievement from America On Tech awarded to Javokhir Uktamov for successful completion of the TECH360 Summer 2026 Intro to AI Program.">
         </button>
         <figcaption><h3>TECH360: Intro to AI</h3><p>America On Tech<br>Summer 2026</p></figcaption>
       </figure>
       <figure class="cert">
         <button class="cert__mat" type="button" data-lightbox data-full="assets/certificates/great-learning-ethical-hacking.jpg" aria-label="Enlarge the Introduction to Ethical Hacking certificate">
-          <img src="assets/certificates/great-learning-ethical-hacking-640.webp" width="640" height="451" loading="lazy" decoding="async"
-               alt="Certificate of Completion from Great Learning presented to Javokhir Uktamov for the online course Introduction to Ethical Hacking, completed on August 25, 2026.">
+          <img src="assets/certificates/great-learning-ethical-hacking-640.webp" width="640" height="451" loading="lazy" decoding="async" alt="Certificate of Completion from Great Learning presented to Javokhir Uktamov for the online course Introduction to Ethical Hacking, completed on August 25, 2026.">
         </button>
         <figcaption><h3>Introduction to Ethical Hacking</h3><p>Great Learning, online course<br>August 25, 2026</p>
           <a class="link" href="https://www.mygreatlearning.com/certificate/JIHLYJTT" target="_blank" rel="noopener noreferrer" aria-label="Verify the Introduction to Ethical Hacking certificate, opens in a new tab">Verify<svg aria-hidden="true"><use href="#g-ext"></use></svg></a></figcaption>
@@ -441,9 +443,7 @@ try {
       <h2>Chess and boxing.</h2>
     </div>
     <div class="hobbies">
-      <div class="board" id="board" role="img" aria-label="A chessboard with a knight">
-        <svg class="board__piece" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-knight"></use></svg>
-      </div>
+      <div class="board" id="board" role="img" aria-label="A chessboard with a knight"><svg class="board__piece" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-knight"></use></svg></div>
       <div class="hobbies__text">
         <p>I play rated chess over the board, with a FIDE rating of <b>1300</b>, and I box. Both teach the same lesson: the plan changes after the first exchange.</p>
         <p>It carries over to code. Look at what is really in front of you, think before you commit, and drop a plan that has stopped working.</p>

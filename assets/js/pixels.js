@@ -1,14 +1,14 @@
-/* Homepage only: the featured screenshot builds itself out of pixels, once per
+/* Homepage only: the first project picture builds itself out of pixels, once per
    visit, in 0.8 seconds.
 
    The page head adds .fx when the effect may run. From the first paint, home.css
-   then covers the picture with a 24-pixel-wide copy of it (--px in index.html).
+   then covers the picture with a 32-pixel-wide copy of it (--px in index.html).
    This script swaps that cover for a canvas and clears it square by square. The
    real picture is underneath the whole time, so nothing waits for the effect:
    if anything here fails, the cover goes away by itself. */
 (function(){
   'use strict';
-  var JU = window.JU, root = JU.root, shot = JU.$('.feat__shot'), img = shot && JU.$('img', shot);
+  var JU = window.JU, root = JU.root, shot = JU.$('.px'), img = shot && JU.$('img', shot);
   if(!root.classList.contains('fx')) return;
 
   var TOTAL = 800, SHRINK = 240;            /* ms: whole effect, one square */
@@ -25,16 +25,16 @@
   /* the same number for the same square every time, so it always looks alike */
   function noise(x, y){ var n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
 
-  /* match "object-fit:cover; object-position:bottom" on the real picture */
+  /* match "object-fit:cover; object-position:top" on the real picture */
   function layout(){
     var w = shot.clientWidth, h = shot.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     var tw = tiny.naturalWidth, th = tiny.naturalHeight, size = Math.max(canvas.width / tw, canvas.height / th);
-    var left = (canvas.width - tw * size) / 2, top = canvas.height - th * size;
+    var left = (canvas.width - tw * size) / 2, top = 0;
     cells = [];
     for(var y = 0; y < th; y++) for(var x = 0; x < tw; x++){
       var cx = left + x * size, cy = top + y * size;
-      if(cx + size <= 0 || cy + size <= 0 || cx >= canvas.width) continue;
+      if(cx + size <= 0 || cx >= canvas.width || cy >= canvas.height) continue;
       /* corner to corner, slightly uneven */
       cells.push({x:x, y:y, cx:cx, cy:cy, size:size, order:x / tw + y / th + .8 * noise(x, y), mark:noise(y, x) < .05});
     }
@@ -88,7 +88,9 @@
     root.classList.add('fx-on');                                       /* canvas replaces the CSS cover */
     ro.observe(shot); io.observe(shot);
     img.addEventListener('error', end);
-    (img.decode ? img.decode() : Promise.resolve()).then(function(){ ready = true; play(); }, end);
+    /* the picture loads when it comes near the screen, so it may not have started yet */
+    var show = function(){ (img.decode ? img.decode() : Promise.resolve()).then(function(){ ready = true; play(); }, end); };
+    if(img.naturalWidth) show(); else img.addEventListener('load', show, {once:true});
   };
   tiny.onerror = end;
   tiny.src = getComputedStyle(shot).getPropertyValue('--px').replace(/^\s*url\(["']?|["']?\)\s*$/g, '');

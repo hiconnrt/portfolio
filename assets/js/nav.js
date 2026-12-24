@@ -35,7 +35,11 @@
     list.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
   }
-  toggle.addEventListener('click', function(){ setMenu(!isOpen()); });
+  toggle.addEventListener('click', function(e){
+    setMenu(!isOpen());
+    /* the links come before the button in the page, so a keyboard user (detail 0) is taken to them */
+    if(isOpen() && e.detail === 0) $('a', list).focus();
+  });
   list.addEventListener('click', function(e){ if(e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && isOpen()){ setMenu(false); toggle.focus(); }

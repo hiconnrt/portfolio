@@ -4,7 +4,7 @@
 /* ─── small shared pieces ──────────────────────────────────────────────── */
 /* grid children default to min-width:auto, which lets long words push a
    column wider than the page */
-.hero > *,.feat > *,.proj > *,.cap > *,.prog > *,.about > *,.split > *,.certs > *,.contact > *{min-width:0}
+.hero > *,.proj > *,.cap > *,.prog > *,.about > *,.split > *,.certs > *,.contact > *{min-width:0}
 /* label on top, text below */
 .notes{display:grid;gap:var(--sp-4)}
 
@@ -18,24 +18,7 @@
 .status::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--accent)}
 @media (max-width:479px){.hero .btn-row{gap:var(--sp-2)}.hero .btn{padding:0 1rem}.hero .btn svg{display:none}}
 
-.feat{display:grid;border:1px solid var(--line-strong);background:var(--surface)}
-.feat__shot{display:block;background:#080C15}
-/* phones show the lower half of the screen, where the buttons are */
-.feat__shot img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;object-position:bottom}
-/* opening effect (pixels.js): a pixel copy covers the picture until the script
-   takes over. If the script never comes, the cover leaves after 4 seconds. */
-.fx .feat__shot{position:relative}
-.fx .feat__shot::after{content:"";position:absolute;inset:0;background:var(--px) bottom/cover no-repeat;image-rendering:pixelated;animation:fx-leave 0s 4s forwards}
-.fx-on .feat__shot::after{content:none}
-@keyframes fx-leave{to{visibility:hidden}}
-.feat__shot canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media print{.fx .feat__shot::after,.feat__shot canvas{display:none}}
-.feat__body{display:grid;gap:var(--sp-4);align-content:start;padding:var(--card-pad);font-size:var(--fs-sm)}
-.feat h2{font-size:var(--fs-3xl);letter-spacing:-.03em}
-.feat .meta{margin-top:calc(var(--sp-2) * -1)}
-.feat__go{justify-self:start;margin-top:var(--sp-2)}
-@media (min-width:640px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}.feat__shot img{aspect-ratio:auto}}
-@media (min-width:1100px){
+@media (min-width:1000px){
   .hero{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:center}
   .hero__copy{padding-right:var(--sp-10)}
 }
@@ -51,6 +34,14 @@
 .proj__go{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-5);margin-top:var(--sp-2)}
 .proj__shot img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;border:1px solid var(--line-strong);background:var(--surface-2)}
 .proj__shot figcaption{margin-top:var(--sp-3);font-size:var(--fs-xs);color:var(--text-muted)}
+/* opening effect (pixels.js): a pixel copy covers the first picture until the
+   script takes over. If the script never comes, the cover leaves after 4 seconds. */
+.px{position:relative}
+.fx .px::after{content:"";position:absolute;inset:0;background:var(--px) top/cover no-repeat;image-rendering:pixelated;animation:fx-leave 0s 4s forwards}
+.fx-on .px::after{content:none}
+@keyframes fx-leave{to{visibility:hidden}}
+.px canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media print{.fx .px::after,.px canvas{display:none}}
 .proj--next h3{font-size:var(--fs-2xl)}
 @media (max-width:639px){.proj__shot{order:-1}}
 @media (min-width:640px){

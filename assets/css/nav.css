@@ -65,3 +65,7 @@
   html:not(.js) .nav-links a{min-height:44px;padding:0 1rem 0 0}
 }
 html:not(.js) #themeBtn{display:none}
+/* short screens: lower rows, so the whole open menu fits */
+@media (max-width:759px) and (max-height:479px){.js .nav-links a{min-height:44px}}
+/* hardly any height left (400% zoom): the bar scrolls away with the page */
+@media (max-height:300px){.site-nav{position:relative}html{scroll-padding-top:8px}}

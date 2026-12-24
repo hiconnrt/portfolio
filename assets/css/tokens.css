@@ -66,3 +66,5 @@
   --board-light:#ECEFEA; --board-dark:#9AA6B2;
   --ti-knock:#FFFFFF;
 }
+/* phones held sideways and strong zoom: a lower menu bar leaves more room to read */
+@media (max-height:479px){:root{--nav-h:52px}}
