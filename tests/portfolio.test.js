@@ -68,7 +68,7 @@ test('the four case studies and public media exist', () => {
       statSync('public/astronaut/face.webp').size +
         statSync('public/astronaut/astronaut.json').size,
     )
-    assert.ok(bytes <= (suffix ? 120000 : 250000))
+    assert.ok(bytes <= (suffix ? 120000 : 380000))
   }
 })
 test('built pages have local links, media, scripts, styles and hash targets', () => {

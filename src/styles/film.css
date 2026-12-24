@@ -76,11 +76,6 @@
   }
   .film .stage #contact {
     background: var(--suit);
-    --caption-space: 48px;
-  }
-  .film .stage #contact .soon {
-    z-index: 3;
-    top: -38px;
   }
   .film .stage #contact .invite p {
     line-height: 1.32;
@@ -374,7 +369,7 @@
   justify-content: space-between;
   align-items: end;
   padding: 0 var(--edge) 66px;
-  --cut: calc(100% - (100% + var(--caption-space, 0px)) * var(--reveal));
+  --cut: calc(100% - 100% * var(--reveal));
   clip-path: inset(var(--cut) 0 0);
 }
 /* Snap the leading edge of the panel to a pixel so letters at the

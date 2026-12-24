@@ -1,0 +1,95 @@
+.film .bar {
+  background: none;
+}
+.film.dark .bar {
+  background: linear-gradient(rgb(7 7 11 / 0.93), transparent);
+}
+.film .stage .identity,
+.film .stage #suit .actions {
+  /* Phones put the text on top of the suit, so the plate stays more solid there */
+  background: rgb(232 235 239 / 0.84);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+}
+.film .stage .identity p {
+  color: #2c2e38;
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 851px) {
+  .film .stage .identity,
+  .film .stage #suit .actions {
+    margin: 0 var(--edge) 28px;
+    padding: 24px 28px;
+    border-radius: 26px;
+    background: rgb(238 240 243 / 0.62);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.55),
+      0 16px 48px rgb(11 11 16 / 0.09);
+  }
+  .film .stage .identity {
+    width: auto;
+    max-width: min(30vw, 470px);
+  }
+
+  /* 4. The two small labels stay attached to the suit on every screen size */
+  .stage .labels span {
+    top: calc(var(--center) + var(--photo) * 0.115);
+    left: auto;
+    right: calc(100% - var(--x) + var(--photo) * 0.252);
+  }
+  .stage .labels span + span {
+    right: auto;
+    left: calc(var(--x) + var(--photo) * 0.258);
+  }
+  .stage .labels span:after {
+    width: calc(var(--photo) * 0.042);
+    left: calc(100% + 12px);
+    transform: none;
+  }
+  .stage .labels span + span:after {
+    left: auto;
+    right: calc(100% + 12px);
+    transform: none;
+  }
+  .stage .labels span:before {
+    top: calc(50% - 2px);
+    left: calc(100% + 12px + var(--photo) * 0.042);
+  }
+  .stage .labels span + span:before {
+    left: auto;
+    right: calc(100% + 12px + var(--photo) * 0.042);
+  }
+}
+
+.film .stage #suit .actions .btn,
+.film .stage #contact .actions .btn {
+  border-radius: 99px;
+}
+.film .stage :is(#suit, #contact) .actions .btn:not(:hover, .primary) {
+  background: transparent;
+}
+.film .stage #suit .identity p {
+  max-width: 33ch;
+  line-height: 1.4;
+}
+@media (min-width: 851px) and (min-aspect-ratio: 1/1) {
+  .film .stage #suit .identity {
+    max-width: min(34vw, 470px);
+    padding: clamp(15px, 2.25vh, 26px) clamp(20px, 1.5vw, 32px);
+  }
+  .film .stage .identity h1 {
+    font-size: clamp(23px, 2.2vw, 38px);
+    font-stretch: 110%;
+    letter-spacing: -0.03em;
+  }
+  .film .stage .identity p {
+    font-size: clamp(16px, 1.06vw, 19px);
+  }
+  .stage .labels span {
+    font-size: clamp(14px, 0.74vw, 19px);
+  }
+}
+@media (max-width: 1650px) and (min-width: 851px), (max-height: 800px) {
+  .stage .labels {
+    display: none;
+  }
+}

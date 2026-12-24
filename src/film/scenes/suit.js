@@ -2,14 +2,13 @@ import { Vector2, Vector3, Vector4, TextureLoader } from 'three'
 import { quad, texture } from '../screen'
 import visor from '../shaders/visor.glsl?raw'
 import { glass, suit, face, ready, localTune } from '../../astronaut/layers'
-import { trail, particles } from '../../astronaut/trail'
+import { hover } from '../../astronaut/hover'
 import { $ } from '../../ui'
 import { ease } from '../director'
 export async function build(kit, sky) {
   const config = await ready
   const untune = localTune ? (await import('../../astronaut/tune')).tune(config) : null
-  const wipe = trail(kit),
-    mark = particles()
+  const visorState = hover(kit)
   const mask = await new TextureLoader().loadAsync(suit.currentSrc.replace('suit', 'visor-mask'))
   const [body, shine, head] = await Promise.all(
     [suit, glass, face].map(async (img) => {
@@ -24,16 +23,10 @@ export async function build(kit, sky) {
     glass: shine,
     face: head,
     mask,
-    trail: wipe.texture,
-    word: mark,
     sky,
-    lamp: 0,
-    gate: 0,
-    clearance: 0,
+    open: 0,
     dive: 0,
     through: 0,
-    epoch: 0,
-    landing: 0,
     mouse: new Vector2(),
     size: new Vector2(),
     anchor: new Vector2(),
@@ -59,7 +52,7 @@ export async function build(kit, sky) {
       )
     },
     update(f) {
-      const z = wipe.update(f, u)
+      const z = visorState.update(f, u)
       const rest = f.landing ? 0 : 1 - ease(0, 0.85, f.t)
       const scale = f.landing
         ? 1 + 0.28 * (1 - f.settle)
@@ -67,7 +60,6 @@ export async function build(kit, sky) {
       const c = config
       u.fit.value.set(c.x, c.y, c.scale, (c.rotation * Math.PI) / 180)
       u.grade.value.set(c.brightness, c.contrast, c.warmth)
-      u.epoch.value = f.time
       u.size.value.copy(base).multiplyScalar(scale)
       u.anchor.value
         .copy(anchor)
@@ -112,7 +104,7 @@ export async function build(kit, sky) {
       labels.removeAttribute('style')
       field.removeAttribute('style')
       curves.forEach(([curve, radius]) => curve.setAttribute('ry', radius))
-      for (const k of ['suit', 'face', 'glass', 'trail', 'mask', 'word']) u[k].value.dispose()
+      for (const k of ['suit', 'face', 'glass', 'mask']) u[k].value.dispose()
       screen.dispose()
     },
   }

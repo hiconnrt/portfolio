@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import '../styles/film.css'
+import '../styles/opening.css'
 import { $, all } from '../ui'
 import { build } from './scenes/film'
 

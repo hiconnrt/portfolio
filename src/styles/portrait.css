@@ -38,14 +38,6 @@
   place-items: center;
   color: var(--ember);
 }
-.interior span {
-  font-weight: 900;
-  font-size: calc(var(--photo) * 0.055);
-  display: none;
-}
-.placeholder .interior span {
-  display: block;
-}
 .placeholder #face {
   display: none;
 }
@@ -77,7 +69,6 @@
 }
 .film #suit[inert] #reveal,
 .meter,
-.soon,
 .labels {
   display: none;
 }
@@ -137,18 +128,7 @@
     display: block;
   }
 }
-.film.placeholder .soon {
-  display: block;
-  position: absolute;
-  top: 56%;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 14px;
-  color: var(--flare);
-  background: var(--void);
-  padding: 3px 11px;
-  border-radius: 16px;
-}
+
 .loading .meter {
   display: grid;
   background: none;
@@ -245,13 +225,128 @@
   .film #suit :is(.actions, .identity) {
     clip-path: inset(calc(100% * (1 - var(--reveal))) 0 0);
   }
-  .film.placeholder .soon {
-    top: 60%;
-  }
 }
 @media (max-height: 700px) and (max-width: 850px) {
   .stage {
     --center: 52svh;
     --photo: min(246vw, 118svh);
+  }
+}
+/* 1. JA and VA are measured from the astronaut, not from the edges of the screen */
+@media (min-aspect-ratio: 1/1) and (min-width: 851px) {
+  .stage {
+    --gap: calc(var(--photo) * 0.148);
+    --type: min(var(--photo) * 0.308, (45vw - var(--gap)) / 0.79);
+  }
+  .stage .word {
+    inset: 13.5% auto auto var(--x);
+    width: 0;
+    font-size: var(--type);
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+  }
+  .stage .word span {
+    position: absolute;
+    top: 0;
+    transform: none;
+    white-space: nowrap;
+  }
+  .stage .word span:first-child {
+    right: var(--gap);
+    left: auto;
+  }
+  .stage .word span:last-child {
+    left: var(--gap);
+    right: auto;
+  }
+}
+
+/* 2. The hover area is the whole astronaut, cut to its outline (photo coordinates) */
+.stage #reveal {
+  left: var(--x);
+  top: var(--center);
+  width: var(--photo);
+  aspect-ratio: 1.5;
+  transform: translate(-51.11111%, -41.94444%);
+  border-radius: 0;
+  z-index: 1;
+  clip-path: polygon(
+    40.8% 14.1%,
+    37% 22.7%,
+    35.2% 28.8%,
+    35% 41.7%,
+    33% 45.9%,
+    31.3% 53.7%,
+    31.3% 64.5%,
+    24.5% 69.1%,
+    19.4% 78.1%,
+    17.7% 89.4%,
+    14.4% 100%,
+    89.3% 100%,
+    82.1% 76.8%,
+    76.9% 68.7%,
+    71% 63.8%,
+    71.4% 54.7%,
+    70.6% 48.8%,
+    68.4% 42.6%,
+    66.1% 42.3%,
+    66.1% 39.8%,
+    67.5% 38.2%,
+    67.4% 30.6%,
+    66.7% 28.2%,
+    65.3% 27.7%,
+    64.7% 22.4%,
+    61.4% 14.4%,
+    56.7% 10.3%,
+    51.8% 8.6%,
+    46% 9.8%
+  );
+}
+
+#suit .identity,
+#suit .actions {
+  z-index: 2;
+}
+#reveal[aria-hidden] {
+  cursor: default;
+}
+#suit:has(#reveal:focus-visible) .interior {
+  outline: 3px solid var(--ember);
+}
+.film #reveal:focus-visible:after {
+  content: '';
+  position: absolute;
+  inset: 24% 35.6% 39% 38%;
+  border-radius: 46%;
+  box-shadow:
+    0 0 0 3px var(--flare),
+    0 0 0 6px var(--ink);
+}
+html:not(.film) .portrait {
+  transform-origin: 51.11% 41.94%;
+  transition: scale 0.6s;
+}
+html:not(.film) #glass {
+  transition:
+    opacity 0.55s,
+    translate 0.56s;
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not(.film) #suit:has(#reveal:hover) .portrait {
+    scale: 1.06;
+  }
+  html:not(.film) #suit:has(#reveal:hover) #glass {
+    translate: 0.1%;
+  }
+  html:not(.film, .placeholder) #suit:has(#reveal:hover) #glass {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.film) #suit:has(#reveal:hover) .portrait {
+    scale: 1;
+  }
+  html:not(.film) #glass {
+    transition: opacity 0.2s;
   }
 }

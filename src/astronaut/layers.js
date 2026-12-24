@@ -23,6 +23,11 @@ export const ready = Promise.all([
   fetch('/astronaut/astronaut.json').then((r) => r.json()),
 ]).then(([, , , config]) => {
   root.classList.toggle('placeholder', face.naturalWidth === 1)
+  if (face.naturalWidth === 1) {
+    button.tabIndex = -1
+    button.setAttribute('aria-hidden', 'true')
+    button.addEventListener('mousedown', (e) => e.preventDefault())
+  }
   button.hidden = false
   fit(config)
   return config
@@ -36,7 +41,8 @@ export function fit(v) {
   el.filter =
     'brightness(' + v.brightness + ') contrast(' + v.contrast + ') sepia(' + v.warmth + ')'
 }
-button.onclick = () => {
+button.onclick = (e) => {
+  if (face.naturalWidth === 1 || (e.pointerType === 'mouse' && e.detail)) return
   const open = button.getAttribute('aria-pressed') !== 'true'
   button.setAttribute('aria-pressed', open)
   root.classList.toggle('unmasked', open)
