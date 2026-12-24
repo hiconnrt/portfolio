@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="Javokhir Uktamov is a student developer in Brooklyn working on AI, cybersecurity and software engineering. Projects include JM Safe, a personal-safety web app prototype, and a network attack simulator from NYU Tandon CS4CS.">
 <meta name="author" content="Javokhir Uktamov">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0E12" id="themeColorMeta">
+<meta name="theme-color" content="#DFE2E6" id="themeColorMeta">
 
 <!-- The site's address is written out in full here, in projects/*/index.html,
      in sitemap.xml and in robots.txt. If it changes, replace it in all of them. -->
@@ -26,44 +26,6 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script>
-/* Stays inline and above the styles: the theme must be set before the first paint, or a visitor who
-   prefers light sees a dark flash. It also asks early for the exhibit picture in that theme. */
-(function(d, im){
-  var t = null; try { t = localStorage.getItem('ju-theme'); } catch(e){}
-  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  d.classList.add('js', 'ex'); d.setAttribute('data-theme', t);
-  /* if a script does not arrive, hide the buttons that need it: .ex for the exhibit, .js for all */
-  addEventListener('error', function(e){ var m = /js\/(data|core|nav|exhibit)\.js$/.exec(e.target.src); if(m) d.classList.remove(m[1] === 'exhibit' ? 'ex' : 'js'); }, true);
-  im.fetchPriority = 'high'; im.sizes = '(min-width:1000px) 50vw, 92vw';
-  im.srcset = [640, 800, 1280].map(function(w){ return 'assets/exhibit/simulator-' + t + '-' + w + '.webp ' + w + 'w'; }).join();
-})(document.documentElement, new Image());
-</script>
-<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/nav.css">
-<link rel="stylesheet" href="assets/css/home.css">
-<link rel="stylesheet" href="assets/css/exhibit.css">
-<link rel="stylesheet" href="assets/css/viewer.css">
-
-<script>
-/* Also before the first paint. .flat: no 3D and no opening effect, for reduced motion, data saving
-   or a low-memory device. .fx: the first project picture builds itself from pixels, once per visit. */
-(function(d, n){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches || (n.connection && n.connection.saveData) || n.deviceMemory < 3 ||
-     !window.ResizeObserver || !window.WebGL2RenderingContext) return d.classList.add('flat');
-  try { if(!sessionStorage.getItem('ju-fx')) d.classList.add('fx'); } catch(e){}
-})(document.documentElement, navigator);
-</script>
-<script defer src="assets/js/data.js"></script>
-<script defer src="assets/js/core.js"></script>
-<script defer src="assets/js/nav.js"></script>
-<script defer src="assets/js/viewer.js"></script>
-<script defer src="assets/js/projects.js"></script>
-<script defer src="assets/js/pixels.js"></script>
-<script type="module">window.loadThree=()=>import("three").then(m=>window.THREE=m)</script><script defer src="assets/js/exhibit.js"></script>
-
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Javokhir Uktamov","alternateName":"JAVA",
   "url":"https://portfolio-five-gamma-rzy6zwyssn.vercel.app/","jobTitle":"Student Software Developer",
@@ -72,107 +34,49 @@
   "alumniOf":[{"@type":"EducationalOrganization","name":"Coney Island Prep High School"},{"@type":"EducationalOrganization","name":"NYU Tandon School of Engineering K12 STEM Center"},{"@type":"Organization","name":"America On Tech"}],
   "knowsLanguage":["English","Russian","Uzbek"],"knowsAbout":["Artificial Intelligence","Full-Stack Web Development","Cybersecurity","JavaScript","Python"]}
 </script>
+<link rel="preload" href="/assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/plain.css">
+<script type="module" src="/src/main.js"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<div class="grid-bg" aria-hidden="true"></div>
-<!-- Icons, used with <use href="#name"> -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18a2.7 2.7 0 0 0-1.13-1.49c-.92-.63.07-.62.07-.62a2.1 2.1 0 0 1 1.53 1.03 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.22-.25-4.55-1.11-4.55-4.94a3.9 3.9 0 0 1 1.03-2.68 3.6 3.6 0 0 1 .1-2.64s.84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02a3.6 3.6 0 0 1 .1 2.64 3.9 3.9 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94a2.4 2.4 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2Z"/></symbol>
-  <symbol id="g-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
-  <symbol id="g-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="g-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
-  <symbol id="g-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
-  <symbol id="g-knight" viewBox="0 0 24 24"><path fill="currentColor" d="M8.4 2.2c.2 1 .1 1.9-.3 2.7L5.5 7.4a3.4 3.4 0 0 0-1 2.4v2.5c0 .6.7.9 1.1.4l1.6-1.8c.4-.5 1.2-.4 1.5.2l.5 1c.3.6 0 1.3-.6 1.6l-1.7.8a4.6 4.6 0 0 0-2.6 4.2V21h14v-2.6c0-4.6-1.9-8.9-5.2-11.9L9.9 3.2c-.5-.5-.8-1-.9-1.6-.1-.5-.5-.5-.6.6z"/><circle cx="8" cy="7.6" r=".85" fill="var(--ti-knock)"/></symbol>
-</defs></svg>
-
-<!-- TOP MENU -->
-<header class="site-nav" id="siteNav">
-  <div class="shell site-nav__bar">
-    <a class="brand" href="#top" aria-label="JAVA, back to top">JAVA</a>
-    <nav aria-label="Main">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="nav-btn" id="themeBtn" type="button" aria-label="Switch color theme"><svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg></button>
-    <button class="nav-btn nav-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu<i aria-hidden="true"></i></button>
-  </div>
+<body id="top">
+<a class="skip" href="#work">Skip to projects</a>
+<header class="bar">
+ <a class="brand" href="#top">JAVA</a>
+ <button hidden id="mode">Plain view</button>
+ <button id="menu" hidden aria-controls="nav" aria-expanded="false">Menu</button>
+ <nav id="nav" aria-label="Main" data-lenis-prevent>
+  <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+ </nav>
 </header>
-
-<main id="main" tabindex="-1">
-
-<!-- INTRO + FEATURED PROJECT -->
-<header class="hero shell" id="top" data-nav="">
-  <div class="hero__copy">
-    <!-- the nickname, drawn on the same pixel grid as the logo square -->
-    <svg class="java" viewBox="0 0 22.8 6.8" role="img" aria-label="JAVA"><path fill="currentColor" d="M2 0h.8v.8h-.8zM3 0h.8v.8h-.8zM4 0h.8v.8h-.8zM3 1h.8v.8h-.8zM3 2h.8v.8h-.8zM3 3h.8v.8h-.8zM3 4h.8v.8h-.8zM0 5h.8v.8h-.8zM3 5h.8v.8h-.8zM1 6h.8v.8h-.8zM2 6h.8v.8h-.8zM7 0h.8v.8h-.8zM8 0h.8v.8h-.8zM9 0h.8v.8h-.8zM6 1h.8v.8h-.8zM10 1h.8v.8h-.8zM6 2h.8v.8h-.8zM10 2h.8v.8h-.8zM6 3h.8v.8h-.8zM7 3h.8v.8h-.8zM8 3h.8v.8h-.8zM9 3h.8v.8h-.8zM10 3h.8v.8h-.8zM6 4h.8v.8h-.8zM10 4h.8v.8h-.8zM6 5h.8v.8h-.8zM10 5h.8v.8h-.8zM6 6h.8v.8h-.8zM10 6h.8v.8h-.8zM12 0h.8v.8h-.8zM16 0h.8v.8h-.8zM12 1h.8v.8h-.8zM16 1h.8v.8h-.8zM12 2h.8v.8h-.8zM16 2h.8v.8h-.8zM12 3h.8v.8h-.8zM16 3h.8v.8h-.8zM12 4h.8v.8h-.8zM16 4h.8v.8h-.8zM13 5h.8v.8h-.8zM15 5h.8v.8h-.8zM14 6h.8v.8h-.8zM19 0h.8v.8h-.8zM20 0h.8v.8h-.8zM21 0h.8v.8h-.8zM18 1h.8v.8h-.8zM22 1h.8v.8h-.8zM18 2h.8v.8h-.8zM22 2h.8v.8h-.8zM18 3h.8v.8h-.8zM19 3h.8v.8h-.8zM20 3h.8v.8h-.8zM21 3h.8v.8h-.8zM22 3h.8v.8h-.8zM18 4h.8v.8h-.8zM22 4h.8v.8h-.8zM18 5h.8v.8h-.8zM22 5h.8v.8h-.8zM18 6h.8v.8h-.8zM22 6h.8v.8h-.8z"/></svg>
-    <h1 class="hero__name">Javokhir Uktamov</h1>
-    <p class="hero__role">Student developer exploring AI, cybersecurity, and software engineering.</p>
-    <p class="hero__lead">
-      I want to know how intelligent systems work, where they fail, and how to make them useful.
-      I build with Python and JavaScript, and I write down the decisions behind each project.
-    </p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="#work">View projects</a>
-      <a class="btn" href="#contact">Contact</a>
-      <a class="btn" href="https://github.com/hiconnrt" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab">
-        <svg aria-hidden="true"><use href="#i-github"></use></svg>GitHub
-      </a>
+<main id="main">
+<div class="stage">
+<section id="suit">
+ <div class="word" aria-hidden="true"><span>JA</span><span>VA</span></div>
+ <div class="portrait"></div>
+ <div class="identity"><h1>Javokhir Uktamov</h1><p>Student developer exploring AI, cybersecurity, and software engineering.</p></div>
+ <div class="actions"><a class="btn primary" href="#work">View my work</a><a class="btn" href="#contact">Contact</a></div>
+</section>
+<section id="about"><span id="education"></span><div class="about reveal">
+    <div class="about__text">
+      
+      <h2 class="section-title">Hi, I'm Javokhir.</h2>
+      <p class="about__lead">I'm a high school student in Brooklyn, and I learn best by building things. Courses gave me a start in AI and security. The projects on this page are where I found out what I didn't know yet.</p>
+      <p>What I care about most is being honest about what a project really does. If part of a demo is simulated, the screen should say so. If a secret key belongs on a server, it stays there, even when the shortcut is faster.</p>
+      <p>Right now I'm working on JARVIS, a Python assistant for Windows, and learning React.</p>
     </div>
-    <p class="status">Open to internships and technical programs</p>
+    <dl class="facts">
+      <div><dt>School</dt>
+        <dd class="school"><img src="assets/education/coney-island-prep.jpg" alt="" width="432" height="432" loading="lazy" decoding="async">
+          <span>Coney Island Prep High School, Class of 2028</span></dd></div>
+      <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
+      <div><dt>Languages</dt><dd>English, Russian, Uzbek</dd></div>
+      <div><dt>Looking for</dt><dd>2026&ndash;27 internships, including remote work</dd></div>
+    </dl>
   </div>
 
-  <!-- 3D EXHIBIT, made live by assets/js/exhibit.js. Its shapes and step sentences are in assets/js/exhibit/ -->
-  <article class="exhibit" id="exhibit" aria-labelledby="ex-simulator">
-    <div class="exhibit__tabs" id="exTabs" role="group" aria-label="Choose a project">
-      <button type="button" data-show="simulator" aria-pressed="true">Simulator</button><button type="button" data-show="jm-safe" aria-pressed="false">JM Safe</button>
-      <button type="button" data-show="bluewire" aria-pressed="false">Bluewire</button><button type="button" data-show="tech-your-future" aria-pressed="false">Tech Your Future</button>
-    </div>
-    <div class="exhibit__stage" id="exStage">
-      <img class="for-dark" src="assets/exhibit/simulator-dark-1280.webp" srcset="assets/exhibit/simulator-dark-640.webp 640w, assets/exhibit/simulator-dark-800.webp 800w, assets/exhibit/simulator-dark-1280.webp 1280w" sizes="(min-width:1000px) 50vw, 92vw" width="1280" height="800" loading="lazy" decoding="async"
-           alt="A network of 40 computers in four departments, drawn as blocks in 3D. 20 are hit, and the ones hit earliest are the tallest.">
-      <img class="for-light" src="assets/exhibit/simulator-light-1280.webp" srcset="assets/exhibit/simulator-light-640.webp 640w, assets/exhibit/simulator-light-800.webp 800w, assets/exhibit/simulator-light-1280.webp 1280w" sizes="(min-width:1000px) 50vw, 92vw" width="1280" height="800" loading="lazy" decoding="async"
-           alt="A network of 40 computers in four departments, drawn as blocks in 3D. 20 are hit, and the ones hit earliest are the tallest.">
-      <div class="exhibit__tags" aria-hidden="true"><span style="--x:53.1;--y:23.2;--ax:0%;--ay:-100%">HR</span><span style="--x:75.2;--y:62.5;--ax:0%;--ay:0%">Finance</span><span style="--x:17.1;--y:63.2;--ax:-100%;--ay:0%">IT</span><span style="--x:45;--y:85;--ax:-100%;--ay:0%">Engineering</span></div>
-    </div>
-    <div class="exhibit__bar">
-      <p class="exhibit__read" id="exRead">Step 4 of 8 · 20 of 40 computers hit</p>
-      <div class="exhibit__ctl">
-        <button class="btn btn--sm" id="exPlay" type="button" aria-describedby="exRead">Play</button>
-        <input type="range" id="exStep" min="0" max="8" value="4" autocomplete="off" aria-label="Step" aria-valuetext="Step 4 of 8 · 20 of 40 computers hit">
-      </div>
-      <p class="exhibit__sorry">The 3D version could not start here, so this is a picture of it.</p>
-      <ul class="exhibit__key" id="exKey"><li><i class="k-warm"></i>Hit</li><li><i class="k-accent"></i>Patched</li><li><i class="k-idle"></i>Not hit</li></ul>
-    </div>
-    <div class="exhibit__texts">
-      <div class="exhibit__body is-on" data-show="simulator">
-        <h2 id="ex-simulator">Cyber Compromise Simulator</h2><p class="meta">Cybersecurity · Research simulator, live</p>
-        <dl class="notes"><div><dt>What you're seeing</dt><dd>One recorded run of an attack crossing an office network. Taller blocks were hit earlier. Ten computers are patched, so they are harder to hit.</dd></div><div><dt>My role</dt><dd>Team project at NYU Tandon CS4CS.</dd></div></dl>
-        <a class="btn btn--sm exhibit__go" href="projects/cyber-compromise-simulator/" aria-label="View project: Cyber Compromise Simulator">View project</a>
-      </div>
-      <div class="exhibit__body" data-show="jm-safe">
-        <h2 id="ex-jm-safe">JM Safe</h2><p class="meta">AI and personal safety · Demo prototype</p>
-        <dl class="notes"><div><dt>What you're seeing</dt><dd>Video is saved on the phone. An alert sends only your words and location, and AI drafts a summary. It is a demo: it never contacts emergency services.</dd></div><div><dt>My role</dt><dd>Built the first version solo at AI Builder Day 2026.</dd></div></dl>
-        <a class="btn btn--sm exhibit__go" href="projects/jm-safe/" aria-label="View project: JM Safe">View project</a>
-      </div>
-      <div class="exhibit__body" data-show="bluewire">
-        <h2 id="ex-bluewire">Bluewire Tech</h2><p class="meta">Web · Store website, live</p>
-        <dl class="notes"><div><dt>What you're seeing</dt><dd>The way from just looking to one product. Quick View is a pop-up, and closing it puts you back where you were.</dd></div><div><dt>My role</dt><dd>Team class project.</dd></div></dl>
-        <a class="btn btn--sm exhibit__go" href="projects/bluewire/" aria-label="View project: Bluewire Tech">View project</a>
-      </div>
-      <div class="exhibit__body" data-show="tech-your-future">
-        <h2 id="ex-tech-your-future">Tech Your Future</h2><p class="meta">AI · Career chatbot, published on Poe</p>
-        <dl class="notes"><div><dt>What you're seeing</dt><dd>The order the chatbot always follows. The answers and ratings here are an example: real ones depend on what a student says.</dd></div><div><dt>My role</dt><dd>One of five students. I presented two parts of the pitch.</dd></div></dl>
-        <a class="btn btn--sm exhibit__go" href="projects/tech-your-future/" aria-label="View project: Tech Your Future">View project</a>
-      </div>
-    </div>
-  </article>
-</header>
-
-<!-- PROJECTS
-     To add one: copy an <li class="proj"> block and change the text and picture.
+ <p class="intro">I want to know how intelligent systems work, where they fail, and how to make them useful. I build with Python and JavaScript, and I write down the decisions behind each project.</p>
+</section>
+<section id="work" tabindex="-1"><span id="builds"></span><h2>Selected projects</h2><ol><li class="proj"> block and change the text and picture.
      Its full page is a copy of projects/jm-safe/index.html in its own folder. -->
 <section class="shell" id="work" data-nav="work">
   <span class="anchor" id="builds"></span>
@@ -187,43 +91,41 @@
   <ol class="projs" id="projs">
     <li class="proj is-active">
       <div class="proj__row">
-        <span class="proj__no" aria-hidden="true">01</span>
+        <span class="measure">30-second clips</span>
         <h3>JM Safe</h3>
         <p class="meta">AI and personal safety · Demo prototype</p>
         <p>Saves video clips on the phone, tracks location, and drafts an incident summary with AI. It is a demo: it never contacts emergency services.</p>
         <p class="role"><b>My role</b> Built the first version solo at AI Builder Day 2026.</p>
         <div class="proj__go">
-          <a class="btn btn--sm proj__open" href="projects/jm-safe/" aria-label="View project: JM Safe">View project</a>
-          <a class="link" href="https://jm-safe.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="JM Safe live demo, opens in a new tab">Live demo<svg aria-hidden="true"><use href="#g-ext"></use></svg></a>
+          <a class="btn primary proj__open" href="projects/jm-safe/" aria-label="View project: JM Safe">View project</a>
+          <a class="link" href="https://jm-safe.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="JM Safe live demo, opens in a new tab">Live demo</a>
         </div>
       </div>
       <figure class="proj__shot">
-        <!-- --px is this picture shrunk to 32 x 24 pixels, for the opening effect (assets/js/pixels.js) -->
-        <div class="px" style="--px:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBQCdASogABgAPq1GnEmmI6KhN/VYAMAViWMAuwBFihQKLc5C8pkM28wdqj3N7VoxwAD++pp2cXIDu/Wc2IFKcuOEc5YqyNdH7g/kUl29LajOINtSD/4SsbByFZnAHw1brU0UcDlBXt0DvTXKflTxjPBxMXZZogdiZeb34v/WnXNkoa/K3yMZEiNniyEc06v2+h+G7v3sVDo1euu3eveSj66IROJzUEowaMQNAewgAA==)">
+        
         <img src="assets/projects/jm-safe/jm-safe-screens-1200.webp"
-             srcset="assets/projects/jm-safe/jm-safe-screens-640.webp 640w, assets/projects/jm-safe/jm-safe-screens-1200.webp 1200w" sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
+             srcset="assets/projects/jm-safe/jm-safe-screens-640.webp 640w, assets/projects/jm-safe/jm-safe-screens-1200.webp 1200w" sizes="(max-width:750px) 90vw, 500px" width="1200" height="900" loading="lazy" decoding="async"
              alt="Two JM Safe screens. Left: the emergency screen with location, camera and call buttons. Right: a demo responder dashboard with a location, covered here for privacy, and an AI summary.">
-        </div>
         <figcaption>Screens from the first version. The responder dashboard on the right is simulated.</figcaption>
       </figure>
     </li>
 
     <li class="proj">
       <div class="proj__row">
-        <span class="proj__no" aria-hidden="true">02</span>
+        <span class="measure">240 research runs</span>
         <h3>Cyber Compromise Simulator</h3>
         <p class="meta">Cybersecurity · Research simulator, live</p>
         <p>Shows how an attack spreads through an office network, and lets you compare an open network with a segmented one at different levels of software patching.</p>
-        <p class="role"><b>My role</b> Team project at NYU Tandon CS4CS.</p>
+        <p class="role"><b>My role</b> I wrote the materials and methods and the conclusions on a team of three at NYU Tandon CS4CS.</p>
         <div class="proj__go">
-          <a class="btn btn--sm proj__open" href="projects/cyber-compromise-simulator/" aria-label="View project: Cyber Compromise Simulator">View project</a>
-          <a class="link" href="https://cyber-compromise-simulator.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Cyber Compromise Simulator live site, opens in a new tab">Live site<svg aria-hidden="true"><use href="#g-ext"></use></svg></a>
-          <a class="link" href="https://github.com/hiconnrt/Cyber-Compromise-Simulator" target="_blank" rel="noopener noreferrer" aria-label="Cyber Compromise Simulator source code, opens in a new tab">Code<svg aria-hidden="true"><use href="#g-ext"></use></svg></a>
+          <a class="btn primary proj__open" href="projects/cyber-compromise-simulator/" aria-label="View project: Cyber Compromise Simulator">View project</a>
+          <a class="link" href="https://cyber-compromise-simulator.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Cyber Compromise Simulator live site, opens in a new tab">Live site</a>
+          <a class="link" href="https://github.com/hiconnrt/Cyber-Compromise-Simulator" target="_blank" rel="noopener noreferrer" aria-label="Cyber Compromise Simulator source code, opens in a new tab">Code</a>
         </div>
       </div>
       <figure class="proj__shot">
         <img src="assets/projects/cyber-compromise-simulator/simulator-network-1200.webp"
-             srcset="assets/projects/cyber-compromise-simulator/simulator-network-640.webp 640w, assets/projects/cyber-compromise-simulator/simulator-network-1200.webp 1200w" sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
+             srcset="assets/projects/cyber-compromise-simulator/simulator-network-640.webp 640w, assets/projects/cyber-compromise-simulator/simulator-network-1200.webp 1200w" sizes="(max-width:750px) 90vw, 500px" width="1200" height="900" loading="lazy" decoding="async"
              alt="A simulated network of 100 computers in four departments. Red marks are compromised computers, orange are vulnerable, blue are patched, and dashed lines connect departments.">
         <figcaption>Step 2 of one run: 100 computers in four departments. Red ones are compromised.</figcaption>
       </figure>
@@ -231,20 +133,20 @@
 
     <li class="proj">
       <div class="proj__row">
-        <span class="proj__no" aria-hidden="true">03</span>
+        <span class="measure">19 products</span>
         <h3>Bluewire Tech</h3>
         <p class="meta">Web · Store website, live</p>
         <p>A four-page website for a made-up tech accessories store, with 19 products, quick-view pop-ups and a layout that fits phones and computers.</p>
         <p class="role"><b>My role</b> Team class project.</p>
         <div class="proj__go">
-          <a class="btn btn--sm proj__open" href="projects/bluewire/" aria-label="View project: Bluewire Tech">View project</a>
-          <a class="link" href="https://hiconnrt.github.io/AOT-Java-Bluewire-Tech-Website/" target="_blank" rel="noopener noreferrer" aria-label="Bluewire Tech live site, opens in a new tab">Live site<svg aria-hidden="true"><use href="#g-ext"></use></svg></a>
-          <a class="link" href="https://github.com/hiconnrt/AOT-Java-Bluewire-Tech-Website" target="_blank" rel="noopener noreferrer" aria-label="Bluewire Tech source code, opens in a new tab">Code<svg aria-hidden="true"><use href="#g-ext"></use></svg></a>
+          <a class="btn primary proj__open" href="projects/bluewire/" aria-label="View project: Bluewire Tech">View project</a>
+          <a class="link" href="https://hiconnrt.github.io/AOT-Java-Bluewire-Tech-Website/" target="_blank" rel="noopener noreferrer" aria-label="Bluewire Tech live site, opens in a new tab">Live site</a>
+          <a class="link" href="https://github.com/hiconnrt/AOT-Java-Bluewire-Tech-Website" target="_blank" rel="noopener noreferrer" aria-label="Bluewire Tech source code, opens in a new tab">Code</a>
         </div>
       </div>
       <figure class="proj__shot">
         <img src="assets/projects/bluewire/bluewire-explore-1200.webp"
-             srcset="assets/projects/bluewire/bluewire-explore-640.webp 640w, assets/projects/bluewire/bluewire-explore-1200.webp 1200w" sizes="(min-width:640px) 50vw, 100vw" width="1200" height="900" loading="lazy" decoding="async"
+             srcset="assets/projects/bluewire/bluewire-explore-640.webp 640w, assets/projects/bluewire/bluewire-explore-1200.webp 1200w" sizes="(max-width:750px) 90vw, 500px" width="1200" height="900" loading="lazy" decoding="async"
              alt="The Featured Products section of the Bluewire Tech store: one large card for a phone case with a strap, and two smaller cards for headphones and a charger, on a navy background.">
         <figcaption>Featured products on the Explore page.</figcaption>
       </figure>
@@ -252,19 +154,19 @@
 
     <li class="proj">
       <div class="proj__row">
-        <span class="proj__no" aria-hidden="true">04</span>
+        <span class="measure">5 students</span>
         <h3>Tech Your Future</h3>
         <p class="meta">AI · Career chatbot, published on Poe</p>
         <p>Asks high school students about their interests, then suggests technology careers with the skills, classes and first steps for each. It runs on GPT-4o mini.</p>
         <p class="role"><b>My role</b> One of five students at TECH360. We wrote and tested the prompt together, and I presented two parts of the final pitch.</p>
         <div class="proj__go">
-          <a class="btn btn--sm proj__open" href="projects/tech-your-future/" aria-label="View project: Tech Your Future">View project</a>
-          <a class="link" href="https://poe.com/Tech_Your_Future-1" target="_blank" rel="noopener noreferrer" aria-label="Open chatbot: Tech Your Future on Poe, opens in a new tab">Open chatbot<svg aria-hidden="true"><use href="#g-ext"></use></svg></a>
+          <a class="btn primary proj__open" href="projects/tech-your-future/" aria-label="View project: Tech Your Future">View project</a>
+          <a class="link" href="https://poe.com/Tech_Your_Future-1" target="_blank" rel="noopener noreferrer" aria-label="Open chatbot: Tech Your Future on Poe, opens in a new tab">Open chatbot</a>
         </div>
       </div>
       <figure class="proj__shot">
         <img src="assets/projects/tech-your-future/tyf-greeting-820.webp"
-             srcset="assets/projects/tech-your-future/tyf-greeting-640.webp 640w, assets/projects/tech-your-future/tyf-greeting-820.webp 820w" sizes="(min-width:640px) 50vw, 100vw" width="820" height="615" loading="lazy" decoding="async"
+             srcset="assets/projects/tech-your-future/tyf-greeting-640.webp 640w, assets/projects/tech-your-future/tyf-greeting-820.webp 820w" sizes="(max-width:750px) 90vw, 500px" width="820" height="615" loading="lazy" decoding="async"
              alt="The Tech Your Future chatbot on Poe, showing its description, the GPT-4o mini label and its welcome message.">
         <figcaption>The chatbot's welcome message on Poe.</figcaption>
       </figure>
@@ -272,27 +174,14 @@
 
     <li class="proj proj--next">
       <div class="proj__row">
-        <span class="proj__no" aria-hidden="true">05</span>
+        <span class="measure">In development</span>
         <h3>JARVIS</h3>
         <p class="meta">Computer vision and automation · In development</p>
-        <p>A Windows assistant in Python that I'm building to try out voice and hand-gesture control. I'll add a full page when there is a real demo to show.</p>
+        <p>A Windows assistant in Python that I'm building to try out voice and hand-gesture control. I'll add a page when there is a real demo to show.</p>
       </div>
     </li>
-  </ol>
-</section>
-
-<!-- CAPABILITIES -->
-<section class="shell" id="skills" data-nav="work">
-  <div class="section-head reveal">
-    <div>
-      <p class="eyebrow">Capabilities</p>
-      <h2 class="section-title">What I can do, and where I've done it.</h2>
-    </div>
-    <p class="section-deck">Each area points to the work behind it. Anything I'm still learning is marked.</p>
-  </div>
-
-  <div class="caps reveal">
-    <article class="cap">
+  </ol></section>
+<section id="skills"><h2>Skills</h2><div class="caps"><article class="cap">
       <h3>AI and computer vision</h3>
       <div><h4>What I can do</h4><p>Connect a language model to an app through my own server, hold its answers to a fixed format, and label them as drafts. Write, test and improve chatbot prompts.</p></div>
       <div><h4>Tools</h4><p>Gemini API, prompt design, Poe</p><p class="learn"><b>Learning</b> Computer vision, through JARVIS</p></div>
@@ -316,22 +205,9 @@
       <div><h4>Tools</h4><p>Python, Git, GitHub, VS Code, Vite, npm, Vercel, Render</p><p class="learn"><b>Learning</b> Voice and gesture control, through JARVIS</p></div>
       <div><h4>Where I used it</h4><ul><li><a class="link" href="#work">The projects above</a></li></ul></div>
     </article>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="shell" id="experience" data-nav="experience">
-  <span class="anchor" id="programs"></span>
-  <div class="section-head reveal">
-    <div>
-      <p class="eyebrow">Experience and programs</p>
-      <h2 class="section-title">Where I learned it, and what I made there.</h2>
-    </div>
-    <p class="section-deck">Two summer programs and a one-day build event, all in 2026.</p>
-  </div>
-
-  <div class="progs reveal">
-    <article class="prog">
+  </div></section>
+<section id="experience"><span id="programs"></span><span id="credentials"></span><span id="milestones"></span>
+<h2>Experience &amp; certificates</h2><article class="prog">
       <div class="prog__when"><p>Summer 2026</p><p>Full scholarship</p><p class="chip">Completed</p></div>
       <div class="prog__body">
         <h3>CS4CS: Computer Science for Cyber Security</h3>
@@ -343,65 +219,9 @@
       </div>
       <div class="prog__links">
         <a class="link" href="projects/cyber-compromise-simulator/">See the simulator</a>
-        <a class="link" href="#credentials" aria-label="See the certificate: CS4CS">See the certificate</a>
+        
       </div>
-    </article>
-
-    <article class="prog">
-      <div class="prog__when"><p>Summer 2026, 3 weeks</p><p>$500 stipend</p><p class="chip">Completed</p></div>
-      <div class="prog__body">
-        <h3>TECH360: Intro to AI</h3>
-        <p class="meta">America On Tech</p>
-        <dl class="notes">
-          <div><dt>Learned</dt><dd>AI foundations, uses of machine learning, and how to use generative AI responsibly.</dd></div>
-          <div><dt>Made</dt><dd>Tech Your Future, a career chatbot, in a team of five. We presented it at Demo Day.</dd></div>
-        </dl>
-      </div>
-      <div class="prog__links">
-        <a class="link" href="projects/tech-your-future/">See the chatbot</a>
-        <a class="link" href="#credentials" aria-label="See the certificate: TECH360">See the certificate</a>
-      </div>
-    </article>
-
-    <article class="prog">
-      <div class="prog__when"><p>2026, one day</p><p>Build challenge</p><p class="chip">Completed</p></div>
-      <div class="prog__body">
-        <h3>AI Builder Day</h3>
-        <p class="meta">Google Developer Groups Brooklyn, held at NYU Tandon</p>
-        <dl class="notes">
-          <div><dt>Learned</dt><dd>Google AI Studio and the Gemini API, in workshops led by Google Developer Experts.</dd></div>
-          <div><dt>Made</dt><dd>The first version of JM Safe, then called SafeLink: from an empty file to a working demo in about four hours.</dd></div>
-        </dl>
-      </div>
-      <div class="prog__links"><a class="link" href="projects/jm-safe/">See JM Safe</a></div>
-    </article>
-  </div>
-</section>
-
-<!-- ABOUT + EDUCATION -->
-<section class="shell" id="about" data-nav="about">
-  <span class="anchor" id="education"></span>
-  <div class="about reveal">
-    <div class="about__text">
-      <p class="eyebrow">About</p>
-      <h2 class="section-title">Hi, I'm Javokhir.</h2>
-      <p class="about__lead">I'm a high school student in Brooklyn, and I learn best by building things. Courses gave me a start in AI and security. The projects on this page are where I found out what I didn't know yet.</p>
-      <p>What I care about most is being honest about what a project really does. If part of a demo is simulated, the screen should say so. If a secret key belongs on a server, it stays there, even when the shortcut is faster.</p>
-      <p>Right now I'm working on JARVIS, a Python assistant for Windows, and learning React.</p>
-    </div>
-    <dl class="facts">
-      <div><dt>School</dt>
-        <dd class="school"><img src="assets/education/coney-island-prep.jpg" alt="" width="432" height="432" loading="lazy" decoding="async">
-          <span>Coney Island Prep High School<br>Class of 2028</span></dd></div>
-      <div><dt>Based in</dt><dd>Brooklyn, New York</dd></div>
-      <div><dt>Languages</dt><dd>English, Russian, Uzbek</dd></div>
-      <div><dt>Looking for</dt><dd>2026&ndash;27 internships, including remote work</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- CREDENTIALS
-     To add one: copy a <figure class="cert"> block and put the picture in
+    <figure class="cert"> block and put the picture in
      assets/certificates/. data-full is the large version the viewer opens. -->
 <section class="shell" id="credentials" data-nav="about">
   <span class="anchor" id="milestones"></span>
@@ -413,88 +233,60 @@
     </div>
     <div class="certs">
       <figure class="cert">
-        <button class="cert__mat" type="button" data-lightbox data-full="assets/certificates/nyu-cs4cs-1330.webp" aria-label="Enlarge the CS4CS certificate">
+        <a class="cert__mat" data-lightbox href="assets/certificates/nyu-cs4cs-1330.webp" aria-label="Enlarge the CS4CS certificate">
           <img src="assets/certificates/nyu-cs4cs-640.webp" width="640" height="497" loading="lazy" decoding="async" alt="Certificate of Completion: Javokhir Uktamov has successfully completed the NYU Tandon School of Engineering's Center for K12 STEM Education program Computer Science for Cyber Security, Summer 2026.">
-        </button>
-        <figcaption><h3>CS4CS: Computer Science for Cyber Security</h3><p>NYU Tandon, Center for K12 STEM Education<br>Summer 2026</p></figcaption>
-      </figure>
-      <figure class="cert">
-        <button class="cert__mat" type="button" data-lightbox data-full="assets/certificates/tech360-america-on-tech.jpg" aria-label="Enlarge the TECH360 certificate">
-          <img src="assets/certificates/tech360-america-on-tech-640.webp" width="640" height="497" loading="lazy" decoding="async" alt="Certificate of Achievement from America On Tech awarded to Javokhir Uktamov for successful completion of the TECH360 Summer 2026 Intro to AI Program.">
-        </button>
-        <figcaption><h3>TECH360: Intro to AI</h3><p>America On Tech<br>Summer 2026</p></figcaption>
-      </figure>
-      <figure class="cert">
-        <button class="cert__mat" type="button" data-lightbox data-full="assets/certificates/great-learning-ethical-hacking.jpg" aria-label="Enlarge the Introduction to Ethical Hacking certificate">
-          <img src="assets/certificates/great-learning-ethical-hacking-640.webp" width="640" height="451" loading="lazy" decoding="async" alt="Certificate of Completion from Great Learning presented to Javokhir Uktamov for the online course Introduction to Ethical Hacking, completed on August 25, 2026.">
-        </button>
-        <figcaption><h3>Introduction to Ethical Hacking</h3><p>Great Learning, online course<br>August 25, 2026</p>
-          <a class="link" href="https://www.mygreatlearning.com/certificate/JIHLYJTT" target="_blank" rel="noopener noreferrer" aria-label="Verify the Introduction to Ethical Hacking certificate, opens in a new tab">Verify<svg aria-hidden="true"><use href="#g-ext"></use></svg></a></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- CHESS + BOXING -->
-<section class="shell" id="chess" data-nav="about">
-  <div class="split reveal">
-    <div class="split__head">
-      <p class="eyebrow">Away from code</p>
-      <h2>Chess and boxing.</h2>
-    </div>
-    <div class="hobbies">
-      <div class="board" id="board" role="img" aria-label="A chessboard with a knight"><svg class="board__piece" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-knight"></use></svg></div>
-      <div class="hobbies__text">
-        <p>I play rated chess over the board, with a FIDE rating of <b>1300</b>, and I box. Both teach the same lesson: the plan changes after the first exchange.</p>
-        <p>It carries over to code. Look at what is really in front of you, think before you commit, and drop a plan that has stopped working.</p>
+        </a>
+        <figcaption><b>CS4CS: Computer Science for Cyber Security</b><p>NYU Tandon, Center for K12 STEM Education<br>Summer 2026</p></figcaption>
+      </figure></article>
+<article class="prog">
+      <div class="prog__when"><p>Summer 2026, 3 weeks</p><p>$500 stipend</p><p class="chip">Completed</p></div>
+      <div class="prog__body">
+        <h3>TECH360: Intro to AI</h3>
+        <p class="meta">America On Tech</p>
+        <dl class="notes">
+          <div><dt>Learned</dt><dd>AI foundations, uses of machine learning, and how to use generative AI responsibly.</dd></div>
+          <div><dt>Made</dt><dd>Tech Your Future, a career chatbot, in a team of five. We presented it at Demo Day.</dd></div>
+        </dl>
       </div>
-    </div>
-  </div>
+      <div class="prog__links">
+        <a class="link" href="projects/tech-your-future/">See the chatbot</a>
+        
+      </div>
+    <figure class="cert">
+        <a class="cert__mat" data-lightbox href="assets/certificates/tech360-america-on-tech.jpg" aria-label="Enlarge the TECH360 certificate">
+          <img src="assets/certificates/tech360-america-on-tech-640.webp" width="640" height="497" loading="lazy" decoding="async" alt="Certificate of Achievement from America On Tech awarded to Javokhir Uktamov for successful completion of the TECH360 Summer 2026 Intro to AI Program.">
+        </a>
+        <figcaption><b>TECH360: Intro to AI</b><p>America On Tech<br>Summer 2026</p></figcaption>
+      </figure></article>
+<article class="prog">
+      <div class="prog__when"><p>2026, one day</p><p>Build challenge</p><p class="chip">Completed</p></div>
+      <div class="prog__body">
+        <h3>AI Builder Day</h3>
+        <p class="meta">Google Developer Groups Brooklyn, held at NYU Tandon</p>
+        <dl class="notes">
+          <div><dt>Learned</dt><dd>Google AI Studio and the Gemini API, in workshops led by Google Developer Experts.</dd></div>
+          <div><dt>Made</dt><dd>The first version of JM Safe, then called SafeLink: from an empty file to a working demo in about four hours.</dd></div>
+        </dl>
+      </div>
+      <div class="prog__links"><a class="link" href="projects/jm-safe/">See JM Safe</a></div>
+    <figure class="cert">
+        <a class="cert__mat" data-lightbox href="assets/certificates/great-learning-ethical-hacking.jpg" aria-label="Enlarge the Introduction to Ethical Hacking certificate">
+          <img src="assets/certificates/great-learning-ethical-hacking-640.webp" width="640" height="451" loading="lazy" decoding="async" alt="Certificate of Completion from Great Learning presented to Javokhir Uktamov for the online course Introduction to Ethical Hacking, completed on August 25, 2026.">
+        </a>
+        <figcaption><b>Separate course · Introduction to Ethical Hacking</b><p>Great Learning, online course<br>August 25, 2026</p>
+          <a class="link" href="https://www.mygreatlearning.com/certificate/JIHLYJTT" target="_blank" rel="noopener noreferrer" aria-label="Verify the Introduction to Ethical Hacking certificate, opens in a new tab">Verify</a></figcaption>
+      </figure></article></section>
+<section id="chess"><h2>The plan changes after the first exchange.</h2>
+ <p>I play rated chess over the board, with a FIDE rating of <b>1386</b>, and I box. Both teach me to look at what’s in front of me, think before I commit, and drop a plan that has stopped working. I do the same when I write code.</p>
 </section>
-
-<!-- CONTACT -->
-<section class="shell" id="contact" data-nav="contact">
-  <div class="contact reveal">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2 class="section-title">Have a program, project or opportunity in mind?</h2>
-      <p class="contact__text">I'm open to internships, technical programs, research and mentorship. Email is the best way to reach me, and technical questions are welcome.</p>
-      <a class="mail" href="mailto:javohir.uktamov10@gmail.com">javohir.uktamov10@gmail.com</a>
-    </div>
-    <div class="contact__side">
-      <a class="btn btn--primary" href="mailto:javohir.uktamov10@gmail.com"><svg aria-hidden="true"><use href="#g-mail"></use></svg>Email me</a>
-      <a class="btn" href="https://github.com/hiconnrt" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile, opens in a new tab"><svg aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
-      <!-- these two stay hidden until their address is added in assets/js/data.js -->
-      <a class="btn" data-link="linkedin" hidden>LinkedIn</a>
-      <a class="btn" data-link="resume" hidden><svg aria-hidden="true"><use href="#g-doc"></use></svg>Résumé</a>
-    </div>
-  </div>
+<section id="contact">
+ <div class="invite"><h2>Have a program, project or opportunity in mind?</h2>
+ <p>I'm open to internships, technical programs, research and mentorship. Email is the best way to reach me, and technical questions are welcome.</p>
+ <a class="mail" href="mailto:javohir.uktamov10@gmail.com">javohir.uktamov10@gmail.com</a>
+ <button id="copy" hidden>Copy email</button><span role="status"></span></div>
+ <div class="actions"><a class="btn primary" href="mailto:javohir.uktamov10@gmail.com">Email me</a><a class="btn" href="https://github.com/hiconnrt">GitHub</a></div>
+ <footer>© 2026 Javokhir Uktamov <a href="#top">Back to top ↑</a></footer>
 </section>
-
-</main>
-
-<footer class="shell site-foot">
-  <span><a class="foot-brand" href="#top" aria-label="JAVA, back to top">JAVA</a> · © 2026 Javokhir Uktamov</span>
-  <nav class="foot-links" aria-label="Footer">
-    <a href="#top">Back to top ↑</a>
-    <a href="mailto:javohir.uktamov10@gmail.com">Email</a>
-    <a href="https://github.com/hiconnrt" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </nav>
-</footer>
-
-<!-- IMAGE VIEWER -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <div class="lightbox__bar">
-    <span class="lightbox__count mono" id="lbCount" aria-live="polite"></span>
-    <button class="btn btn--icon btn--sm" id="lbClose" aria-label="Close viewer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div>
-  <button class="btn btn--icon lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-  <button class="btn btn--icon lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  <figure class="lightbox__fig">
-    <img id="lbImg" alt="">
-    <figcaption class="lightbox__cap" id="lbCap"></figcaption>
-  </figure>
 </div>
-</body>
-</html>
-
+</main>
+</body></html>
