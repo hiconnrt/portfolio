@@ -74,7 +74,7 @@ export async function build(kit, sky) {
       u.offset.value.copy(f.pointer)
       u.dive.value = f.landing ? 0 : f.glassBlend
       u.through.value = f.landing ? 0 : f.through
-      if (f.landing && kit.phone) u.anchor.value.y += kit.height < 780 ? 0.145 : 0.093
+      if (f.landing && kit.phone) u.anchor.value.y += kit.height < 780 ? 0.205 : 0.151
       word.style.opacity = f.landing ? 1 : rest
       field.style.opacity = 0.18 * (f.landing ? 1 : rest)
       word.style.transform =

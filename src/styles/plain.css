@@ -239,3 +239,14 @@ figcaption {
     margin-bottom: 0;
   }
 }
+@media (max-width: 760px) {
+  #contact .attribution {
+    order: 3;
+    width: 100%;
+    font-size: clamp(11px, 3.15vw, 14px);
+  }
+  #contact footer {
+    gap: 3px 8px;
+    font-size: clamp(12px, 3.55vw, 14px);
+  }
+}

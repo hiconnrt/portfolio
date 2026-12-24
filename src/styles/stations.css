@@ -104,9 +104,6 @@
 .film .prog .chip {
   display: none;
 }
-.film .stage #contact .actions {
-  background: var(--suit);
-}
 .film.landed .stage #suit .word {
   visibility: visible;
 }
