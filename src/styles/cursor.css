@@ -1,0 +1,93 @@
+.singularity,
+.halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  pointer-events: none;
+  display: none;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .film.custom-pointer:not(:has(dialog[open])),
+  .film.custom-pointer:not(:has(dialog[open])) * {
+    cursor: none !important;
+  }
+  .film.custom-pointer:not(:has(dialog[open])) :is(.halo, .singularity) {
+    display: block;
+  }
+}
+.halo:before,
+.singularity:before,
+.singularity span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+.halo:before {
+  content: '';
+  width: 66px;
+  height: 66px;
+  background: radial-gradient(transparent 18%, #faaf642e 30%, transparent 70%);
+}
+.singularity {
+  --diameter: 14px;
+}
+.singularity:before {
+  content: '';
+  width: var(--diameter);
+  height: var(--diameter);
+  border: 1.4px solid var(--ink);
+  background: #040306;
+  box-shadow:
+    0 0 0 1px #fff9ef,
+    0 0 12px 2px #ffc99170;
+  transition:
+    width 0.18s,
+    height 0.18s,
+    background 0.18s,
+    transform 0.37s cubic-bezier(0.2, 1.7, 0.4, 1);
+}
+.dark .singularity:before {
+  border-color: #fff8ed;
+  box-shadow:
+    0 0 0 1px #090910,
+    0 0 14px 2px #ffb46470;
+}
+.singularity[data-mode='link'] {
+  --diameter: 43px;
+}
+.singularity[data-mode='icon'] {
+  --diameter: 53px;
+}
+.singularity[data-mode='suit'] {
+  --diameter: 85px;
+}
+.singularity[data-mode='shot'] {
+  --diameter: 72px;
+}
+.singularity[data-mode]:not([data-mode='']):before {
+  background: transparent;
+}
+.singularity[data-mode='shot']:before {
+  background: rgb(7 7 11/0.82);
+}
+.singularity span {
+  font-size: 14px;
+  font-weight: 680;
+  color: var(--flare);
+  opacity: 0;
+}
+.singularity[data-mode='shot'] span {
+  opacity: 1;
+}
+.singularity.press:before {
+  transform: scale(0.68);
+  transition-duration: 0.07s;
+}
+.film :is(.actions a, .social, .bar a, .bar button, .proj__go a, #copy) {
+  transition-property: translate, transform, color, background, border-color;
+  transition-duration: 0.17s;
+}

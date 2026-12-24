@@ -1,0 +1,94 @@
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.social {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--flare);
+  background: var(--ink);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition:
+    color 0.17s,
+    background 0.17s,
+    transform 0.26s cubic-bezier(0.24, 0.8, 0.3, 1.24);
+}
+.social svg {
+  width: 48%;
+  fill: currentColor;
+}
+.social span {
+  position: absolute;
+  pointer-events: none;
+  left: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  color: var(--ink);
+  transition:
+    transform 0.19s,
+    opacity 0.13s;
+}
+.social:is(:hover, :focus-visible) {
+  background: var(--flare);
+  color: var(--ink);
+}
+.social:is(:hover, :focus-visible) span {
+  transform: translateX(10px);
+  opacity: 1;
+}
+.social:is(:hover, :focus-visible) ~ a {
+  transform: translateX(84px);
+}
+#contact .social {
+  width: 52px;
+  height: 52px;
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  #suit .identity {
+    padding-block: 14px 4px;
+  }
+  #suit .identity p {
+    margin-top: 5px;
+    font-size: 16px;
+  }
+  #suit .actions {
+    padding-block: 8px 14px;
+  }
+  #suit .actions .btn {
+    font-size: clamp(12px, 3.6vw, 17px);
+    min-height: 44px;
+    padding-inline: 8px;
+    flex: auto;
+  }
+  .socials {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  #contact .social {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-width: 360px) {
+  .socials {
+    gap: 4px;
+  }
+  .social span {
+    font-size: 12px;
+  }
+  .social:is(:hover, :focus-visible) ~ a {
+    transform: translateX(68px);
+  }
+  #suit .actions {
+    gap: 5px;
+  }
+  #suit .actions .btn {
+    padding-inline: 4px;
+  }
+}

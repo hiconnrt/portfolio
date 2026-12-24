@@ -5,6 +5,8 @@ import { gzipSync } from 'node:zlib'
 import { dirname, resolve } from 'node:path'
 import { PerspectiveCamera, Vector2 } from 'three'
 import { scenes, target, length, frame } from '../src/film/director.js'
+import { resume, socials } from '../src/profile.js'
+import { existsSync } from 'node:fs'
 import { path } from '../src/film/camera.js'
 
 const home = readFileSync('index.html', 'utf8')
@@ -62,7 +64,15 @@ test('the four case studies and public media exist', () => {
     assert.ok(home.includes('href="projects/' + name + '/"'))
     assert.match(readFileSync(page, 'utf8'), /<h1>/)
   }
-  assert.doesNotMatch(home, /href="[^"]*(?:jarvis|linkedin|resume|\.pdf)/i)
+  const built = readFileSync('dist/index.html', 'utf8')
+  assert.doesNotMatch(built, /href="[^"]*jarvis/i)
+  const links = [...built.matchAll(/href="([^"]+)"/g)].map((m) => m[1])
+  const pdfLinks = links.filter((url) => /(?:resume|\.pdf)/i.test(url))
+  assert.deepEqual(pdfLinks, existsSync('public' + resume) ? [resume, resume] : [])
+  for (const url of links.filter((url) => /linkedin/i.test(url)))
+    assert.equal(url, socials.LinkedIn)
+  for (const url of Object.values(socials).filter(Boolean))
+    assert.equal(links.filter((href) => href === url).length, 2)
   assert.doesNotMatch(home, /1300|prompt\/references|—/)
   for (const suffix of ['', '-sm']) {
     const bytes = ['suit', 'glass', 'visor-mask'].reduce(
@@ -103,5 +113,11 @@ test('production files stay within the JS budget and exclude local material', ()
   const js = files.filter((f) => f.endsWith('.js'))
   assert.ok(js.length > 0)
   assert.ok(js.reduce((bytes, f) => bytes + gzipSync(readFileSync('dist/' + f)).length, 0) < 260000)
-  assert.ok(files.every((f) => !/(prompt|backup|references|\.pdf|carzone|\.env)/i.test(f)))
+  assert.ok(
+    files.every(
+      (f) =>
+        '/' + f.replaceAll('\\', '/') === resume ||
+        !/(prompt|backup|references|\.pdf|carzone|\.env)/i.test(f),
+    ),
+  )
 })

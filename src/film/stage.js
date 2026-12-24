@@ -1,4 +1,5 @@
 import { WebGLRenderer, PerspectiveCamera, Scene, Vector2 } from 'three'
+import { cursor } from './cursor'
 import { path } from './camera'
 import { frame, interfaceAt, length, target } from './director'
 import { gsap } from 'gsap'
@@ -115,6 +116,7 @@ export async function start(canvas, context, fallback) {
   const ui = interfaceAt(go)
   stage.prepend(canvas)
   root.classList.add('film')
+  const stopCursor = capture ? null : cursor(opts)
   root.classList.toggle('frozen', capture)
   function resize() {
     const width = stage.clientWidth,
@@ -286,6 +288,7 @@ export async function start(canvas, context, fallback) {
   update(0, 0)
   gsap.ticker.add(update)
   return () => {
+    stopCursor?.()
     stats.remove()
     ctl.abort()
     ro.disconnect()

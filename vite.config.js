@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import { profile } from './src/profile-html.js'
 import { resolve } from 'node:path'
 
 const pages = [
@@ -9,6 +10,7 @@ const pages = [
   ),
 ]
 export default defineConfig({
+  plugins: [profile()],
   server: {
     fs: {
       deny: ['.env*', '**/.git/**', '**/prompt/**', '**/*.backup.html', '**/*.pdf', '**/.*db'],
