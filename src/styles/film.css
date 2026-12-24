@@ -16,7 +16,7 @@
   pointer-events: none;
 }
 .film #main {
-  height: 1650svh;
+  height: 1850svh;
 }
 .film .stage > section:not(#suit, #contact) {
   background: transparent;
@@ -108,7 +108,7 @@
 .film .identity,
 .film #suit .actions {
   z-index: 2;
-  clip-path: inset(calc(100% * (1 - var(--reveal))) 0 0);
+  opacity: var(--reveal);
 }
 .film .bar {
   background: linear-gradient(rgb(223 226 230/0.97), rgb(223 226 230/0.91) 72%, transparent);
@@ -319,7 +319,7 @@
 }
 @media (max-width: 850px), (max-aspect-ratio: 1/1) {
   .film #main {
-    height: 1200svh;
+    height: 1340svh;
   }
   .film .stage #about,
   .film .stage #chess,

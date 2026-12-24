@@ -16,19 +16,29 @@ test('every original anchor has a unique HTML destination and a film stop', () =
     assert.ok(Number.isFinite(target(id)), id)
   }
   scenes.forEach((s, i) => assert.equal(s.start, i === 0 ? 0 : scenes[i - 1].end))
-  assert.equal(length, 15.5)
+  assert.equal(length, 17.5)
   assert.equal(frame(target('work') / length).project, 0)
-  assert.equal(frame(14.06 / length).black, true)
+  assert.equal(frame(16.06 / length).black, true)
   assert.equal(frame(1).arrival, 1)
 })
+test('the two lines take separate turns before the original dive', () => {
+  assert.equal(frame(0.75 / length).first, 1)
+  assert.equal(frame(1.65 / length).second, 1)
+  assert.equal(target('top'), 0)
+  for (let i = 0; i <= 250; i++) {
+    const f = frame(i / 100 / length)
+    assert.equal(f.first * f.second, 0)
+    if (i <= 200) assert.equal(f.t, 0)
+  }
+})
 test('the fall reaches shadow before the hold and contact waits for daylight', () => {
-  const at = (t) => frame(t / length)
+  const at = (t) => frame((t + 2) / length)
   assert.ok(at(13.969).plunge > 0.999)
   assert.equal(at(13.969).black, false)
   assert.equal(at(14.04).black, true)
   assert.equal(at(14.17).black, false)
   assert.equal(at(14.55).flash, 1)
-  for (let t = 14.17; t < length; t += 0.005) {
+  for (let t = 14.17; t < length - 2; t += 0.005) {
     if (at(t).daylight < 1) assert.equal(at(t).arrival, 0)
   }
 })

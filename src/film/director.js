@@ -1,4 +1,6 @@
 import { $, all } from '../ui.js'
+// Keep local flight time stable when extending the introduction.
+const lead = 2
 export const scenes = [
   ['top', 0, 1.5, 'Start', 0],
   ['about', 1.5, 3, 'About', 2.54],
@@ -7,7 +9,13 @@ export const scenes = [
   ['experience', 10.5, 12.5, 'Experience', 10.84],
   ['chess', 12.5, 14.5, 'Chess and boxing', 13.04],
   ['contact', 14.5, 15.5, 'Contact', 15.5],
-].map(([id, start, end, label, stop]) => ({ id, start, end, label, stop }))
+].map(([id, start, end, label, stop]) => ({
+  id,
+  start: start ? start + lead : 0,
+  end: end + lead,
+  label,
+  stop: stop ? stop + lead : 0,
+}))
 const projectStart = 2.94,
   projectDuration = 1.2
 const stationStart = 10.5,
@@ -30,7 +38,11 @@ export function ease(a, b, t) {
   return x * x * (3 - 2 * x)
 }
 export function frame(progress) {
-  const t = progress * length
+  const raw = progress * length
+  const t = Math.max(0, raw - lead)
+  const enter = ease(0.13, 0.56, raw),
+    cross = ease(0.99, 1.42, raw),
+    center = ease(1.88, 2.46, raw)
   const orbit = (t - projectStart) / projectDuration,
     project = Math.max(0, Math.min(4, Math.floor(orbit))),
     part = orbit - project
@@ -38,6 +50,12 @@ export function frame(progress) {
     station = Math.max(0, Math.min(2, Math.floor(flight)))
   return {
     t,
+    raw,
+    cover: 1 - ease(0.02, 0.33, raw),
+    right: enter - cross,
+    left: cross - center,
+    first: ease(0.33, 0.6, raw) - ease(0.96, 1.13, raw),
+    second: ease(1.29, 1.54, raw) - ease(1.87, 2.05, raw),
     progress,
     orbit,
     project,
@@ -61,7 +79,7 @@ export function frame(progress) {
     arrival: ease(14.86, 15.08, t),
     approach: ease(11.6, 12.89, t),
     glassBlend: ease(0.54, 1.55, t),
-    still: ease(0.02, 0.55, t),
+    still: ease(0.02, 0.36, raw),
   }
 }
 export function interfaceAt(go) {
@@ -92,6 +110,7 @@ export function interfaceAt(go) {
     $('#chess'),
     $('#contact'),
   ]
+  const lines = all('.statements p')
   const panels = [$('#work'), $('#experience')]
   const rail = document.createElement('nav')
   rail.className = 'project-rail'
@@ -102,7 +121,7 @@ export function interfaceAt(go) {
     const name = el.querySelector('h3').textContent
     button.textContent = i === 1 ? 'Simulator' : name
     button.setAttribute('aria-label', name)
-    button.onclick = () => go(projectStart + (i + 0.5) * projectDuration)
+    button.onclick = () => go(lead + projectStart + (i + 0.5) * projectDuration)
     rail.append(button)
     return button
   })
@@ -146,7 +165,7 @@ export function interfaceAt(go) {
       e.preventDefault()
       const dest = controls(panels[next]).at(step === 1 ? 0 : -1)
       go(
-        start + (next + 0.5) * duration,
+        lead + start + (next + 0.5) * duration,
         () => {
           requestAnimationFrame(() => dest.focus({ preventScroll: true }))
         },
@@ -158,21 +177,21 @@ export function interfaceAt(go) {
   document.addEventListener('click', navigate)
   return {
     update(f) {
-      const { t, orbit, flight, day } = f
+      const { raw, t, orbit, flight, day } = f
       root.classList.toggle('dark', !day)
       root.style.setProperty('--return', t < 14.55 ? 1 : f.daylight)
       root.classList.toggle('eclipse', t > 13.77 && t < 14.87)
-      const scene = scenes.findIndex((s) => t < s.end),
+      const scene = scenes.findIndex((s) => raw < s.end),
         i = scene < 0 ? 6 : scene
       const s = scenes[i]
-      line.style.strokeDashoffset = 1 - (i + range(s.start, s.end, t)) / 6
+      line.style.strokeDashoffset = 1 - (i + range(s.start, s.end, raw)) / 6
       dots.forEach((a, n) => {
         if (n === i) a.setAttribute('aria-current', 'step')
         else a.removeAttribute('aria-current')
       })
       const show = (a, b, c, d, x = t) => Math.min(ease(a, b, x), 1 - ease(c, d, x))
       const sequence = [
-        1 - ease(0.18, 0.91, t),
+        f.cover,
         show(1.88, 2, 2.77, 2.94),
         ...[0, 1, 2, 3, 4].map((i) => show(0.015, 0.14, 0.86, 0.985, orbit - i)),
         show(8.96, 9.28, 10.25, 10.52),
@@ -181,6 +200,7 @@ export function interfaceAt(go) {
         f.arrival,
       ]
       views.forEach((el, n) => set(el, sequence[n] * (1 - ease(0.01, 0.25, f.opening))))
+      lines.forEach((line, i) => set(line, i ? f.second : f.first))
       const index = f.project
       const railVisibility = show(2.98, 3.17, 8.76, 8.98) * (1 - ease(0.01, 0.25, f.opening))
       set(rail, railVisibility)
@@ -210,7 +230,7 @@ export function interfaceAt(go) {
       root.classList.remove('in-work')
       document.removeEventListener('keydown', tabPanel)
       document.removeEventListener('click', navigate)
-      for (const el of [...views, ...panels]) {
+      for (const el of [...lines, ...views, ...panels]) {
         el.inert = false
         el.style.removeProperty('visibility')
       }

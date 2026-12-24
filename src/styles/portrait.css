@@ -222,9 +222,6 @@
   .word span + span {
     transform-origin: left center;
   }
-  .film #suit :is(.actions, .identity) {
-    clip-path: inset(calc(100% * (1 - var(--reveal))) 0 0);
-  }
 }
 @media (max-height: 700px) and (max-width: 850px) {
   .stage {
@@ -348,5 +345,59 @@ html:not(.film) #glass {
   }
   html:not(.film) #glass {
     transition: opacity 0.2s;
+  }
+}
+.statements {
+  background: var(--suit);
+  color: var(--ink);
+  padding: 3rem var(--edge);
+  font-weight: 840;
+  font-stretch: 118%;
+  font-size: clamp(27px, 4vw, 68px);
+  line-height: 1.03;
+  letter-spacing: -0.05em;
+}
+.film .statements {
+  padding: 0;
+}
+.film .statements p {
+  --stop: calc(115% * var(--reveal));
+  position: absolute;
+  z-index: 2;
+  top: 46%;
+  width: 31vw;
+  left: 5.5vw;
+  font-size: min(5.5vw, 11svh);
+  line-height: 0.97;
+  margin: 0;
+  pointer-events: none;
+  transform: translateY(calc(-50% + 32px * (1 - var(--reveal))));
+  mask-image: linear-gradient(black calc(var(--stop) - 15%), transparent var(--stop));
+  opacity: var(--reveal);
+}
+.film .statements span {
+  white-space: nowrap;
+}
+.film .statements p + p {
+  left: auto;
+  right: 5.5vw;
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .film .statements p {
+    left: var(--edge);
+    width: 89%;
+    top: 22%;
+    font-size: min(12.5vw, 8.15svh);
+    text-wrap: balance;
+  }
+  .film .statements p + p {
+    top: auto;
+    bottom: 5%;
+    transform: translateY(calc(28px * (1 - var(--reveal))));
+    background: rgb(238 240 243/0.83);
+    backdrop-filter: blur(24px);
+    padding: 5vw;
+    border-radius: 24px;
+    font-size: min(11vw, 7svh);
   }
 }

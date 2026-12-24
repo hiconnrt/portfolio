@@ -10,6 +10,9 @@ void main(){
  float d=length(p);
  vec4 shell=texture2D(suit,q,dive*3.5);
  if(any(greaterThan(abs(q-.5),vec2(.5))))shell.a=0.;
+ // Fade the lower crop on tall screens when the shoulders move up.
+ float crop=1.-smoothstep(-.15,0.,anchor.y-size.y*418./720.);
+ shell.a*=mix(smoothstep(0.,.155,q.y),1.,crop);
  float a=texture2D(mask,q).a;
  if(a<.002&&through<.001){gl_FragColor=vec4(shell.rgb*shell.a,shell.a);return;}
  // The whole glass clears together. No ember, no noise, no trail.

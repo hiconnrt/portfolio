@@ -4,7 +4,6 @@ import visor from '../shaders/visor.glsl?raw'
 import { glass, suit, face, ready, localTune } from '../../astronaut/layers'
 import { hover } from '../../astronaut/hover'
 import { $ } from '../../ui'
-import { ease } from '../director'
 export async function build(kit, sky) {
   const config = await ready
   const untune = localTune ? (await import('../../astronaut/tune')).tune(config) : null
@@ -53,10 +52,11 @@ export async function build(kit, sky) {
     },
     update(f) {
       const z = visorState.update(f, u)
-      const rest = f.landing ? 0 : 1 - ease(0, 0.85, f.t)
+      const rest = f.landing ? 0 : f.cover
+      const spread = kit.phone ? 0.045 * f.left : 0.12 * f.right + 0.32 * f.left
       const scale = f.landing
         ? 1 + 0.28 * (1 - f.settle)
-        : 1 + z + 0.65 * f.zoom + f.zoom ** 6 * Math.max(3, 5 / base.x)
+        : 1 + z + spread + 0.65 * f.zoom + f.zoom ** 6 * Math.max(3, 5 / base.x)
       const c = config
       u.fit.value.set(c.x, c.y, c.scale, (c.rotation * Math.PI) / 180)
       u.grade.value.set(c.brightness, c.contrast, c.warmth)
@@ -65,11 +65,18 @@ export async function build(kit, sky) {
         .copy(anchor)
         .lerp(new Vector2(0.5, 0.5), f.landing ? 0 : f.zoom)
         .addScaledVector(f.pointer, 0.015 * rest)
+      if (kit.phone) u.anchor.value.y += -0.15 * f.right + 0.135 * f.left
+      else {
+        u.anchor.value.x += 0.16 * f.right - 0.195 * f.left
+        u.anchor.value.y += -0.03 * f.right - 0.06 * f.left
+      }
       u.mouse.value.copy(f.pointer)
       u.offset.value.copy(f.pointer)
       u.dive.value = f.landing ? 0 : f.glassBlend
       u.through.value = f.landing ? 0 : f.through
       if (f.landing && kit.phone) u.anchor.value.y += kit.height < 780 ? 0.145 : 0.093
+      word.style.opacity = f.landing ? 1 : rest
+      field.style.opacity = 0.18 * (f.landing ? 1 : rest)
       word.style.transform =
         'translate(' +
         -f.pointer.x * 10 +
