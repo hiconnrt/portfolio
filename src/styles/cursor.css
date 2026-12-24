@@ -28,9 +28,14 @@
 }
 .halo:before {
   content: '';
-  width: 66px;
-  height: 66px;
-  background: radial-gradient(transparent 18%, #faaf642e 30%, transparent 70%);
+  width: 58px;
+  height: 58px;
+  background: radial-gradient(#faaf6430, transparent 68%);
+  transition: opacity 0.2s;
+}
+/* Over the glass nothing may sit on top of the face. */
+.custom-pointer:has(.singularity:is([data-mode='suit'], [data-mode='shot'])) .halo:before {
+  opacity: 0;
 }
 .singularity {
   --diameter: 14px;
@@ -63,7 +68,7 @@
   --diameter: 53px;
 }
 .singularity[data-mode='suit'] {
-  --diameter: 85px;
+  --diameter: 30px;
 }
 .singularity[data-mode='shot'] {
   --diameter: 72px;

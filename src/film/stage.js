@@ -9,6 +9,7 @@ import 'lenis/dist/lenis.css'
 import '../styles/film.css'
 import '../styles/opening.css'
 import '../styles/work.css'
+import '../styles/about.css'
 import { $, all } from '../ui'
 import { build } from './scenes/film'
 

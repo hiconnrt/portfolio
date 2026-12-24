@@ -29,35 +29,6 @@
     width: auto;
     max-width: min(30vw, 470px);
   }
-
-  /* 4. The two small labels stay attached to the suit on every screen size */
-  .stage .labels span {
-    top: calc(var(--center) + var(--photo) * 0.115);
-    left: auto;
-    right: calc(100% - var(--x) + var(--photo) * 0.252);
-  }
-  .stage .labels span + span {
-    right: auto;
-    left: calc(var(--x) + var(--photo) * 0.258);
-  }
-  .stage .labels span:after {
-    width: calc(var(--photo) * 0.042);
-    left: calc(100% + 12px);
-    transform: none;
-  }
-  .stage .labels span + span:after {
-    left: auto;
-    right: calc(100% + 12px);
-    transform: none;
-  }
-  .stage .labels span:before {
-    top: calc(50% - 2px);
-    left: calc(100% + 12px + var(--photo) * 0.042);
-  }
-  .stage .labels span + span:before {
-    left: auto;
-    right: calc(100% + 12px + var(--photo) * 0.042);
-  }
 }
 
 .film .stage #suit .actions .btn,
@@ -84,16 +55,7 @@
   .film .stage .identity p {
     font-size: clamp(16px, 1.06vw, 19px);
   }
-  .stage .labels span {
-    font-size: clamp(14px, 0.74vw, 19px);
-  }
 }
-@media (max-width: 1650px) and (min-width: 851px), (max-height: 800px) {
-  .stage .labels {
-    display: none;
-  }
-}
-
 /* A short landscape window has room beside the visor, but little below it. */
 @media (max-height: 540px) and (min-aspect-ratio: 1/1) {
   .film .stage #suit,

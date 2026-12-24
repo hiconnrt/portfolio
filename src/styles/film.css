@@ -27,23 +27,7 @@
   --quiet: var(--slate);
   --focus: var(--ember-deep);
 }
-.film #about .about {
-  background: linear-gradient(transparent, rgb(7 7 11/0.83) 15%);
-  border-radius: 25px;
-  padding: 3vh 2vw;
-}
 @media (max-width: 850px), (max-aspect-ratio: 1/1) {
-  .film #about .about {
-    background: rgb(7 7 11/0.88);
-    padding: 14px;
-  }
-  .film #about .about__text p:not(:first-of-type) {
-    display: none;
-  }
-  .film #about .facts {
-    font-size: 15px;
-  }
-
   .film .stage #contact .invite p {
     line-height: 1.32;
     margin-bottom: 0.3em;
@@ -136,18 +120,11 @@
 .film .bar :is(a, button) {
   transition: none;
 }
-.film #suit[inert] .labels {
-  display: none;
-}
 .film .stage #chess p {
   padding-bottom: 4px;
 }
 .film .stage #chess h2 {
   isolation: isolate;
-}
-.film .stage #chess h2 div div {
-  padding-bottom: 0.07em;
-  margin-bottom: -0.07em;
 }
 .film .stage .prog__links {
   background: var(--void);
@@ -187,8 +164,11 @@
 }
 
 .film .stage > section#chess {
-  background: linear-gradient(90deg, rgb(7 7 11/0.92), rgb(7 7 11/0.87) 94%, rgb(7 7 11/0.87));
+  background: linear-gradient(90deg, rgb(7 7 11/0.92), rgb(7 7 11/0.87));
   padding: 2vw;
+  border-radius: 24px;
+  clip-path: none;
+  opacity: var(--reveal);
 }
 .film #chess h2 {
   font-size: clamp(35px, 4.2vw, 84px);
@@ -247,7 +227,7 @@
 .film #experience > h2 {
   display: none;
 }
-.film .stage > section:where(#about, #chess),
+.film .stage > section:where(#chess),
 .film .stage :where(.prog) {
   position: absolute;
   left: 6vw;
@@ -260,16 +240,6 @@
   padding: 0;
   border: none;
   clip-path: inset(0 calc((1 - var(--reveal)) * 100%) 0 0 round 20px);
-}
-.film .stage #about {
-  width: 86vw;
-  top: 59%;
-}
-.film #about .intro {
-  display: none;
-}
-.film #about .about {
-  align-items: end;
 }
 .film #experience .prog {
   width: 85vw;
@@ -328,7 +298,6 @@
   .film #main {
     height: 1340svh;
   }
-  .film .stage #about,
   .film .stage #chess,
   .film #experience .prog {
     left: 5vw;
@@ -346,19 +315,6 @@
     grid-template-columns: 35% 1fr;
     gap: 12px;
   }
-  .film #about .about {
-    display: block;
-  }
-  .film #about .facts {
-    margin-top: 18px;
-  }
-  .film .facts div {
-    padding: 5px 0;
-  }
-  .film .school img {
-    display: none;
-  }
-  .film #about,
   .film .prog {
     max-height: 82svh;
     overflow-y: auto;
@@ -411,7 +367,7 @@
   }
 }
 @media (max-height: 690px) and (min-aspect-ratio: 1/1) {
-  .film :is(.prog, #about, #chess) {
+  .film :is(.prog, #chess) {
     max-height: 78svh;
     overflow: auto;
     top: 55%;

@@ -11,10 +11,14 @@ const shapes = {
 }
 const pdf = 'public' + resume
 const entries = Object.entries(socials).filter(([, href]) => /^https:\/\/[^\s"<>]+\/.+/.test(href))
-const icons = entries
-  .map(
-    ([name, href]) =>
-      `<a class="social" href="${href}" target="_blank" rel="noopener noreferrer me" aria-label="${name}, opens in a new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shapes[name]}"/></svg><span>${name}</span></a>`,
+const live = new Map(entries)
+const mark = (name) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shapes[name]}"/></svg>`
+const icons = Object.keys(socials)
+  .map((name) =>
+    live.has(name)
+      ? `<a class="social" href="${live.get(name)}" target="_blank" rel="noopener noreferrer me" aria-label="${name}, opens in a new tab">${mark(name)}<span>${name}</span></a>`
+      : `<button type="button" class="social soon" aria-label="${name}, coming soon">${mark(name)}<span>${name} <small>Soon</small></span></button>`,
   )
   .join('')
 

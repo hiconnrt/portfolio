@@ -1,14 +1,10 @@
 import { Vector2, WebGLRenderTarget } from 'three'
-import { SplitText } from 'gsap/SplitText'
 import { quad } from '../screen'
 import lens from '../shaders/horizon.glsl?raw'
 import flood from '../shaders/light.glsl?raw'
 import { ease } from '../director'
-import { $ } from '../../ui'
 export function build(kit) {
   const { renderer, camera } = kit
-  const title = $('#chess h2'),
-    split = SplitText.create(title, { type: 'words,chars' })
   const universe = new WebGLRenderTarget(1, 1, { samples: 4 })
   const hole = new WebGLRenderTarget(1, 1, { depthBuffer: false })
   const rays = quad(lens, {
@@ -33,29 +29,9 @@ export function build(kit) {
   })
   const u = rays.uniforms,
     o = output.uniforms
-  let previous = -1,
-    cached = false
+  let cached = false
   return {
     update(f, draw) {
-      if (previous !== f.gravity) {
-        const g = f.gravity
-        title.style.fontVariationSettings =
-          '"wdth" ' + (125 - 50 * g) + ', "wght" ' + (800 - 600 * g)
-        split.chars.forEach((el, i) => {
-          const a = i / split.chars.length
-          el.style.transform =
-            'translate(' +
-            g * g * (45 + 90 * a) +
-            '%,' +
-            (a - 0.5) * g * 66 +
-            '%) skewY(' +
-            -g * a * 24 +
-            'deg) scaleX(' +
-            (1 + g * a) +
-            ')'
-        })
-        previous = g
-      }
       const { width, height, phone } = kit
       const aspect = width / height
       const approach = f.approach
@@ -65,8 +41,9 @@ export function build(kit) {
         universe.dispose()
         universe.samples = kit.samples
       }
-      const scale = f.t < 11.6 ? renderer.getPixelRatio() : kit.low ? 0.32 : medium ? 0.48 : 0.55
-      u.visibility.value = 1 - ease(2.55, 3, f.t) + ease(10.25, 10.65, f.t)
+      const scale = f.t < 11.6 ? renderer.getPixelRatio() : kit.low ? 0.4 : medium ? 0.5 : 0.85
+      // It appears after Skills. Any earlier, it bends the planets it passes in front of.
+      u.visibility.value = ease(10.25, 10.65, f.t)
       const w = target?.width || Math.round(width * scale),
         h = target?.height || Math.round(height * scale)
       if (hole.width !== w || hole.height !== h) cached = false
@@ -122,8 +99,6 @@ export function build(kit) {
       renderer.render(output.mesh, camera)
     },
     dispose() {
-      split.revert()
-      title.removeAttribute('style')
       rays.dispose()
       output.dispose()
       universe.dispose()

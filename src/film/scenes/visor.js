@@ -2,22 +2,7 @@ import { TextureLoader, SRGBColorSpace, RepeatWrapping } from 'three'
 import { quad } from '../screen'
 import nebula from '../shaders/nebula.glsl?raw'
 import { ease } from '../director'
-import { $ } from '../../ui'
 export function build(kit) {
-  const more = document.createElement('button'),
-    details = document.createElement('dialog')
-  more.className = 'link more-about'
-  more.textContent = 'More about me'
-  details.setAttribute('aria-label', 'About Javokhir')
-  details.setAttribute('data-lenis-prevent', '')
-  details.innerHTML = '<button>Close</button>'
-  for (const el of document.querySelectorAll('.about__text p, #about .intro'))
-    details.append(el.cloneNode(true))
-  details.className = 'details'
-  document.body.append(details)
-  $('.about__text').append(more)
-  more.onclick = () => details.showModal()
-  details.querySelector('button').onclick = () => details.close()
   const sky = quad(nebula, {
     sky: null,
     aspect: 1,
@@ -60,8 +45,6 @@ export function build(kit) {
       disposed = true
       u.sky.value?.dispose()
       sky.dispose()
-      more.remove()
-      details.remove()
     },
   }
 }

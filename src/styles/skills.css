@@ -11,104 +11,161 @@
 .film #skills h2 {
   font-size: min(5.4vw, 10.3svh);
   font-weight: 850;
-  margin: 0 0 min(5svh, 4vw);
-}
-.learning-note {
-  display: flex;
-  align-items: center;
-  gap: 0.65em;
-  position: absolute;
-  right: 0;
-  top: 3svh;
-  color: var(--dust);
-  font-size: clamp(15px, 1.2vw, 22px);
-}
-.learning-note:before,
-.learning:after {
-  content: '';
-  width: 0.66em;
-  height: 0.66em;
-  box-shadow: inset 0 0 0 1.5px var(--ember);
-  border-radius: 50%;
+  margin: 0 0 min(3.6svh, 3vw);
 }
 .skill-rows {
   display: grid;
   flex: 1;
   grid-template-rows: repeat(4, 1fr);
-  --gap: clamp(6px, 0.68vw, 18px);
+  gap: var(--gap);
+  --gap: clamp(6px, 0.62vw, 16px);
 }
 .skill-rows > div {
   display: grid;
-  grid-template-columns: 15vw 1fr;
-  align-items: center;
-  border-top: 1px solid #fcfaf92e;
+  grid-template-columns: 10.5vw 1fr;
+  align-items: stretch;
+  min-height: 0;
 }
 .skill-rows h3 {
-  font-size: clamp(19px, 1.5vw, 34px);
+  align-self: center;
+  font-size: clamp(18px, 1.5vw, 34px);
   font-stretch: 108%;
   letter-spacing: -0.02em;
   font-weight: 680;
 }
 .skill-rows ul {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
+  display: flex;
   gap: var(--gap);
   list-style: none;
   padding: 0;
+  min-width: 0;
 }
 .skill-rows li {
+  flex: var(--share, 1) 1 0;
   min-width: 0;
   position: relative;
   pointer-events: auto;
+  perspective: 900px;
+  transition: flex-grow 0.42s cubic-bezier(0.2, 0.85, 0.25, 1.12);
 }
 .skill-rows li.lit {
   z-index: 2;
 }
 .skill-rows button {
-  width: 100%;
-  height: min(13.2svh, 8.2vw);
-  font-size: clamp(12px, 0.97vw, 22px);
-  border-radius: clamp(10px, 1vw, 23px);
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: min(0.75vw, 1.2vh);
-  background: rgb(21 20 28/0.94);
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: clamp(10px, 1.05vw, 26px);
+  overflow: hidden;
+  border-radius: clamp(12px, 1.15vw, 26px);
   color: var(--flare);
-  font-weight: 560;
-  box-shadow: inset 0 0 0 1px #fcfaf91c;
-  position: relative;
+  font-size: clamp(13px, 1.02vw, 23px);
+  font-weight: 620;
+  letter-spacing: -0.01em;
   line-height: 1.12;
-  text-align: center;
+  text-align: left;
+  background:
+    radial-gradient(
+      120% 130% at 100% 108%,
+      color-mix(in srgb, var(--tint) 30%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(#1b1a23, #111016);
+  box-shadow:
+    inset 0 1px 0 #ffffff26,
+    inset 0 0 0 1px #ffffff12;
   transition:
-    transform 0.22s cubic-bezier(0.19, 0.8, 0.26, 1.35),
-    background-color 0.15s,
-    color 0.15s,
-    box-shadow 0.17s;
+    transform 0.3s cubic-bezier(0.19, 0.8, 0.26, 1.25),
+    box-shadow 0.25s;
+}
+/* The light that follows the mouse, and a slow wave of light when nobody touches anything. */
+.skill-rows button:before,
+.skill-rows button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.skill-rows button:before {
+  background: radial-gradient(
+    18vw circle at var(--x, -50vw) var(--y, 0),
+    color-mix(in srgb, var(--tint) 34%, #ffffff30),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.skill-rows:hover button:before {
+  opacity: 0.7;
+}
+.skill-rows button:after {
+  box-shadow: inset 0 0 0 1.5px var(--tint);
+  opacity: 0;
+  animation: wave 7s linear infinite;
+  animation-delay: var(--wave);
+}
+@keyframes wave {
+  0%,
+  16%,
+  100% {
+    opacity: 0;
+  }
+  7% {
+    opacity: 0.62;
+  }
+}
+.skill-rows:hover button:after,
+.film #skills[inert] button:after {
+  animation: none;
+}
+.skill-rows span {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
 }
 .skill-rows svg {
-  width: clamp(20px, 2.14vw, 52px);
+  position: relative;
+  z-index: 1;
+  width: clamp(20px, 1.95vw, 46px);
   height: auto;
-  fill: currentColor;
-  opacity: 0.9;
+  fill: var(--tint);
+  transition: transform 0.36s cubic-bezier(0.19, 0.8, 0.26, 1.4);
 }
-.skill-rows .learning {
-  box-shadow: inset 0 0 0 1.5px #f0a86870;
-}
-.learning:after {
+.skill-rows .ghost {
   position: absolute;
-  right: 8%;
-  top: 9%;
-  font-size: 0.84em;
+  z-index: 0;
+  right: -9%;
+  bottom: -26%;
+  width: auto;
+  height: 118%;
+  opacity: 0.1;
+  transform: rotate(-9deg);
 }
 .skill-rows .lit button {
-  background: var(--flare);
-  color: var(--ink);
-  box-shadow: 0 0 42px #f0a86863;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.035);
+  box-shadow:
+    inset 0 0 0 1.5px var(--tint),
+    0 18px 60px color-mix(in srgb, var(--tint) 38%, transparent);
 }
-.skill-rows .lit .learning:after {
-  box-shadow: inset 0 0 0 1.5px var(--ember-deep);
+.skill-rows .lit svg {
+  transform: scale(1.24);
+  transform-origin: left top;
+}
+.skill-rows .lit .ghost {
+  opacity: 0.32;
+  transform: rotate(0) scale(1.06);
+  transform-origin: right bottom;
+}
+@media (max-width: 1250px) and (min-aspect-ratio: 1/1) {
+  .skill-rows button {
+    font-size: clamp(11px, 1.06vw, 13px);
+    padding: 9px;
+  }
 }
 @media (max-width: 850px), (max-aspect-ratio: 1/1) {
   .film .stage #skills {
@@ -119,11 +176,7 @@
   }
   .film #skills h2 {
     font-size: clamp(36px, 5.4svh, 72px);
-    margin: 0 0 2.4svh;
-  }
-  .learning-note {
-    font-size: clamp(13px, 3.55vw, 19px);
-    top: 2.3svh;
+    margin: 0 0 1.5svh;
   }
   .skill-rows {
     --gap: clamp(5px, 1.45vw, 12px);
@@ -133,69 +186,73 @@
   }
   .skill-rows > div {
     grid-template-columns: 100%;
-    gap: 0.91svh;
-    padding-top: 0.98svh;
+    gap: 0.8svh;
   }
   .skill-rows h3 {
     font-size: clamp(16px, 2.1svh, 26px);
   }
   .skill-rows ul {
-    grid-template-columns: repeat(5, 1fr);
+    flex-wrap: wrap;
+  }
+  .skill-rows li {
+    flex: var(--share, 1) 1 calc(100% / var(--per-row) - var(--gap));
+    max-width: none;
   }
   .skill-rows button {
-    font-size: clamp(9px, 2.81vw, 17px);
-    height: 8.48svh;
+    font-size: clamp(9.5px, 2.75vw, 19px);
+    height: 8.6svh;
+    padding: min(2.1vw, 1.1svh);
     border-radius: min(3vw, 18px);
-    gap: 0.67svh;
+  }
+  .skill-rows span {
+    white-space: normal;
   }
   .skill-rows svg {
-    width: min(6vw, 3.3svh);
+    width: min(5.6vw, 2.9svh);
   }
-}
-@media (max-width: 380px) and (max-height: 720px) {
-  .skill-rows button {
-    height: 8svh;
-  }
-  .film .stage #skills {
-    bottom: 2svh;
+  .skill-rows .ghost {
+    display: none;
   }
 }
 @media (max-height: 540px) and (min-aspect-ratio: 1/1) {
   .film .stage #skills {
     top: 15svh;
-    bottom: 1svh;
+    bottom: 2svh;
   }
   .film #skills h2 {
     font-size: 7svh;
-    margin-bottom: 1svh;
-  }
-  .learning-note {
-    top: 0;
-    font-size: 12px;
+    margin-bottom: 1.4svh;
   }
   .skill-rows {
     display: grid;
     grid-template-rows: repeat(4, 1fr);
+    justify-content: stretch;
     --gap: 4px;
   }
   .skill-rows > div {
-    grid-template-columns: 12vw 1fr;
+    grid-template-columns: 10vw 1fr;
     gap: 0;
-    padding: 0;
   }
   .skill-rows ul {
-    grid-template-columns: repeat(9, 1fr);
+    flex-wrap: nowrap;
+  }
+  .skill-rows li {
+    flex: var(--share, 1) 1 0;
   }
   .skill-rows h3 {
     font-size: 13px;
   }
   .skill-rows button {
-    font-size: min(1.36vw, 12px);
-    height: 14svh;
-    gap: 1px;
+    font-size: min(1.2vw, 12px);
+    height: 100%;
+    padding: 5px 6px;
+    border-radius: 8px;
+  }
+  .skill-rows span {
+    white-space: nowrap;
   }
   .skill-rows svg {
-    width: min(2.8vw, 5svh);
+    width: min(2.4vw, 4.6svh);
   }
 }
 @media (max-width: 850px), (max-aspect-ratio: 1/1) {

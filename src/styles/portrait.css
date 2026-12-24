@@ -68,67 +68,9 @@
   visibility: hidden;
 }
 .film #suit[inert] #reveal,
-.meter,
-.labels {
+.meter {
   display: none;
 }
-.labels {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  color: var(--slate);
-  font-size: 14px;
-  pointer-events: none;
-}
-.labels span {
-  position: absolute;
-  top: 70%;
-  left: 10%;
-  text-align: right;
-}
-.labels span + span {
-  left: auto;
-  right: 11%;
-  text-align: left;
-  top: 72%;
-}
-.labels span:after {
-  content: '';
-  position: absolute;
-  left: 108%;
-  top: 50%;
-  width: 8vw;
-  height: 1px;
-  background: currentColor;
-  transform-origin: left;
-  transform: rotate(-16deg);
-}
-.labels span:before {
-  content: '';
-  position: absolute;
-  top: calc(50% - 2.2vw - 2px);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  left: calc(108% + 7.6vw);
-}
-.labels span + span:after {
-  left: auto;
-  right: 110%;
-  transform-origin: right;
-  transform: rotate(16deg);
-}
-.labels span + span:before {
-  left: auto;
-  right: calc(110% + 7.6vw);
-}
-@media (min-width: 1130px) and (min-aspect-ratio: 1.48) and (min-height: 700px) {
-  .labels {
-    display: block;
-  }
-}
-
 .loading .meter {
   display: grid;
   background: none;

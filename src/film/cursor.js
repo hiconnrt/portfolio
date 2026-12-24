@@ -76,7 +76,7 @@ export function cursor(opts) {
   }
   function trail(_, ms) {
     if (!active) return
-    const mix = 1 - Math.exp(-ms / 68)
+    const mix = 1 - Math.exp(-ms / 34)
     gx += (x - gx) * mix
     gy += (y - gy) * mix
     translate(glow, gx, gy)

@@ -10,9 +10,11 @@ export const centers = [
   [-11.2, 0.65, -24],
   [0.2, 0, -32],
 ].map((p) => new Vector3(...p))
-export function path(camera, aspect, phone) {
+// Where the camera waits while the solar system fills the visor and the About scene.
+export const lookout = { eye: new Vector3(-5.5, -0.6, 14.4), aim: new Vector3(-5, -1, 10) }
+export function stops(aspect, phone) {
   const distance = (radius) => Math.hypot(1, 0.5 / Math.tan(Math.PI / 8) / radius)
-  const shots = centers.map((c, i) => {
+  return centers.map((c, i) => {
     const side = i % 2 ? -1 : 1,
       saturn = i === 3,
       moon = i === 4
@@ -30,11 +32,10 @@ export function path(camera, aspect, phone) {
       offset: new Vector3(-side * x, -y, 0),
     }
   })
-  shots.unshift({
-    eye: new Vector3(-5.5, -0.6, 14.4),
-    aim: new Vector3(-5, -1, 10),
-    offset: new Vector3(),
-  })
+}
+export function path(camera, aspect, phone) {
+  const shots = stops(aspect, phone)
+  shots.unshift({ ...lookout, offset: new Vector3() })
   shots.push(
     { eye: new Vector3(-7, 1, -10), aim: new Vector3(-7, 0, -32), offset: new Vector3() },
     { eye: new Vector3(-12, 2, -39), aim: new Vector3(-12, 1, -45), offset: new Vector3() },
@@ -55,7 +56,7 @@ export function path(camera, aspect, phone) {
   return (f) => {
     const u = clamp(f.part)
     let k = f.project + 0.5 + 0.5 * ease(0, 0.2, u) + 0.5 * ease(0.8, 1, u)
-    if (f.orbit < 0) k = 0.5 * ease(2.47, 2.94, f.t)
+    if (f.orbit < 0) k = 0.5 * ease(2.6, 2.94, f.t)
     if (f.orbit > 4.8) k = 5 + ease(8.7, 9.55, f.t) + 2 * ease(9.55, 13.8, f.t)
     k = clamp(k / (shots.length - 1))
     route.getPoint(k, camera.position)

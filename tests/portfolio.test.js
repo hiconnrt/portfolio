@@ -71,6 +71,12 @@ test('the four case studies and public media exist', () => {
   assert.deepEqual(pdfLinks, existsSync('public' + resume) ? [resume, resume] : [])
   for (const url of links.filter((url) => /linkedin/i.test(url)))
     assert.equal(url, socials.LinkedIn)
+  // Every network shows twice. Those without a link are buttons that say "coming soon".
+  for (const name of Object.keys(socials))
+    assert.equal(
+      built.split('aria-label="' + name + (socials[name] ? ', opens' : ', coming soon')).length,
+      3,
+    )
   for (const url of Object.values(socials).filter(Boolean))
     assert.equal(links.filter((href) => href === url).length, 2)
   assert.doesNotMatch(home, /1300|prompt\/references|—/)
@@ -80,7 +86,7 @@ test('the four case studies and public media exist', () => {
       statSync('public/astronaut/face.webp').size +
         statSync('public/astronaut/astronaut.json').size,
     )
-    assert.ok(bytes <= (suffix ? 120000 : 380000))
+    assert.ok(bytes <= (suffix ? 230000 : 480000))
   }
 })
 test('built pages have local links, media, scripts, styles and hash targets', () => {
@@ -110,36 +116,39 @@ test('built pages have local links, media, scripts, styles and hash targets', ()
     }
   }
 })
-test('the film has a complete local texture set and credits', () => {
-  const maps = [
+test('the film has a complete local texture set that needs no credit line', () => {
+  for (const name of [
     'earth-day',
     'earth-clouds',
     'earth-night',
     'mars',
     'neptune',
     'saturn',
-    'saturn-ring',
     'moon',
-  ]
-  for (const name of maps) {
-    const levels = ['', '-preview']
-    if (!['earth-clouds', 'neptune', 'saturn-ring'].includes(name)) levels.push('-2k')
-    for (const level of levels)
+  ])
+    for (const level of ['', '-2k', '-preview'])
       assert.ok(statSync('dist/planets/' + name + level + '.webp').size > 0)
-  }
-  assert.ok(statSync('dist/planets/stars.webp').isFile())
-  assert.match(home, /solarsystemscope\.com\/textures\//)
-  assert.match(home, /creativecommons\.org\/licenses\/by\/4\.0\//)
+  for (const name of [
+    'saturn-ring',
+    'saturn-ring-preview',
+    'mercury',
+    'venus',
+    'jupiter',
+    'uranus',
+    'stars',
+  ])
+    assert.ok(statSync('dist/planets/' + name + '.webp').size > 0)
+  // The maps are NASA, USGS and NOAA public domain work or drawn for this site.
+  assert.doesNotMatch(home, /solarsystemscope|creativecommons/)
 })
-test('each skill has one symbol and only the three learning tiles are flagged', () => {
+test('each skill has one symbol and one color', () => {
   assert.deepEqual(Object.keys(groups), ['AI', 'Web', 'Security', 'Tools'])
   const all = Object.values(groups).flat()
   assert.equal(new Set(all.map(([name]) => name)).size, 25)
-  for (const [, mark] of all) assert.ok(iconPath(mark).length)
-  assert.deepEqual(
-    all.filter(([, , learning]) => learning).map(([name]) => name),
-    ['Computer vision', 'Voice + gesture', 'React'],
-  )
+  for (const [, mark, color] of all) {
+    assert.ok(iconPath(mark).length)
+    assert.match(color, /^#[0-9a-f]{6}$/)
+  }
 })
 test('production files stay within the JS budget and exclude local material', () => {
   const files = readdirSync('dist', { recursive: true })

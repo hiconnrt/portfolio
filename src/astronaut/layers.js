@@ -23,7 +23,8 @@ export const ready = Promise.all([
   fetch('/astronaut/astronaut.json').then((r) => r.json()),
 ]).then(([, , , config]) => {
   root.classList.toggle('placeholder', face.naturalWidth === 1)
-  if (face.naturalWidth === 1) {
+  // A stand-in shape is only for the mouse. Keyboards and screen readers wait for the photo.
+  if (face.naturalWidth === 1 || config.standIn) {
     button.tabIndex = -1
     button.setAttribute('aria-hidden', 'true')
     button.addEventListener('mousedown', (e) => e.preventDefault())

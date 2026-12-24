@@ -3,63 +3,74 @@ import { groups, path } from '../skill-icons'
 import { ease } from '../director'
 import '../../styles/skills.css'
 
-export function build() {
+export function build({ opts }) {
   const long = $('.caps'),
     grid = document.createElement('div')
-  const note = document.createElement('p')
-  note.className = 'learning-note'
-  note.textContent = 'Still learning'
   grid.className = 'skill-rows'
   const cells = []
   for (const [category, tools] of Object.entries(groups)) {
     const row = document.createElement('div')
     row.innerHTML = '<h3>' + category + '</h3><ul></ul>'
     const list = row.querySelector('ul')
-    for (const [name, icon, learning] of tools) {
+    list.style.setProperty(
+      '--per-row',
+      tools.length > 5 ? Math.ceil(tools.length / 2) : tools.length,
+    )
+    tools.forEach(([name, icon, color], i) => {
       const cell = document.createElement('li')
-      const button = document.createElement('button')
-      button.className = learning ? 'learning' : ''
-      button.setAttribute('aria-label', name + (learning ? ', still learning' : ''))
-      button.innerHTML =
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
-        path(icon) +
-        '"/></svg><span>' +
-        name
-          .replace('Cryptography', 'Crypto<wbr>graphy')
-          .replace('JavaScript', 'Java<wbr>Script')
-          .replace('TypeScript', 'Type<wbr>Script') +
-        '</span>'
-      cell.append(button)
+      const shape = '<path d="' + path(icon) + '"/></svg>'
+      cell.style.setProperty('--tint', color)
+      cell.style.setProperty('--wave', -(i * 0.42 + cells.length * 0.13) + 's')
+      cell.innerHTML =
+        '<button><svg class="ghost" viewBox="0 0 24 24" aria-hidden="true">' +
+        shape +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        shape +
+        '<span>' +
+        name +
+        '</span></button>'
       list.append(cell)
-      cells.push({ cell, button })
-    }
+      cells.push({ cell, button: cell.firstElementChild })
+    })
     grid.append(row)
   }
-  long.replaceWith(note, grid)
+  long.replaceWith(grid)
+
+  // The tile under the mouse takes more of its row and its neighbors make room.
   let timer, focused, hovered, active
   function select(next) {
     if (next === active) return
     active = next
-    const center = active?.getBoundingClientRect()
-    const boxes = center ? cells.map(({ cell }) => cell.getBoundingClientRect()) : []
-    cells.forEach(({ cell, button }, i) => {
-      const on = cell === next
-      cell.classList.toggle('lit', on)
-      if (!center) {
-        button.style.removeProperty('transform')
-        return
-      }
-      const box = boxes[i],
-        dx = box.left - center.left,
-        dy = box.top - center.top
-      const d = Math.hypot(dx, dy) || 1
-      const force = Math.exp(-0.32 * (d / box.width) ** 2)
-      const scale = on ? 1.24 : 1 - 0.13 * force
-      const tx = (dx / d) * force * box.width * 0.15,
-        ty = (dy / d) * force * box.height * 0.15
-      button.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'
-    })
+    const row = next?.parentElement
+    const at = row ? [...row.children].indexOf(next) : 0
+    for (const { cell } of cells) {
+      const near = cell.parentElement === row ? Math.abs([...row.children].indexOf(cell) - at) : 9
+      cell.classList.toggle('lit', cell === next)
+      cell.style.setProperty('--share', near === 0 ? 1.7 : near === 1 ? 0.84 : near < 9 ? 0.94 : 1)
+    }
   }
+  // One light follows the mouse over the whole wall, and the lit tile leans toward it.
+  let light
+  grid.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'mouse') return
+      const { clientX, clientY } = e
+      cancelAnimationFrame(light)
+      light = requestAnimationFrame(() => {
+        const boxes = cells.map(({ button }) => button.getBoundingClientRect())
+        cells.forEach(({ cell }, i) => {
+          const b = boxes[i]
+          cell.style.setProperty('--x', clientX - b.left + 'px')
+          cell.style.setProperty('--y', clientY - b.top + 'px')
+          if (cell !== active) return
+          cell.style.setProperty('--ry', ((clientX - b.left) / b.width - 0.5) * 12 + 'deg')
+          cell.style.setProperty('--rx', (0.5 - (clientY - b.top) / b.height) * 12 + 'deg')
+        })
+      })
+    },
+    opts,
+  )
   for (const { cell, button } of cells) {
     cell.onpointerenter = (e) => {
       if (e.pointerType === 'mouse') {
@@ -85,7 +96,7 @@ export function build() {
       if (e.pointerType === 'mouse') return
       clearTimeout(timer)
       select(cell)
-      timer = setTimeout(() => select(focused || hovered), 550)
+      timer = setTimeout(() => select(focused || hovered), 700)
     }
   }
   let previous
@@ -104,7 +115,7 @@ export function build() {
     },
     dispose() {
       clearTimeout(timer)
-      note.remove()
+      cancelAnimationFrame(light)
       grid.replaceWith(long)
     },
   }

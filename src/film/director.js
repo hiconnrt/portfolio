@@ -3,7 +3,7 @@ import { $, all } from '../ui.js'
 const lead = 2
 export const scenes = [
   ['top', 0, 1.5, 'Start', 0],
-  ['about', 1.5, 3, 'About', 2.54],
+  ['about', 1.5, 3, 'About', 2.4],
   ['work', 3, 9, 'Work', 3.7],
   ['skills', 9, 10.5, 'Skills', 9.75],
   ['experience', 10.5, 12.5, 'Experience', 10.84],
@@ -67,7 +67,6 @@ export function frame(progress) {
     through: ease(1.67, 2.08, t),
     gather: ease(8.9, 9.42, t),
     heat: ease(10.25, 12.85, t),
-    gravity: ease(13.21, 13.89, t),
     fall: ease(13.35, 13.97, t),
     plunge: ease(13.78, 13.97, t),
     flash: ease(14.17, 14.55, t),
@@ -197,11 +196,11 @@ export function interfaceAt(go) {
       const show = (a, b, c, d, x = t) => Math.min(ease(a, b, x), 1 - ease(c, d, x))
       const sequence = [
         f.cover,
-        show(1.88, 2, 2.77, 2.94),
+        show(1.9, 2.06, 2.62, 2.78),
         ...[0, 1, 2, 3, 4].map((i) => show(0.015, 0.14, 0.86, 0.985, orbit - i)),
         show(8.96, 9.28, 10.25, 10.52),
         ...[0, 1, 2].map((i) => show(0, 0.16, 0.84, 1, flight - i)),
-        show(12.39, 12.7, 13.51, 13.79),
+        show(12.36, 12.62, 13.27, 13.5),
         f.arrival,
       ]
       views.forEach((el, n) => set(el, sequence[n] * (1 - ease(0.01, 0.25, f.opening))))

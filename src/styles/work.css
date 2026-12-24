@@ -111,10 +111,6 @@ html:not(.film) .short-copy {
   object-position: 50% 0;
   border-radius: inherit;
 }
-.film .proj:nth-child(2) .proj__shot img {
-  object-fit: contain;
-  background: #04081c;
-}
 .film .proj__shot a:is(:hover, :focus-visible) {
   transform: perspective(1800px) translateY(-7px) rotateY(0);
 }

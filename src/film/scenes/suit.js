@@ -22,8 +22,11 @@ export async function build(kit, sky) {
     glass: shine,
     face: head,
     mask,
+    trail: visorState.texture,
     sky,
     open: 0,
+    rest: 0,
+    standIn: Number(!!config.standIn),
     dive: 0,
     through: 0,
     mouse: new Vector2(),
@@ -37,7 +40,6 @@ export async function build(kit, sky) {
   })
   const u = screen.uniforms,
     word = $('.word'),
-    labels = $('.labels'),
     field = $('.field')
   const curves = [...field.querySelectorAll('ellipse')].map((el) => [el, +el.getAttribute('ry')])
   let base, anchor, lastBend
@@ -102,16 +104,14 @@ export async function build(kit, sky) {
         )
         lastBend = bend
       }
-      labels.style.transform = 'translate(' + -f.pointer.x * 16 + 'px,' + f.pointer.y * 12 + 'px)'
-      labels.style.opacity = rest
       kit.renderer.render(screen.mesh, kit.camera)
     },
     dispose() {
       untune?.()
       word.removeAttribute('style')
-      labels.removeAttribute('style')
       field.removeAttribute('style')
       curves.forEach(([curve, radius]) => curve.setAttribute('ry', radius))
+      visorState.dispose()
       for (const k of ['suit', 'face', 'glass', 'mask']) u[k].value.dispose()
       screen.dispose()
     },
