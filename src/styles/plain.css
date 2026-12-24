@@ -3,6 +3,7 @@
 .stage>section:not(#suit,#contact){background:var(--void);color:var(--flare);--paper:var(--void);--text:var(--flare);--quiet:var(--dust);--focus:var(--ember)}
 .stage>section h2{margin-bottom:.55em}
 #suit{height:max(680px,100svh);overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;padding:0}
+.portrait{position:absolute;inset:0;pointer-events:none}
 .identity,#suit .actions{padding:30px var(--edge);position:relative;background:var(--suit);border-radius:0 32px 0 0}
 #suit .actions{border-radius:32px 0 0 0;display:grid;gap:10px}
 .identity{width:clamp(355px,30vw,500px)}

@@ -1,2 +1,31 @@
-import {setup} from './ui.js'
+import {setup,$} from './ui'
 setup()
+const root=document.documentElement,mode=$('#mode')
+const canvas=document.createElement('canvas')
+canvas.setAttribute('aria-hidden','true')
+const canRun=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData&&!(navigator.deviceMemory<3)&&window.WebGL2RenderingContext
+let dispose,context,busy=false
+function plain(){
+ dispose?.();dispose=null
+ mode.textContent='Film view'
+}
+async function toggle(want,save){
+ if(busy)return
+ if(save)try{localStorage.setItem('java-view',want?'film':'plain')}catch{}
+ if(!want){plain();return}
+ if(!canRun)return
+ context??=canvas.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'high-performance'})
+ if(!context)return
+ busy=true
+ try{
+ const {start}=await import('./film/stage')
+ await document.fonts.ready
+ dispose=await start(canvas,context,plain)
+ mode.hidden=false;mode.textContent='Plain view'
+ }catch(err){plain();root.classList.remove('film');console.error(err)}
+ busy=false
+}
+mode.onclick=()=>toggle(!dispose,true)
+let pref
+try{pref=localStorage.getItem('java-view')}catch{}
+if(canRun&&pref==='plain'){mode.hidden=false;plain()}else toggle(true)
