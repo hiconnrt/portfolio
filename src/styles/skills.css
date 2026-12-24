@@ -1,0 +1,205 @@
+.film .stage #skills {
+  left: 5.5vw;
+  width: 89vw;
+  top: max(78px, 10.7svh);
+  bottom: 6svh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  opacity: var(--reveal);
+}
+.film #skills h2 {
+  font-size: min(5.4vw, 10.3svh);
+  font-weight: 850;
+  margin: 0 0 min(5svh, 4vw);
+}
+.learning-note {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  position: absolute;
+  right: 0;
+  top: 3svh;
+  color: var(--dust);
+  font-size: clamp(15px, 1.2vw, 22px);
+}
+.learning-note:before,
+.learning:after {
+  content: '';
+  width: 0.66em;
+  height: 0.66em;
+  box-shadow: inset 0 0 0 1.5px var(--ember);
+  border-radius: 50%;
+}
+.skill-rows {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(4, 1fr);
+  --gap: clamp(6px, 0.68vw, 18px);
+}
+.skill-rows > div {
+  display: grid;
+  grid-template-columns: 15vw 1fr;
+  align-items: center;
+  border-top: 1px solid #fcfaf92e;
+}
+.skill-rows h3 {
+  font-size: clamp(19px, 1.5vw, 34px);
+  font-stretch: 108%;
+  letter-spacing: -0.02em;
+  font-weight: 680;
+}
+.skill-rows ul {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: var(--gap);
+  list-style: none;
+  padding: 0;
+}
+.skill-rows li {
+  min-width: 0;
+  position: relative;
+  pointer-events: auto;
+}
+.skill-rows li.lit {
+  z-index: 2;
+}
+.skill-rows button {
+  width: 100%;
+  height: min(13.2svh, 8.2vw);
+  font-size: clamp(12px, 0.97vw, 22px);
+  border-radius: clamp(10px, 1vw, 23px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: min(0.75vw, 1.2vh);
+  background: rgb(21 20 28/0.94);
+  color: var(--flare);
+  font-weight: 560;
+  box-shadow: inset 0 0 0 1px #fcfaf91c;
+  position: relative;
+  line-height: 1.12;
+  text-align: center;
+  transition:
+    transform 0.22s cubic-bezier(0.19, 0.8, 0.26, 1.35),
+    background-color 0.15s,
+    color 0.15s,
+    box-shadow 0.17s;
+}
+.skill-rows svg {
+  width: clamp(20px, 2.14vw, 52px);
+  height: auto;
+  fill: currentColor;
+  opacity: 0.9;
+}
+.skill-rows .learning {
+  box-shadow: inset 0 0 0 1.5px #f0a86870;
+}
+.learning:after {
+  position: absolute;
+  right: 8%;
+  top: 9%;
+  font-size: 0.84em;
+}
+.skill-rows .lit button {
+  background: var(--flare);
+  color: var(--ink);
+  box-shadow: 0 0 42px #f0a86863;
+}
+.skill-rows .lit .learning:after {
+  box-shadow: inset 0 0 0 1.5px var(--ember-deep);
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .film .stage #skills {
+    left: var(--edge);
+    width: calc(100% - 2 * var(--edge));
+    top: max(68px, 9svh);
+    bottom: 3.5svh;
+  }
+  .film #skills h2 {
+    font-size: clamp(36px, 5.4svh, 72px);
+    margin: 0 0 2.4svh;
+  }
+  .learning-note {
+    font-size: clamp(13px, 3.55vw, 19px);
+    top: 2.3svh;
+  }
+  .skill-rows {
+    --gap: clamp(5px, 1.45vw, 12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .skill-rows > div {
+    grid-template-columns: 100%;
+    gap: 0.91svh;
+    padding-top: 0.98svh;
+  }
+  .skill-rows h3 {
+    font-size: clamp(16px, 2.1svh, 26px);
+  }
+  .skill-rows ul {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .skill-rows button {
+    font-size: clamp(9px, 2.81vw, 17px);
+    height: 8.48svh;
+    border-radius: min(3vw, 18px);
+    gap: 0.67svh;
+  }
+  .skill-rows svg {
+    width: min(6vw, 3.3svh);
+  }
+}
+@media (max-width: 380px) and (max-height: 720px) {
+  .skill-rows button {
+    height: 8svh;
+  }
+  .film .stage #skills {
+    bottom: 2svh;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .film .stage #skills {
+    top: 15svh;
+    bottom: 1svh;
+  }
+  .film #skills h2 {
+    font-size: 7svh;
+    margin-bottom: 1svh;
+  }
+  .learning-note {
+    top: 0;
+    font-size: 12px;
+  }
+  .skill-rows {
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    --gap: 4px;
+  }
+  .skill-rows > div {
+    grid-template-columns: 12vw 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .skill-rows ul {
+    grid-template-columns: repeat(9, 1fr);
+  }
+  .skill-rows h3 {
+    font-size: 13px;
+  }
+  .skill-rows button {
+    font-size: min(1.36vw, 12px);
+    height: 14svh;
+    gap: 1px;
+  }
+  .skill-rows svg {
+    width: min(2.8vw, 5svh);
+  }
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .film:has(#skills:not([inert])) .track {
+    visibility: hidden;
+  }
+}

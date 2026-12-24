@@ -1,4 +1,4 @@
-import { build as constellation } from './constellation'
+import { build as skills } from './skills'
 import { build as trajectory } from './trajectory'
 import { build as landing } from './landing'
 import '../../styles/stations.css'
@@ -14,7 +14,7 @@ export async function build(kit) {
   const sky = visor(kit),
     worlds = orbit(kit),
     gravity = horizon(kit)
-  const stages = [constellation(kit), trajectory(kit), landing(kit)]
+  const stages = [skills(kit), trajectory(kit), landing(kit)]
   const space = () => renderer.render(scene, camera)
   return {
     resize() {

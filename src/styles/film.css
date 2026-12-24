@@ -248,7 +248,7 @@
 .film #experience > h2 {
   display: none;
 }
-.film .stage > section:where(#about, #chess, #skills),
+.film .stage > section:where(#about, #chess),
 .film .stage :where(.prog) {
   position: absolute;
   left: 6vw;
@@ -274,16 +274,6 @@
 }
 .film #experience .prog {
   width: 85vw;
-}
-.film #skills {
-  width: 86vw;
-}
-.film .caps {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 3vw;
-}
-.film .cap h3 {
-  font-size: 22px;
 }
 .film #contact {
   display: flex;
@@ -333,7 +323,6 @@
   }
   .film .stage #about,
   .film .stage #chess,
-  .film .stage #skills,
   .film #experience .prog {
     left: 5vw;
     width: 89vw;
@@ -362,16 +351,13 @@
   .film .school img {
     display: none;
   }
-  .film #skills,
   .film #about,
   .film .prog {
     max-height: 82svh;
     overflow-y: auto;
     pointer-events: auto;
   }
-  .film .caps {
-    grid-template-columns: 100%;
-  }
+
   .track {
     transform: scale(0.65);
     transform-origin: right;
@@ -403,7 +389,7 @@
   }
 }
 @media (max-height: 690px) and (min-aspect-ratio: 1/1) {
-  .film :is(.prog, #about, #skills, #chess) {
+  .film :is(.prog, #about, #chess) {
     max-height: 78svh;
     overflow: auto;
     top: 55%;
