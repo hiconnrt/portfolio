@@ -1,5 +1,8 @@
 @import './base.css';
 
+.short-copy {
+  display: none;
+}
 .stage > section {
   position: relative;
   padding: clamp(65px, 9vw, 160px) max(var(--edge), calc(50vw - 635px));

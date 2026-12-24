@@ -42,13 +42,11 @@ export function frame(progress) {
     orbit,
     project,
     part,
-    step: range(0.22, 0.78, part),
     flight,
     station,
     zoom: ease(0, 1.99, t),
     dive: ease(1.12, 2.05, t),
     through: ease(1.67, 2.08, t),
-    pull: ease(8.74, 9.53, t),
     gather: ease(8.9, 9.42, t),
     heat: ease(10.25, 12.85, t),
     gravity: ease(13.21, 13.89, t),
@@ -95,6 +93,21 @@ export function interfaceAt(go) {
     $('#contact'),
   ]
   const panels = [$('#work'), $('#experience')]
+  const rail = document.createElement('nav')
+  rail.className = 'project-rail'
+  rail.setAttribute('aria-label', 'Projects')
+  const projects = all('.proj')
+  const steps = projects.map((el, i) => {
+    const button = document.createElement('button')
+    const name = el.querySelector('h3').textContent
+    button.textContent = i === 1 ? 'Simulator' : name
+    button.setAttribute('aria-label', name)
+    button.onclick = () => go(projectStart + (i + 0.5) * projectDuration)
+    rail.append(button)
+    return button
+  })
+  panels[0].append(rail)
+  const pictures = all('.proj__shot img').map((img) => ({ img, srcset: img.srcset, alt: img.alt }))
   function set(el, v) {
     const hide = v <= 0
     if (el.inert !== hide) el.inert = hide
@@ -168,11 +181,33 @@ export function interfaceAt(go) {
         f.arrival,
       ]
       views.forEach((el, n) => set(el, sequence[n] * (1 - ease(0.01, 0.25, f.opening))))
-      panels[0].inert = t < 3 || t >= 9
+      const index = f.project
+      const railVisibility = show(2.98, 3.17, 8.76, 8.98) * (1 - ease(0.01, 0.25, f.opening))
+      set(rail, railVisibility)
+      root.classList.toggle('in-work', railVisibility > 0)
+      steps.forEach((a, i) => {
+        if (i === index) a.setAttribute('aria-current', 'step')
+        else a.removeAttribute('aria-current')
+      })
+      if (t > 2.62 && t < 9) {
+        for (const item of pictures.slice(index, index + 2)) {
+          const img = item.img
+          if (!img.dataset.fullSize || img.getAttribute('srcset') === img.dataset.fullSize) continue
+          img.srcset = img.dataset.fullSize
+          img.alt = img.dataset.filmAlt || item.alt
+        }
+      }
+      panels[0].inert = t < 2.96 || t >= 9
       panels[1].inert = t < 10.5 || t >= 12.5
     },
     dispose() {
       arc.remove()
+      rail.remove()
+      for (const { img, srcset, alt } of pictures) {
+        img.srcset = srcset
+        img.alt = alt
+      }
+      root.classList.remove('in-work')
       document.removeEventListener('keydown', tabPanel)
       document.removeEventListener('click', navigate)
       for (const el of [...views, ...panels]) {

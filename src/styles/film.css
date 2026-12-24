@@ -27,9 +27,6 @@
   --quiet: var(--slate);
   --focus: var(--ember-deep);
 }
-.film .stage .proj {
-  background: transparent;
-}
 .film #about .about {
   background: linear-gradient(transparent, rgb(7 7 11/0.83) 15%);
   border-radius: 25px;
@@ -72,9 +69,6 @@
   .film .stage #contact footer {
     padding-block: 10px;
   }
-}
-.film .stage .proj__row {
-  box-shadow: 0 0 0 1px rgb(252 250 249/0.1) inset;
 }
 .film .stage {
   height: 100svh;
@@ -156,16 +150,13 @@
   padding-bottom: 0.07em;
   margin-bottom: -0.07em;
 }
-.film .stage .prog__links,
-.film .stage .measure {
+.film .stage .prog__links {
   background: var(--void);
   border-radius: 9px;
   padding: 4px 8px;
   width: fit-content;
 }
-.film .stage .measure {
-  font-size: clamp(18px, 1.7vw, 32px);
-}
+
 .film .stage .prog__body {
   border-radius: 12px;
 }
@@ -258,7 +249,7 @@
   display: none;
 }
 .film .stage > section:where(#about, #chess, #skills),
-.film .stage :where(.proj, .prog) {
+.film .stage :where(.prog) {
   position: absolute;
   left: 6vw;
   top: 50%;
@@ -270,48 +261,6 @@
   padding: 0;
   border: none;
   clip-path: inset(0 calc((1 - var(--reveal)) * 100%) 0 0 round 20px);
-}
-.film .proj {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  gap: 0;
-  max-width: 630px;
-}
-.film .proj__shot {
-  width: min(40%, 28svh);
-  margin: 0 0 -1px;
-}
-.film .proj__shot img {
-  border-radius: 24px 24px 0 0;
-}
-.film .proj__shot figcaption {
-  display: none;
-}
-.film .proj__row {
-  background: var(--hull);
-  padding: clamp(20px, 2vw, 40px);
-  border-radius: 0 26px 26px 26px;
-  width: 100%;
-  position: relative;
-}
-.film .measure {
-  position: absolute;
-  bottom: 100%;
-  left: 45%;
-  border-bottom: 1px solid var(--line);
-}
-.film .proj--next .measure {
-  position: static;
-}
-.film .proj--next .proj__row {
-  border-radius: 26px;
-}
-.film .proj .meta {
-  font-size: 15px;
-}
-.film .proj h3 {
-  font-size: clamp(24px, 2.9vw, 52px);
 }
 .film .stage #about {
   width: 86vw;
@@ -385,7 +334,6 @@
   .film .stage #about,
   .film .stage #chess,
   .film .stage #skills,
-  .film #work .proj,
   .film #experience .prog {
     left: 5vw;
     width: 89vw;
@@ -393,30 +341,6 @@
     top: auto;
     bottom: 4svh;
     transform: none;
-  }
-  .film .proj__shot {
-    width: 30%;
-    max-width: 14svh;
-  }
-  .film .measure {
-    font-size: 20px;
-    left: 36%;
-  }
-  .film .proj__row {
-    padding: 18px;
-  }
-  .film .proj p {
-    margin-top: 8px;
-    line-height: 1.36;
-  }
-  .film .proj__go {
-    margin-top: 14px;
-  }
-  .film .proj__go a {
-    font-size: 15px;
-  }
-  .film .proj .meta {
-    display: none;
   }
   .film .prog {
     gap: 10px;
@@ -440,8 +364,7 @@
   }
   .film #skills,
   .film #about,
-  .film .prog,
-  .film .proj {
+  .film .prog {
     max-height: 82svh;
     overflow-y: auto;
     pointer-events: auto;
@@ -480,18 +403,12 @@
   }
 }
 @media (max-height: 690px) and (min-aspect-ratio: 1/1) {
-  .film :is(.proj, .prog, #about, #skills, #chess) {
+  .film :is(.prog, #about, #skills, #chess) {
     max-height: 78svh;
     overflow: auto;
     top: 55%;
     bottom: auto;
     transform: translateY(-50%);
     pointer-events: auto;
-  }
-  .film .proj__shot {
-    width: 90px;
-  }
-  .film .proj {
-    justify-content: flex-end;
   }
 }

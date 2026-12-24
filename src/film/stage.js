@@ -7,6 +7,7 @@ import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import '../styles/film.css'
 import '../styles/opening.css'
+import '../styles/work.css'
 import { $, all } from '../ui'
 import { build } from './scenes/film'
 
@@ -216,7 +217,7 @@ export async function start(canvas, context, fallback) {
   )
   for (const name of ['wheel', 'touchstart', 'keydown'])
     addEventListener(name, () => jump?.kill(), { ...opts, passive: true })
-  for (const a of all('.proj__open'))
+  for (const a of all('.proj__open,.proj__shot a'))
     a.addEventListener(
       'click',
       (e) => {

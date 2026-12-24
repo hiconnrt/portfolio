@@ -160,7 +160,7 @@ export function build(kit) {
         value: new Vector3(i % 2 ? -0.75 : 0.75, 0.62, i === 4 ? 0.26 : 0.42).normalize(),
       },
       air: { value: new Vector3(...colors[i]) },
-      relief: { value: i === 1 ? 0.005 : i === 4 ? 0.008 : 0 },
+      relief: { value: i === 1 ? 0.005 : i === 4 ? 0.00145 : 0 },
     }
     const body = new Mesh(
       globe,
