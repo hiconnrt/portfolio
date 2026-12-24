@@ -13,7 +13,7 @@ export function range(a,b,t){return clamp((t-a)/(b-a))}
 export function ease(a,b,t){const x=range(a,b,t);return x*x*(3-2*x)}
 export function frame(progress){
  const t=progress*length
- const orbit=(t-3.04)/1.19, project=Math.max(0,Math.min(4,Math.floor(orbit))), part=orbit-project
+ const orbit=(t-2.94)/1.2, project=Math.max(0,Math.min(4,Math.floor(orbit))), part=orbit-project
  const flight=(t-10.5)*1.5,station=Math.max(0,Math.min(2,Math.floor(flight)))
  return {t,progress,orbit,project,part,step:range(.22,.78,part),flight,station,
  zoom:ease(0,1.99,t),dive:ease(1.12,2.05,t),through:ease(1.67,2.08,t),
@@ -58,9 +58,9 @@ export function interfaceAt(go){
  line.style.strokeDashoffset=1-(i+range(s.start,s.end,t))/6
  dots.forEach((a,n)=>{if(n===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})
  const show=(a,b,c,d,x=t)=>Math.min(ease(a,b,x),1-ease(c,d,x))
- const sequence=[1-ease(.18,.91,t),show(1.92,2.09,2.91,3.06),...[0,1,2,3,4].map(i=>show(.015,.14,.86,.985,orbit-i)),
+ const sequence=[1-ease(.18,.91,t),show(1.88,2,2.77,2.94),...[0,1,2,3,4].map(i=>show(.015,.14,.86,.985,orbit-i)),
  show(8.96,9.28,10.25,10.52),...[0,1,2].map(i=>show(0,.16,.84,1,flight-i)),show(12.39,12.7,13.51,13.79),f.arrival]
- views.forEach((el,n)=>set(el,sequence[n]))
+ views.forEach((el,n)=>set(el,sequence[n]*(1-ease(.01,.25,f.opening))))
  panels[0].inert=t<3||t>=9;panels[1].inert=t<10.5||t>=12.5
  },
  dispose(){arc.remove();document.removeEventListener('click',navigate)

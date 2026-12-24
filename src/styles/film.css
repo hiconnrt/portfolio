@@ -1,4 +1,25 @@
 .film #main{height:1650svh}
+.readout{position:absolute;bottom:8%;left:71%;transform:translateX(-50%);z-index:2;color:var(--flare);background:var(--void);padding:8px 14px;border-bottom:1px solid var(--disc2);font-size:16px;font-weight:520;white-space:nowrap}
+@media(max-width:850px),(max-aspect-ratio:1/1){.readout{top:46%;bottom:auto;left:50%;font-size:14px}}
+.film .stage>section:not(#suit,#contact){background:transparent}
+.film .stage #contact{--text:var(--ink);--paper:var(--suit);--quiet:var(--slate);--focus:var(--ember-deep)}
+.film .stage .proj{background:transparent}
+.film #about .about{background:linear-gradient(transparent,rgb(7 7 11/.83) 15%);border-radius:25px;padding:3vh 2vw}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+.film #about .about{background:rgb(7 7 11/.88);padding:14px}
+.film #about .about__text p:not(:first-of-type){display:none}
+.film #about .facts{font-size:15px}
+.film .stage #contact{background:var(--suit)}
+.film .stage #contact .soon{top:-38px}
+.film .stage #contact .invite p{line-height:1.32;margin-bottom:.3em}
+.film .stage #contact .invite{padding-top:14px}
+.film .stage #contact .invite h2{max-width:34ch;margin-bottom:8px}
+.film .stage #contact .invite .mail{margin-top:4px}
+.film .stage #contact #copy{padding:4px 0}
+.film .stage #contact .actions{padding:6px var(--edge)}
+.film .stage #contact footer{padding-block:10px}
+}
+.film .stage .proj__row{box-shadow:0 0 0 1px rgb(252 250 249/.1) inset}
 .film .stage{height:100svh;position:sticky;top:0;overflow:clip;isolation:isolate}
 .film .stage>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .film .stage>section{position:absolute;inset:0;background:none;padding:0;height:100%;visibility:hidden;pointer-events:none;z-index:2}

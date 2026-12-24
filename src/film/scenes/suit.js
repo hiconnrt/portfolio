@@ -36,9 +36,9 @@ export async function build(kit,sky){
  u.mouse.value.copy(f.pointer);u.offset.value.copy(f.pointer)
  u.dive.value=f.landing?0:ease(.54,1.55,f.t)
  u.through.value=f.landing?0:f.through
- word.style.transform='translate('+(-f.pointer.x*10)+'px,'+(f.pointer.y*7)+'px) scale('+(1+f.zoom*2)+')'
+ word.style.transform='translate('+(-f.pointer.x*10)+'px,'+(f.pointer.y*7)+'px) scale('+(1+(f.landing?0:f.zoom)*2)+')'
  word.style.visibility=f.landing||f.t<1.4?'visible':'hidden'
- field.style.transform='translate('+f.pointer.x*24+'px,'+(-f.pointer.y*18)+'px) scale('+(1+f.zoom*.5)+')'
+ field.style.transform='translate('+f.pointer.x*24+'px,'+(-f.pointer.y*18)+'px) scale('+(1+(f.landing?0:f.zoom)*.5)+')'
  labels.style.transform='translate('+(-f.pointer.x*16)+'px,'+(f.pointer.y*12)+'px)'
  labels.style.opacity=rest
  kit.renderer.render(screen.mesh,kit.camera)
