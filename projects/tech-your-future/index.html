@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="A career-advice chatbot for high school students, built by a team of five in the TECH360 program. How the prompt works, its rules, and what the team learned.">
 <meta name="author" content="Javokhir Uktamov">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0E12" id="themeColorMeta">
+<meta name="theme-color" content="#DFE2E6" id="themeColorMeta">
 
 <link rel="canonical" href="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/tech-your-future/">
 <meta property="og:type" content="article">
@@ -25,31 +25,9 @@
 <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 
-<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/tokens.css">
-<link rel="stylesheet" href="../../assets/css/base.css">
-<link rel="stylesheet" href="../../assets/css/nav.css">
-<link rel="stylesheet" href="../../assets/css/case.css">
-<link rel="stylesheet" href="../../assets/css/viewer.css">
-
-<script>
-/* Stays inline: the theme must be set before the first paint, or a visitor
-   who prefers light sees a dark flash. */
-(function(d){
-  d.classList.add('js');
-  var t = null;
-  try { t = localStorage.getItem('ju-theme'); } catch(e){}
-  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  d.setAttribute('data-theme', t);
-  /* if a script does not arrive, show the page as it is without scripts, so no button is dead */
-  addEventListener('error', function(e){ if(/js\/(data|core|nav)\.js$/.test(e.target.src)) d.classList.remove('js'); }, true);
-})(document.documentElement);
-</script>
-<script defer src="../../assets/js/data.js"></script>
-<script defer src="../../assets/js/core.js"></script>
-<script defer src="../../assets/js/nav.js"></script>
-<script defer src="../../assets/js/viewer.js"></script>
-
+<link rel="preload" href="/assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/project.css">
+<script type="module" src="/src/project.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -70,38 +48,9 @@
   "url": "https://poe.com/Tech_Your_Future-1"
  }
 }
-</script>
-</head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-
-<div class="grid-bg" aria-hidden="true"></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="g-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
-</defs></svg>
-
-<!-- TOP MENU -->
-<header class="site-nav" id="siteNav">
-  <div class="shell site-nav__bar">
-    <a class="brand" href="../../" aria-label="JAVA, homepage">JAVA</a>
-    <nav aria-label="Main">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="../../#work" aria-current="true">Work</a></li>
-        <li><a href="../../#experience">Experience</a></li>
-        <li><a href="../../#about">About</a></li>
-        <li><a href="../../#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="nav-btn" id="themeBtn" type="button" aria-label="Switch color theme">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-    </button>
-    <button class="nav-btn nav-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
-      Menu<i aria-hidden="true"></i>
-    </button>
-  </div>
-</header>
-
+</script></head>
+<body id="top"><a href="#main" class="skip">Skip to content</a>
+<header class="bar"><a class="brand" href="../../">JAVA</a><button id="menu" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="../../#work">Work</a><a href="../../#experience">Experience</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav></header>
 <main id="main" tabindex="-1">
 <p class="crumb shell"><a class="link" href="../../#work">← All projects</a></p>
 
@@ -111,7 +60,7 @@
     <h1>Tech Your Future</h1>
     <p class="case-lead">A chatbot that asks high school students what they like, then suggests technology careers with the skills, classes and first steps for each.</p>
     <div class="btn-row">
-      <a class="btn btn--primary" href="https://poe.com/Tech_Your_Future-1" target="_blank" rel="noopener noreferrer" aria-label="Open chatbot on Poe, opens in a new tab"><svg aria-hidden="true"><use href="#g-ext"></use></svg>Open chatbot</a>
+      <a class="btn btn--primary" href="https://poe.com/Tech_Your_Future-1" target="_blank" rel="noopener noreferrer" aria-label="Open chatbot on Poe, opens in a new tab">Open chatbot</a>
     </div>
     <p class="case-tip">It runs on Poe, a website that hosts chatbots. Poe may ask you to sign in.</p>
   </div>
@@ -125,12 +74,12 @@
 </header>
 
 <figure class="case-shot case-shot--mat shell">
-  <button type="button" class="shot__view" data-lightbox aria-label="Enlarge: the chatbot's welcome message" data-cap="The chatbot's welcome message on Poe.">
+  <a href="../../assets/projects/tech-your-future/tyf-welcome-821.webp"  class="shot__view" data-lightbox aria-label="Enlarge: the chatbot's welcome message" data-cap="The chatbot's welcome message on Poe.">
     <img src="../../assets/projects/tech-your-future/tyf-welcome-821.webp"
          srcset="../../assets/projects/tech-your-future/tyf-welcome-640.webp 640w, ../../assets/projects/tech-your-future/tyf-welcome-821.webp 821w"
          sizes="(min-width:900px) 821px, 92vw" width="821" height="436" fetchpriority="high" decoding="async"
          alt="Tech_Your_Future open on Poe, showing its description, the GPT-4o mini model label, and its opening message: “Hey there! Welcome to Tech_Your_Future! Ready to explore the world of technology? I’ll help you discover careers that fit your interests, skills, and goals.”">
-  </button>
+  </a>
   <figcaption>The chatbot's welcome message on Poe.</figcaption>
 </figure>
 
@@ -281,18 +230,4 @@
   </nav>
 </footer>
 
-<!-- IMAGE VIEWER -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <div class="lightbox__bar">
-    <span class="lightbox__count mono" id="lbCount" aria-live="polite"></span>
-    <button class="btn btn--icon btn--sm" id="lbClose" aria-label="Close viewer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div>
-  <button class="btn btn--icon lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-  <button class="btn btn--icon lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  <figure class="lightbox__fig">
-    <img id="lbImg" alt="">
-    <figcaption class="lightbox__cap" id="lbCap"></figcaption>
-  </figure>
-</div>
-</body>
-</html>
+</body></html>

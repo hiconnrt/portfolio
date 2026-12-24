@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Javokhir Uktamov</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0E12" id="themeColorMeta">
+<meta name="theme-color" content="#DFE2E6" id="themeColorMeta">
 
 <!-- This page can appear at any address, so its links start from the site's top
      folder. That is / on Vercel, and /portfolio/ on the GitHub Pages copy. -->
@@ -22,58 +22,15 @@
 <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/nav.css">
-<link rel="stylesheet" href="assets/css/case.css">
-
-<script>
-/* Stays inline: the theme must be set before the first paint, or a visitor
-   who prefers light sees a dark flash. */
-(function(d){
-  d.classList.add('js');
-  var t = null;
-  try { t = localStorage.getItem('ju-theme'); } catch(e){}
-  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  d.setAttribute('data-theme', t);
-  /* if a script does not arrive, show the page as it is without scripts, so no button is dead */
-  addEventListener('error', function(e){ if(/js\/(data|core|nav)\.js$/.test(e.target.src)) d.classList.remove('js'); }, true);
-})(document.documentElement);
-</script>
-<script defer src="assets/js/data.js"></script>
-<script defer src="assets/js/core.js"></script>
-<script defer src="assets/js/nav.js"></script>
+<link rel="preload" href="/assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/project.css">
+<script type="module" src="/src/project.js"></script>
 </head>
-<body>
-<!-- The click handler is needed because <base> would turn #main into a link to the homepage. -->
-<a class="skip" href="#main" onclick="document.getElementById('main').focus();return false">Skip to content</a>
-
-<div class="grid-bg" aria-hidden="true"></div>
-
-<!-- TOP MENU -->
-<header class="site-nav" id="siteNav">
-  <div class="shell site-nav__bar">
-    <a class="brand" href="./" aria-label="JAVA, homepage">JAVA</a>
-    <nav aria-label="Main">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="./#work">Work</a></li>
-        <li><a href="./#experience">Experience</a></li>
-        <li><a href="./#about">About</a></li>
-        <li><a href="./#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="nav-btn" id="themeBtn" type="button" aria-label="Switch color theme">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-    </button>
-    <button class="nav-btn nav-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
-      Menu<i aria-hidden="true"></i>
-    </button>
-  </div>
-</header>
-
+<body id="top"><a href="#main" class="skip">Skip to content</a>
+<header class="bar"><a class="brand" href="./">JAVA</a><button id="menu" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="./#work">Work</a><a href="./#experience">Experience</a><a href="./#about">About</a><a href="./#contact">Contact</a></nav></header>
 <main id="main" tabindex="-1">
 <section class="lost shell">
-  <svg class="lost__no" viewBox="0 0 19.8 6.8" role="img" aria-label="404"><path fill="currentColor" d="M0 0h.8v.8h-.8zM4 0h.8v.8h-.8zM0 1h.8v.8h-.8zM4 1h.8v.8h-.8zM0 2h.8v.8h-.8zM4 2h.8v.8h-.8zM0 3h.8v.8h-.8zM1 3h.8v.8h-.8zM2 3h.8v.8h-.8zM3 3h.8v.8h-.8zM4 3h.8v.8h-.8zM4 4h.8v.8h-.8zM4 5h.8v.8h-.8zM4 6h.8v.8h-.8zM7 0h.8v.8h-.8zM8 0h.8v.8h-.8zM9 0h.8v.8h-.8zM6 1h.8v.8h-.8zM10 1h.8v.8h-.8zM6 2h.8v.8h-.8zM10 2h.8v.8h-.8zM6 3h.8v.8h-.8zM10 3h.8v.8h-.8zM6 4h.8v.8h-.8zM10 4h.8v.8h-.8zM6 5h.8v.8h-.8zM10 5h.8v.8h-.8zM7 6h.8v.8h-.8zM8 6h.8v.8h-.8zM9 6h.8v.8h-.8zM12 0h.8v.8h-.8zM16 0h.8v.8h-.8zM12 1h.8v.8h-.8zM16 1h.8v.8h-.8zM12 2h.8v.8h-.8zM16 2h.8v.8h-.8zM12 3h.8v.8h-.8zM13 3h.8v.8h-.8zM14 3h.8v.8h-.8zM15 3h.8v.8h-.8zM16 3h.8v.8h-.8z"/><path class="lost__loose" d="M18 5h.8v.8h-.8zM19 6h.8v.8h-.8zM17.4 4h.8v.8h-.8z"/></svg>
+  <div class="error-code">404</div>
   <h1>This page isn't here.</h1>
   <p>The address may be mistyped, or the page may have moved. One of these might be what you were looking for.</p>
   <div class="btn-row">
@@ -89,5 +46,4 @@
   </ul>
 </section>
 </main>
-</body>
-</html>
+</body></html>

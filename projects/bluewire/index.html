@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta name="description" content="A four-page website for a made-up tech accessories store, built by a team with HTML, CSS and Bootstrap 5. How it is put together, what works and what is only for show.">
 <meta name="author" content="Javokhir Uktamov">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0E12" id="themeColorMeta">
+<meta name="theme-color" content="#DFE2E6" id="themeColorMeta">
 
 <link rel="canonical" href="https://portfolio-five-gamma-rzy6zwyssn.vercel.app/projects/bluewire/">
 <meta property="og:type" content="article">
@@ -25,31 +25,9 @@
 <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 
-<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/tokens.css">
-<link rel="stylesheet" href="../../assets/css/base.css">
-<link rel="stylesheet" href="../../assets/css/nav.css">
-<link rel="stylesheet" href="../../assets/css/case.css">
-<link rel="stylesheet" href="../../assets/css/viewer.css">
-
-<script>
-/* Stays inline: the theme must be set before the first paint, or a visitor
-   who prefers light sees a dark flash. */
-(function(d){
-  d.classList.add('js');
-  var t = null;
-  try { t = localStorage.getItem('ju-theme'); } catch(e){}
-  if(t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  d.setAttribute('data-theme', t);
-  /* if a script does not arrive, show the page as it is without scripts, so no button is dead */
-  addEventListener('error', function(e){ if(/js\/(data|core|nav)\.js$/.test(e.target.src)) d.classList.remove('js'); }, true);
-})(document.documentElement);
-</script>
-<script defer src="../../assets/js/data.js"></script>
-<script defer src="../../assets/js/core.js"></script>
-<script defer src="../../assets/js/nav.js"></script>
-<script defer src="../../assets/js/viewer.js"></script>
-
+<link rel="preload" href="/assets/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/project.css">
+<script type="module" src="/src/project.js"></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -70,39 +48,9 @@
   "url": "https://hiconnrt.github.io/AOT-Java-Bluewire-Tech-Website/"
  }
 }
-</script>
-</head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-
-<div class="grid-bg" aria-hidden="true"></div>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2A10 10 0 0 0 8.84 21.5c.5.08.66-.23.66-.5v-1.69C6.73 19.91 6.14 18 6.14 18a2.7 2.7 0 0 0-1.13-1.49c-.92-.63.07-.62.07-.62a2.1 2.1 0 0 1 1.53 1.03 2.15 2.15 0 0 0 2.91.83 2.16 2.16 0 0 1 .63-1.34c-2.22-.25-4.55-1.11-4.55-4.94a3.9 3.9 0 0 1 1.03-2.68 3.6 3.6 0 0 1 .1-2.64s.84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02a3.6 3.6 0 0 1 .1 2.64 3.9 3.9 0 0 1 1.03 2.68c0 3.84-2.34 4.69-4.57 4.94a2.4 2.4 0 0 1 .69 1.85V21c0 .27.16.59.67.5A10 10 0 0 0 12 2Z"/></symbol>
-  <symbol id="g-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></symbol>
-</defs></svg>
-
-<!-- TOP MENU -->
-<header class="site-nav" id="siteNav">
-  <div class="shell site-nav__bar">
-    <a class="brand" href="../../" aria-label="JAVA, homepage">JAVA</a>
-    <nav aria-label="Main">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="../../#work" aria-current="true">Work</a></li>
-        <li><a href="../../#experience">Experience</a></li>
-        <li><a href="../../#about">About</a></li>
-        <li><a href="../../#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="nav-btn" id="themeBtn" type="button" aria-label="Switch color theme">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-    </button>
-    <button class="nav-btn nav-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">
-      Menu<i aria-hidden="true"></i>
-    </button>
-  </div>
-</header>
-
+</script></head>
+<body id="top"><a href="#main" class="skip">Skip to content</a>
+<header class="bar"><a class="brand" href="../../">JAVA</a><button id="menu" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="../../#work">Work</a><a href="../../#experience">Experience</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav></header>
 <main id="main" tabindex="-1">
 <p class="crumb shell"><a class="link" href="../../#work">← All projects</a></p>
 
@@ -112,7 +60,7 @@
     <h1>Bluewire Tech</h1>
     <p class="case-lead">A four-page online store for phone cases, chargers, headphones and laptop gear, built by a team for a class.</p>
     <div class="btn-row">
-      <a class="btn btn--primary" href="https://hiconnrt.github.io/AOT-Java-Bluewire-Tech-Website/" target="_blank" rel="noopener noreferrer" aria-label="Open website: Bluewire Tech, opens in a new tab"><svg aria-hidden="true"><use href="#g-ext"></use></svg>Open website</a>
+      <a class="btn btn--primary" href="https://hiconnrt.github.io/AOT-Java-Bluewire-Tech-Website/" target="_blank" rel="noopener noreferrer" aria-label="Open website: Bluewire Tech, opens in a new tab">Open website</a>
       <a class="btn" href="https://github.com/hiconnrt/AOT-Java-Bluewire-Tech-Website" target="_blank" rel="noopener noreferrer" aria-label="Bluewire Tech source code on GitHub, opens in a new tab"><svg aria-hidden="true"><use href="#i-github"></use></svg>Source code</a>
     </div>
     <p class="case-tip">Nothing is really for sale. The cart and the forms are only for show.</p>
@@ -126,12 +74,12 @@
 </header>
 
 <figure class="case-shot shell">
-  <button type="button" class="shot__view" data-lightbox aria-label="Enlarge: featured products on the Explore page" data-cap="Featured products on the Explore page.">
+  <a href="../../assets/projects/bluewire/bluewire-explore-1200.webp"  class="shot__view" data-lightbox aria-label="Enlarge: featured products on the Explore page" data-cap="Featured products on the Explore page.">
     <img src="../../assets/projects/bluewire/bluewire-explore-1200.webp"
          srcset="../../assets/projects/bluewire/bluewire-explore-640.webp 640w, ../../assets/projects/bluewire/bluewire-explore-1200.webp 1200w"
          sizes="(min-width:1400px) 960px, (min-width:1000px) 70vw, 92vw" width="1200" height="900" fetchpriority="high" decoding="async"
          alt="The Featured Products section of the Bluewire Tech store: one large card for a phone case with a strap, and two smaller cards for headphones and a charger, on a navy background.">
-  </button>
+  </a>
   <figcaption>Featured products on the Explore page.</figcaption>
 </figure>
 
@@ -171,17 +119,17 @@
     </ul>
     <div class="shots">
       <figure>
-        <button type="button" class="shot__view" data-lightbox data-full="../../assets/projects/bluewire/bluewire-quick-view-1200.webp" aria-label="Enlarge: a Quick View pop-up" data-cap="Quick View, open on a pair of headphones.">
+        <a href="../../assets/projects/bluewire/bluewire-quick-view-1200.webp"  class="shot__view" data-lightbox data-full="../../assets/projects/bluewire/bluewire-quick-view-1200.webp" aria-label="Enlarge: a Quick View pop-up" data-cap="Quick View, open on a pair of headphones.">
           <img src="../../assets/projects/bluewire/bluewire-quick-view-640.webp" width="640" height="480" loading="lazy" decoding="async"
                alt="A Quick View pop-up over the product list, with a picture of pink headphones, a price of $79, a short description and three color choices.">
-        </button>
+        </a>
         <figcaption>Quick View, open on a pair of headphones.</figcaption>
       </figure>
       <figure>
-        <button type="button" class="shot__view" data-lightbox data-full="../../assets/projects/bluewire/bluewire-phone-780.webp" aria-label="Enlarge: the Explore page on a phone" data-cap="The Explore page at phone size.">
+        <a href="../../assets/projects/bluewire/bluewire-phone-780.webp"  class="shot__view" data-lightbox data-full="../../assets/projects/bluewire/bluewire-phone-780.webp" aria-label="Enlarge: the Explore page on a phone" data-cap="The Explore page at phone size.">
           <img src="../../assets/projects/bluewire/bluewire-phone-390.webp" width="390" height="780" loading="lazy" decoding="async"
                alt="The New Arrivals section at phone size, with two products in each row.">
-        </button>
+        </a>
         <figcaption>The Explore page at phone size.</figcaption>
       </figure>
     </div>
@@ -240,18 +188,4 @@
   </nav>
 </footer>
 
-<!-- IMAGE VIEWER -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <div class="lightbox__bar">
-    <span class="lightbox__count mono" id="lbCount" aria-live="polite"></span>
-    <button class="btn btn--icon btn--sm" id="lbClose" aria-label="Close viewer" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  </div>
-  <button class="btn btn--icon lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-  <button class="btn btn--icon lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next image" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-  <figure class="lightbox__fig">
-    <img id="lbImg" alt="">
-    <figcaption class="lightbox__cap" id="lbCap"></figcaption>
-  </figure>
-</div>
-</body>
-</html>
+</body></html>
