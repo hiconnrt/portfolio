@@ -30,6 +30,21 @@ export function build(kit) {
   const u = rays.uniforms,
     o = output.uniforms
   let cached = false
+  // Build the black hole program while the first scene is still, not in the middle of a scroll.
+  let gone = false
+  const warm = async () => {
+    const before = renderer.getRenderTarget()
+    renderer.setRenderTarget(hole)
+    const ready = Promise.all([rays, output].map(({ mesh }) => renderer.compileAsync(mesh, camera)))
+    renderer.setRenderTarget(before)
+    await ready
+    if (gone || hole.width > 1) return
+    const now = renderer.getRenderTarget()
+    renderer.setRenderTarget(hole)
+    renderer.render(rays.mesh, camera)
+    renderer.setRenderTarget(now)
+  }
+  setTimeout(() => gone || warm().catch(() => {}), 600)
   return {
     update(f, draw) {
       const { width, height, phone } = kit
@@ -99,6 +114,7 @@ export function build(kit) {
       renderer.render(output.mesh, camera)
     },
     dispose() {
+      gone = true
       rays.dispose()
       output.dispose()
       universe.dispose()

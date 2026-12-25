@@ -165,6 +165,18 @@ test('the film has a complete local texture set that needs no credit line', () =
   // The maps are NASA, USGS and NOAA public domain work or drawn for this site.
   assert.doesNotMatch(home, /solarsystemscope|creativecommons/)
 })
+test('the film keeps one layout on a phone while the address bar comes and goes', () => {
+  for (const file of readdirSync('src/styles')) {
+    const css = readFileSync('src/styles/' + file, 'utf8')
+    for (const [, query, body] of css.matchAll(/@media ([^{]+)\{([\s\S]*?)\n\}/g)) {
+      const height = +query.match(/max-height: (\d+)px/)?.[1]
+      if (height > 540 && !query.includes('min-aspect-ratio'))
+        assert.doesNotMatch(body, /(^|\n) *\.film/, file + ' ' + query)
+    }
+  }
+  const film = readFileSync('src/styles/film.css', 'utf8')
+  assert.match(film, /\.film\.touch \.stage > canvas \{\s*height: 100lvh/)
+})
 test('each skill has one symbol and one color', () => {
   assert.deepEqual(Object.keys(groups), ['AI', 'Web', 'Security', 'Tools'])
   const all = Object.values(groups).flat()

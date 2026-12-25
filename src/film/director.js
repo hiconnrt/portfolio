@@ -115,7 +115,9 @@ export function interfaceAt(go) {
     $('#chess'),
     $('#contact'),
   ]
-  const lines = all('.statements p')
+  const lines = all('.statements p'),
+    programs = all('.prog')
+  let lastDaylight, lastScene, lastProject
   const panels = [$('#work'), $('#experience')]
   const rail = document.createElement('nav')
   rail.className = 'project-rail'
@@ -137,7 +139,10 @@ export function interfaceAt(go) {
     loading: img.loading,
     alt: img.alt,
   }))
+  const shown = new Map()
   function set(el, v) {
+    if (shown.get(el) === v) return
+    shown.set(el, v)
     const hide = v <= 0
     if (el.inert !== hide) el.inert = hide
     el.style.visibility = hide ? 'hidden' : 'visible'
@@ -189,16 +194,20 @@ export function interfaceAt(go) {
     update(f) {
       const { raw, t, orbit, flight, day } = f
       root.classList.toggle('dark', !day)
-      root.style.setProperty('--return', t < 14.55 ? 1 : f.daylight)
+      const daylight = t < 14.55 ? 1 : f.daylight
+      if (daylight !== lastDaylight) root.style.setProperty('--return', daylight)
+      lastDaylight = daylight
       root.classList.toggle('eclipse', t > 13.77 && t < 14.87)
       const scene = scenes.findIndex((s) => raw < s.end),
         i = scene < 0 ? 6 : scene
       const s = scenes[i]
       line.style.strokeDashoffset = 1 - (i + range(s.start, s.end, raw)) / 6
-      dots.forEach((a, n) => {
-        if (n === i) a.setAttribute('aria-current', 'step')
-        else a.removeAttribute('aria-current')
-      })
+      if (i !== lastScene)
+        dots.forEach((a, n) => {
+          if (n === i) a.setAttribute('aria-current', 'step')
+          else a.removeAttribute('aria-current')
+        })
+      lastScene = i
       const show = (a, b, c, d, x = t) => Math.min(ease(a, b, x), 1 - ease(c, d, x))
       const sequence = [
         f.cover,
@@ -215,10 +224,18 @@ export function interfaceAt(go) {
       const railVisibility = show(2.98, 3.17, 8.76, 8.98) * (1 - ease(0.01, 0.25, f.opening))
       set(rail, railVisibility)
       root.classList.toggle('in-work', railVisibility > 0)
-      steps.forEach((a, i) => {
-        if (i === index) a.setAttribute('aria-current', 'step')
-        else a.removeAttribute('aria-current')
-      })
+      if (index !== lastProject)
+        steps.forEach((a, i) => {
+          if (i === index) a.setAttribute('aria-current', 'step')
+          else a.removeAttribute('aria-current')
+        })
+      lastProject = index
+      // On a phone a long card must not catch the finger, so it moves along with the page instead.
+      if (root.classList.contains('touch'))
+        programs.forEach((el, i) => {
+          if (flight > i - 0.1 && flight < i + 1.1)
+            el.scrollTop = (el.scrollHeight - el.clientHeight) * ease(0.52, 0.78, flight - i)
+        })
       if (t > 2.62 && t < 9) {
         for (const item of pictures.slice(index, index + 2)) {
           const img = item.img

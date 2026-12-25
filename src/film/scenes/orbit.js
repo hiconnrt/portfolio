@@ -103,7 +103,7 @@ function images(kit) {
     let tex
     try {
       tex = await loader.loadAsync('/planets/' + key + '.webp')
-      if (!key.endsWith('-preview')) {
+      if (kit.touch || !key.endsWith('-preview')) {
         try {
           const bitmap = await createImageBitmap(tex.image, {
             imageOrientation: 'flipY',
@@ -126,10 +126,10 @@ function images(kit) {
       tex.dispose()
       return
     }
-    tex.anisotropy = 16
+    tex.anisotropy = kit.touch ? 4 : 16
     if (!key.startsWith('earth-clouds')) tex.colorSpace = SRGBColorSpace
     entry.texture = tex
-    if (key.endsWith('-preview')) {
+    if (key.endsWith('-preview') && !kit.touch) {
       entry.ready = true
       kit.invalidate()
     } else if (uploads.push([key, entry]) === 1) requestAnimationFrame(upload)
@@ -153,7 +153,8 @@ function images(kit) {
     update(f) {
       if (!started) return
       // Warm the first maps while About is still, before Earth starts moving.
-      const first = f.t >= 2.12 && f.t < 9.36 ? f.project : -1
+      // A phone fetches them during the first scene, so none of it lands in the middle of a scroll.
+      const first = (kit.touch || f.t >= 2.12) && f.t < 9.36 ? f.project : -1
       const level = kit.compact || kit.smallMaps ? '2k' : 'full'
       const state = first + level
       if (state === previous) return
@@ -169,9 +170,10 @@ function images(kit) {
       wanted.forEach(fetchMap)
     },
     get(name) {
-      if (extras.includes(name)) return cache.get(name)?.texture
+      const drawn = (entry) => (entry?.ready || !kit.touch ? entry?.texture : null)
+      if (extras.includes(name)) return drawn(cache.get(name))
       const full = cache.get(path(name, kit.compact || kit.smallMaps ? '2k' : 'full'))
-      return full?.ready ? full.texture : cache.get(path(name, 'preview'))?.texture
+      return full?.ready ? full.texture : drawn(cache.get(path(name, 'preview')))
     },
     dispose() {
       disposed = true
@@ -205,8 +207,6 @@ function ring(parent) {
   parent.add(mesh)
   return mesh
 }
-const smooth = new SphereGeometry(1, 224, 144)
-const round = new SphereGeometry(1, 96, 64)
 function world(kit, geometry, kind, sun, glow, relief = 0) {
   const holder = new Group(),
     group = new Group()
@@ -280,6 +280,9 @@ const half = Math.tan(Math.PI / 8)
 const reach = 12
 export function build(kit) {
   const library = images(kit)
+  // A phone shows a planet about 230 points across, where fewer sides look just as round.
+  const smooth = kit.touch ? new SphereGeometry(1, 112, 72) : new SphereGeometry(1, 224, 144)
+  const round = kit.touch ? new SphereGeometry(1, 48, 32) : new SphereGeometry(1, 96, 64)
   const worlds = centers.map((center, i) => {
     const sun = [i % 2 ? -0.75 : 0.75, 0.62, i === 4 ? 0.26 : 0.42]
     const w = world(kit, smooth, i, sun, colors[i], i === 1 ? 0.005 : i === 4 ? 0.00145 : 0)

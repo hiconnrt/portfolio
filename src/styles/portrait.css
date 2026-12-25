@@ -176,7 +176,15 @@
   }
 }
 @media (max-height: 700px) and (max-aspect-ratio: 1/1) {
-  .stage {
+  html:not(.film) .stage {
+    --center: 52svh;
+    --photo: min(246vw, 118svh);
+  }
+}
+/* The film sets h700, h740 and h760 from the height that no address bar covers. A height query
+   would change its mind, and the layout with it, each time the bar hides. */
+@media (max-aspect-ratio: 1/1) {
+  .film.h700 .stage {
     --center: 52svh;
     --photo: min(246vw, 118svh);
   }

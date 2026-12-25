@@ -9,7 +9,8 @@ import { build as visor } from './visor'
 import { build as orbit } from './orbit'
 export async function build(kit) {
   const { renderer, camera, scene } = kit
-  const reflection = new WebGLRenderTarget(512, 320, { samples: 4 })
+  const reflection = new WebGLRenderTarget(512, 320, { samples: 4 }),
+    narrow = kit.touch ? 320 : 460
   const hero = await suit(kit, reflection.texture)
   const sky = visor(kit),
     worlds = orbit(kit),
@@ -32,8 +33,8 @@ export async function build(kit) {
       const inside = f.t < 2.08 || f.t >= 14.55
       if (inside) {
         const w = Math.round(
-          460 +
-            (kit.width * renderer.getPixelRatio() - 460) *
+          narrow +
+            (kit.width * renderer.getPixelRatio() - narrow) *
               (f.landing ? 0 : Math.round(Math.max(f.zoom, f.dive) * 10) / 10),
         )
         const h = Math.round((kit.height * w) / kit.width)
@@ -41,7 +42,9 @@ export async function build(kit) {
         renderer.setRenderTarget(reflection)
       }
       renderer.setClearColor(0, 0)
-      if (f.t < 14.55) gravity.update(f, space)
+      // Before the dive nothing bends the light, so the planets go straight into the glass.
+      if (f.t < 2.08) space()
+      else if (f.t < 14.55) gravity.update(f, space)
       else space()
       if (inside) {
         renderer.setRenderTarget(null)

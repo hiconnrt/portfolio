@@ -72,7 +72,7 @@ export async function build(kit, sky) {
       const rest = f.landing ? 0 : f.cover
       const spread = kit.phone ? 0.045 * f.left : 0.12 * f.right + 0.32 * f.left
       const scale = f.landing
-        ? 1 + 0.28 * (1 - f.settle) - (kit.phone && kit.height < 670 ? 0.19 * f.settle : 0)
+        ? 1 + 0.28 * (1 - f.settle) - (kit.phone && kit.room < 670 ? 0.19 * f.settle : 0)
         : 1 + z + spread + 0.65 * f.zoom + f.zoom ** 6 * Math.max(3, 5 / base.x)
       const c = config
       u.fit.value.set(c.x, c.y, c.scale, (c.rotation * Math.PI) / 180)
@@ -87,12 +87,16 @@ export async function build(kit, sky) {
         u.anchor.value.x += 0.16 * f.right - 0.195 * f.left
         u.anchor.value.y += -0.03 * f.right - 0.06 * f.left
       }
+      // Without the address bar the picture is taller, so the suit settles a little lower in it.
+      if (kit.phone && !f.landing)
+        u.anchor.value.y -= 0.85 * (1 - kit.room / kit.height) * (1 - f.cover) * (1 - f.zoom)
       u.mouse.value.copy(f.pointer)
       u.offset.value.copy(f.pointer)
       u.dive.value = f.landing ? 0 : f.glassBlend
       u.through.value = f.landing ? 0 : f.through
       if (f.landing && kit.phone)
-        u.anchor.value.y += kit.height < 670 ? 0.26 : kit.height < 780 ? 0.205 : 0.151
+        u.anchor.value.y +=
+          ((kit.room < 670 ? 0.26 : kit.room < 780 ? 0.205 : 0.151) * kit.room) / kit.height
       word.style.opacity = f.landing ? 1 : rest
       field.style.opacity = 0.18 * (f.landing ? 1 : rest)
       word.style.transform =

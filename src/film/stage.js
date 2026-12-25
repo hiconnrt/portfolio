@@ -38,10 +38,12 @@ export async function start(canvas, context, fallback) {
     opts,
     stage,
     samples: 4,
+    touch: matchMedia('(pointer: coarse)').matches,
     invalidate() {
       dirty = true
     },
     quality: matchMedia('(pointer: coarse)').matches ? 'Medium' : 'High',
+    detail: 1.5,
   }
   const film = await build(kit)
   let dirty = true,
@@ -55,7 +57,11 @@ export async function start(canvas, context, fallback) {
   let paused = false,
     frames = 0,
     since = performance.now(),
-    slow = 0
+    slow = 0,
+    stale = false,
+    still = 0,
+    owed = 0,
+    skipped = false
   renderer.info.autoReset = false
   const stats = document.createElement('output')
   stats.className = 'stats'
@@ -68,19 +74,46 @@ export async function start(canvas, context, fallback) {
     const fps = Math.round((frames * 1000) / interval)
     stats.textContent =
       fps + ' fps · ' + kit.quality + ' · ' + renderer.info.render.calls + ' draws'
-    if (!capture) {
+    if (!capture && !kit.touch) {
       slow = fps < 30 ? slow + 1 : 0
       if (slow >= 3) {
         if (kit.samples > 0) kit.samples = 0
         else if (!kit.smallMaps) kit.smallMaps = true
         else if (kit.quality === 'High') kit.quality = 'Medium'
         else kit.low = true
-        resize()
+        stale = true
         slow = 0
       }
     }
     frames = 0
     since = now
+  }
+  // Phones get a quicker answer: half a second of slow frames lowers the detail.
+  const active = { frames: 0, ms: 0, wait: 700 }
+  const pace = (ms) => {
+    if (active.wait > 0) {
+      active.wait -= ms
+      return
+    }
+    active.frames++
+    active.ms += ms
+    if (active.ms < 500 || active.frames < 4) return
+    const average = active.ms / active.frames
+    active.frames = active.ms = 0
+    slow = average > 21 ? slow + 1 : 0
+    // Far too slow needs no second opinion.
+    if (slow < (average > 40 ? 1 : 2)) return
+    slow = 0
+    if (kit.detail > 1.25 && average < 30) kit.detail = 1.25
+    else if (kit.detail > 1) {
+      kit.detail = 1
+      kit.samples = 0
+    }
+    // A battery saver holds every page at 30 frames. Less detail would not help there.
+    else if (average > 40 && !kit.low) kit.low = true
+    else return
+    stale = true
+    active.wait = 300
   }
   document.addEventListener(
     'visibilitychange',
@@ -95,7 +128,10 @@ export async function start(canvas, context, fallback) {
   let lastWidth = innerWidth,
     lastHeight = innerHeight,
     stored = 0
-  const max = () => document.documentElement.scrollHeight - innerHeight
+  // A phone's window grows when its address bar hides. Measure with the tallest one, so the
+  // same scroll position always shows the same picture.
+  const max = () =>
+    document.documentElement.scrollHeight - (kit.touch ? canvas.clientHeight : innerHeight)
   const go = (at, done, instant = false) => {
     jump?.kill()
     const from = { y: scrollY },
@@ -117,17 +153,28 @@ export async function start(canvas, context, fallback) {
   const ui = interfaceAt(go)
   stage.prepend(canvas)
   root.classList.add('film')
+  root.classList.toggle('touch', kit.touch)
   const stopCursor = capture ? null : cursor(opts)
   root.classList.toggle('frozen', capture)
   function resize() {
-    const width = stage.clientWidth,
-      height = stage.clientHeight
+    const width = canvas.clientWidth,
+      height = canvas.clientHeight
+    stale = false
+    // The part of the picture that no address bar ever covers.
+    kit.room = stage.clientHeight
+    for (const h of [700, 740, 760])
+      root.classList.toggle('h' + h, kit.room <= h || (h === 760 && innerWidth <= 370))
     kit.compact = matchMedia('(max-width:850px),(max-aspect-ratio:1/1)').matches
     kit.phone = kit.compact && !matchMedia('(max-height:540px) and (min-aspect-ratio: 1/1)').matches
     kit.width = width
     kit.height = height
     renderer.setPixelRatio(
-      Math.max(1, kit.low ? 1 : Math.min(devicePixelRatio, kit.quality === 'High' ? 1.75 : 1.5)),
+      Math.max(
+        1,
+        kit.low
+          ? 1
+          : Math.min(devicePixelRatio, kit.touch ? kit.detail : kit.quality === 'High' ? 1.75 : 1.5),
+      ),
     )
     renderer.setSize(width, height, false)
     move = path(camera, width / height, kit.phone)
@@ -136,8 +183,21 @@ export async function start(canvas, context, fallback) {
   }
   function update(t, ms) {
     if (document.hidden || paused) return
-    if (lastWidth === innerWidth && lastHeight === innerHeight) stored = state.progress
+    if (lastWidth === innerWidth && (touch || lastHeight === innerHeight)) stored = state.progress
+    // Resizing clears the canvas, so do it only right before a new picture is drawn.
+    if (stale) resize()
     if (capture && !dirty && progress === state.progress) return
+    if (kit.touch && !capture) {
+      // Nothing moves but the slow drift of the planets. Half the frames are enough for that.
+      still = dirty || opening > 0 || progress !== state.progress ? 0 : still + ms
+      if (still < 400) pace(ms)
+      if (still > 400 && (skipped = !skipped)) {
+        owed += ms
+        return
+      }
+      ms += owed
+      owed = 0
+    }
     const changed = dirty || progress !== state.progress || opening > 0
     renderer.info.reset()
     dirty = false
@@ -152,7 +212,7 @@ export async function start(canvas, context, fallback) {
     move(f)
     if (changed) ui.update(f)
     film.update(f)
-    measure()
+    if (!kit.touch || query.has('stats')) measure()
   }
   const tick = (t) => lenis?.raf(t * 1000)
   media.add(
@@ -180,7 +240,7 @@ export async function start(canvas, context, fallback) {
         start: 0,
         end: max,
         animation,
-        scrub: touch && !capture ? 0.4 : true,
+        scrub: touch && !capture ? 0.2 : true,
         invalidateOnRefresh: true,
       })
       return () => {
@@ -192,7 +252,7 @@ export async function start(canvas, context, fallback) {
   )
   const ro = new ResizeObserver(() => {
     const prev = stored
-    resize()
+    stale = true
     if (lastWidth !== innerWidth || lastHeight !== innerHeight) {
       lastWidth = innerWidth
       lastHeight = innerHeight
@@ -301,6 +361,6 @@ export async function start(canvas, context, fallback) {
     film.dispose()
     renderer.dispose()
     canvas.remove()
-    root.classList.remove('film', 'frozen')
+    root.classList.remove('film', 'touch', 'frozen', 'h700', 'h740', 'h760')
   }
 }

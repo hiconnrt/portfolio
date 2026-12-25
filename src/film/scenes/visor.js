@@ -26,9 +26,31 @@ export function build(kit) {
         }
         map.colorSpace = SRGBColorSpace
         map.wrapS = map.wrapT = RepeatWrapping
-        map.anisotropy = 16
-        u.sky.value = map
-        kit.invalidate()
+        map.anisotropy = kit.touch ? 4 : 16
+        const show = () => {
+          if (disposed) {
+            map.dispose()
+            return
+          }
+          kit.renderer.initTexture(map)
+          u.sky.value = map
+          kit.invalidate()
+        }
+        if (!kit.touch) show()
+        // Decode away from the scrolling. It is the largest picture on the page.
+        else
+          createImageBitmap(map.image, {
+            imageOrientation: 'flipY',
+            premultiplyAlpha: 'none',
+            colorSpaceConversion: 'none',
+          })
+            .then((bitmap) => {
+              map.image = bitmap
+              map.flipY = false
+              map.addEventListener('dispose', () => bitmap.close())
+            })
+            .catch(() => {})
+            .then(show)
       })
     }),
   )

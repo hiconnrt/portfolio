@@ -9,7 +9,8 @@ void main(){
  float quiet=smoothstep(2.6,3.,travel)*(1.-smoothstep(10.3,10.9,travel));
  vec3 col=mix(space,vec3(.003),quiet)+max(star-.046,0.)*(.84-.54*smoothstep(8.87,9.47,travel));
  if(quiet>=1.){gl_FragColor=vec4(col,1.);return;}
- float haze=fbm(st*2.1+fbm(st*4.1+.003*epoch)*1.16);
+ float swirl=phone>.5?noise(st*4.1+.003*epoch)*.62+.27:fbm(st*4.1+.003*epoch)*1.16;
+ float haze=fbm(st*2.1+swirl);
  col+=vec3(.145,.133,.16)*pow(haze,3.)*(1.-quiet);
  col+=heat*vec3(.28,.117,.048)*exp(-length(xy-vec2(aspect*.54,.14))*2.2);
  vec2 sun=xy-vec2(.23*aspect,.21+.065*sin(travel));

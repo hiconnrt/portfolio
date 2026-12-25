@@ -381,17 +381,17 @@
     padding-bottom: 68px;
   }
 }
-@media (max-width: 850px) and (max-height: 740px) {
-  .film .stage #contact .invite p {
+@media (max-width: 850px) {
+  .film.h740 .stage #contact .invite p {
     font-size: 14px;
   }
-  .film .stage #contact .invite h2 {
+  .film.h740 .stage #contact .invite h2 {
     font-size: 18px;
   }
-  .film .stage #contact .invite .socials {
+  .film.h740 .stage #contact .invite .socials {
     margin-top: 1px;
   }
-  .film #contact .social {
+  .film.h740 #contact .social {
     width: 44px;
     height: 44px;
   }
@@ -401,5 +401,51 @@
     max-height: calc(100svh - 64px);
     overflow: auto;
     pointer-events: auto;
+  }
+}
+
+/* Phones hide their address bar while you scroll and show it again on the way back.
+   The picture always reaches down to where the screen ends without the bar, and the text stays
+   in the part that no bar covers, so nothing jumps or gets cut when the bar comes and goes. */
+.film.touch {
+  --bar: calc(100lvh - 100svh);
+}
+.film.touch .stage {
+  position: fixed;
+  inset: 0 0 auto;
+  overflow: visible;
+  overflow-x: clip;
+}
+.film.touch .stage > canvas {
+  height: 100lvh;
+}
+.film.touch .stage #suit {
+  overflow: visible;
+}
+.film.touch .project-rail::before {
+  bottom: calc(-40px - var(--bar));
+}
+/* A finger on a card scrolls the page. */
+.film.touch .stage :is(.prog, #chess, #contact) {
+  overflow: hidden;
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .film.touch .stage #suit .actions {
+    margin-bottom: calc(-1 * var(--bar));
+    padding-bottom: calc(22px + var(--bar));
+  }
+  .film.touch .stage #contact {
+    bottom: calc(-1 * var(--bar));
+    padding-bottom: calc(68px + var(--bar));
+  }
+  .film.touch .stage #contact footer {
+    bottom: var(--bar);
+  }
+  /* Blurring a moving picture is the most expensive thing a phone can be asked to do. */
+  .film.touch .stage :is(.identity, #contact),
+  .film.touch .stage #suit .actions {
+    background: rgb(230 233 237 / 0.95);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
